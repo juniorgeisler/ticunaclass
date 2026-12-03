@@ -308,6 +308,18 @@ h2.sec{font-size:1.85rem;letter-spacing:-.02em;margin:26px 0 6px}
 .tile:hover,.wkc:hover{border-color:color-mix(in srgb,var(--river) 45%,var(--line))}
 .closing{text-align:center;color:var(--muted);font-size:.85rem;margin:0}
 /*LEITURA-CSS*/
+.dsel{margin:10px 0 12px;padding:10px 12px;font-size:.95rem}
+.dict .dw{cursor:pointer;border-radius:4px}
+.dict .dw:hover,.dict .dw.sel{background:var(--pre-bg)}
+.dict .tcn .seg{font-weight:700}
+.dict .dlit{font-size:.85rem;color:var(--muted)}
+.dmore{width:100%;margin:14px 0 4px}
+#wsheet .wfix{font-size:.9rem;background:var(--jw-soft);border-left:3px solid var(--urucum,#D2491E);border-radius:6px;padding:8px 10px;margin:8px 0}
+#wsheet .rep{margin-top:12px;display:grid;gap:8px}
+#wsheet .rep label{font-size:.9rem;color:var(--jw-muted)}
+#wsheet .rep textarea{font:inherit;font-size:1rem;width:100%;box-sizing:border-box;border:1px solid var(--jw-line);border-radius:10px;padding:10px;background:var(--jw-bg);color:var(--jw-ink);resize:vertical}
+#wsheet .acts button.pri{background:var(--urucum,#D2491E);border-color:transparent;color:#fff;font-weight:700}
+
 /* ---------- Leitura (A Sentinela), no estilo do JW Library ---------- */
 :root{--jw-head:#37474F;--jw-box:#9E9E9E;--jw-bg:#FFFFFF;--jw-ink:#1F1F1F;--jw-muted:#6B6B6B;--jw-line:#E3E3E3;--jw-soft:#F2F2F2;--jw-accent:#4A6DA7;--jw-mark:#FFE58A;
   --pre:#2F63C8;--pre-bg:#E3ECFB;--raiz:#1D7A46;--raiz-bg:#DDF2E5;--suf:#C2410C;--suf-bg:#FCE6DA}
@@ -602,28 +614,54 @@ function viewTreino(){
 /* ---------- Dicionário ---------- */
 let DQ = "", DU = "all";
 function viewDic(){
-  let h = `<h2 class="sec">Dicionário</h2><p class="lead">Tudo que está nas suas apostilas e nas frases do jw.org, com a fonte de cada item.</p>
+  let h = `<h2 class="sec">Dicionário</h2><p class="lead">Tudo que está nas suas apostilas e nas frases do jw.org. Toque numa palavra para ver as partes e a dedução.</p>
   <input class="search" id="dq" type="search" placeholder="Buscar em ticuna ou português" value="${esc(DQ)}" autocomplete="off">
-  <div class="filters"><button class="chip" data-du="all" aria-pressed="${DU==="all"}">Tudo</button>${DB.units.map(u=>`<button class="chip" data-du="${u.id}" aria-pressed="${DU===u.id}">${esc(u.title)}</button>`).join("")}</div>
+  <select class="search dsel" id="du" aria-label="Filtrar por unidade"><option value="all">Todas as unidades</option>${DB.units.map(u=>`<option value="${u.id}"${DU===u.id?" selected":""}>${esc(u.title)}</option>`).join("")}</select>
   <div id="dlist"></div>`;
   return h;
 }
+let DLIM = 60, DTIMER = null, DMATCH = [];
+const DBY = {};
+function tapWords(t){
+  let o = "", i = 0;
+  for(const m of t.matchAll(/[\p{L}\p{M}'ꞌ’]+/gu)){ o += esc(t.slice(i, m.index)) + `<span class="dw" data-w="${esc(m[0])}">${esc(m[0])}</span>`; i = m.index + m[0].length; }
+  return o + esc(t.slice(i));
+}
+function dicItem(it){
+  DBY[it.id] = it;
+  let tc = null, extra = "";
+  if(!/\s/.test(it.tcn.trim())){
+    const a = analyze(it.tcn);
+    if(a.parts.length > 1 && !a.alt){
+      tc = `<span class="dw" data-w="${esc(it.tcn)}">${segHTML(it.tcn, a.parts)}</span>`;
+      const lit = litOf(a);
+      if(lit) extra = `<span class="dlit">Ao pé da letra: ${esc(lit)}${a.src === "deduz" ? " · dedução, pode errar" : ""}</span>`;
+    }
+  }
+  let h = `<li class="hasfav" data-id="${esc(it.id)}">${favBtn(it, "sm")}<div class="row"><span class="tcn">${tc || tapWords(it.tcn)}</span><span class="pt">${esc(it.pt)}</span></div>${extra}`;
+  if(it.note) h += `<span class="count">${esc(it.note)}</span>`;
+  return h + `<span><span class="src ${it.src==="WEB"?"web":""}" title="${esc(SRC[it.src])}">${esc(SRC[it.src])}</span></span></li>`;
+}
 function dicList(){
   const q = bare(DQ);
-  const list = ALL.filter(it => (DU==="all"||it.unit===DU) && (!q || bare(it.tcn).includes(q) || bare(it.pt).includes(q)));
-  let h = `<div class="count">${list.length} itens</div><ul class="dict">`;
-  list.forEach(it => {
-    h += `<li class="hasfav">${favBtn(it, "sm")}<div class="row"><span class="tcn">${esc(it.tcn)}</span><span class="pt">${esc(it.pt)}</span></div>`;
-    if(it.note) h += `<span class="count">${esc(it.note)}</span>`;
-    h += `<span><span class="src ${it.src==="WEB"?"web":""}" title="${esc(SRC[it.src])}">${esc(SRC[it.src])}</span></span></li>`;
-  });
-  return h + `</ul>`;
+  DMATCH = ALL.filter(it => (DU==="all"||it.unit===DU) && (!q || (it._b || (it._b = bare(it.tcn) + "\u0001" + bare(it.pt))).includes(q)));
+  const shown = DMATCH.slice(0, DLIM);
+  let h = `<div class="count">${DMATCH.length} itens</div><ul class="dict">${shown.map(dicItem).join("")}</ul>`;
+  if(DMATCH.length > DLIM) h += `<button class="btn ghost dmore" id="dmore">Mostrar mais (${DMATCH.length - DLIM} restantes)</button>`;
+  return h;
 }
 function bindDic(){
-  const draw = () => { $("#dlist").innerHTML = dicList(); bindFav($("#dlist")); };
+  const L = $("#dlist");
+  const draw = () => { L.innerHTML = dicList(); bindFav(L); const m = $("#dmore"); if(m) m.onclick = () => { const y = window.scrollY; DLIM += 120; draw(); window.scrollTo(0, y); }; };
   draw();
-  $("#dq").oninput = e => { DQ = e.target.value; draw(); };
-  document.querySelectorAll("[data-du]").forEach(b => b.onclick = () => { DU = b.dataset.du; document.querySelectorAll("[data-du]").forEach(c=>c.setAttribute("aria-pressed", c===b)); draw(); });
+  $("#dq").oninput = e => { DQ = e.target.value; clearTimeout(DTIMER); DTIMER = setTimeout(() => { DLIM = 60; draw(); }, 180); };
+  $("#du").onchange = e => { DU = e.target.value; DLIM = 60; draw(); };
+  L.addEventListener("click", e => {
+    const w = e.target.closest(".dw"); if(!w || e.target.closest(".favbtn")) return;
+    const it = DBY[w.closest("li").dataset.id];
+    document.querySelectorAll(".dict .dw.sel").forEach(x => x.classList.remove("sel")); w.classList.add("sel");
+    showWord(w.dataset.w, {s:it ? it.tcn : "", pt:it ? it.pt : "", onde:"Dicionário"});
+  });
 }
 
 /* ---------- Gramática ---------- */
@@ -1495,7 +1533,7 @@ const SUF = [["wa","em, no, na"],["ü̃","a (quem recebe a ação)"],["maã","co
   ["ruü̃","quem faz"],["rüü̃","como, igual a"],["gagu","por causa de"],["cüã'","morador de"],["yane","durante"],["guma","quando"],["ü̃ca'","para que"],["ane","terra de"],
   ["etcha","sempre"],["mae","mais (de todos)"],["cürüwa","desde"],["íra","primeiro"],["ügü","(forma dependente) + mais de um"]].sort((a, b) => b[0].length - a[0].length);
 const RISKY = new Set(["e","ma","rü","cü","ane","íra"]);
-const SRCNAME = {pdf:"PDF do curso", livros:"Glossário dos livros do jw.org", deduz:"Dedução pelas partes (pode errar)", ai:"Análise do Claude (confira)"};
+const SRCNAME = {fix:"Sua correção", rev:"Correção revisada", pdf:"PDF do curso", livros:"Glossário dos livros do jw.org", deduz:"Dedução pelas partes (pode errar)", ai:"Análise do Claude (confira)"};
 const KNAME = {pre:"prefixo", raiz:"raiz", suf:"sufixo"};
 
 function rootLook(s, pres){
@@ -1539,7 +1577,7 @@ function segment(w){
   return best;
 }
 
-function analyze(raw){
+function analyze0(raw){
   let k = wkey(raw);
   const tries = [k]; if(k.endsWith("'")) tries.push(k.slice(0, -1));
   for(const t of tries){
@@ -1556,6 +1594,29 @@ function analyze(raw){
     if(d && d.parts.length > 1) return {k:t, pt:null, parts:fillM(d.parts), src:"deduz", known:true};
   }
   return {k, pt:null, parts:[[k, "raiz", ""]], src:null, known:false};
+}
+// Bíblia do Peru: x no meio da palavra, a̱ (traço embaixo) e ch no lugar de tch. Lê sem eles só quando não acha a palavra.
+function peruVars(k){
+  const v = []; let a = k.normalize("NFD").replace(/̱/g, "").normalize("NFC");
+  if(a !== k) v.push(a);
+  if(a.includes("x")){ a = a.replace(/x/g, ""); v.push(a); }
+  if(/(^|[^t])ch/.test(a)) v.push(a.replace(/(^|[^t])ch/g, "$1tch"));
+  return [...new Set(v)].filter(x => x && x !== k);
+}
+const ACACHE = new Map();
+function analyze(raw){
+  const k = wkey(raw);
+  const f = LEIT.fix && LEIT.fix[k];
+  if(f && f.parts) return {k:f.k || k, pt:f.pt || null, parts:f.parts.map(p => p.slice()), src:"fix", note:"", known:true, alt:f.k && f.k !== k ? k : undefined};
+  if(ACACHE.has(k)) return ACACHE.get(k);
+  let a = analyze0(raw);
+  if(!a.known || a.src === "deduz"){
+    let best = null;
+    for(const v of peruVars(k)){ const b = analyze0(v); if(!b.known) continue; if(b.src !== "deduz"){ best = b; break; } if(!best && !a.known) best = b; }
+    if(best) a = Object.assign({}, best, {alt:k});
+  }
+  ACACHE.set(k, a);
+  return a;
 }
 // sentido que faltou na análise: usa a tabela de prefixos e sufixos
 function fillM(parts){
@@ -1777,14 +1838,19 @@ function renderReader(){
 function openReader(id){ RART = LEIT.arts.find(a => a.id === id); if(!RART) return; if(RART.raw && RART.pv !== PARSE_V) reparse(RART); if(!RART.ans) RART.ans = {}; renderReader(); $("#rbody").scrollTop = 0; }
 function closeReader(){ $("#reader").hidden = true; $("#wsheet").hidden = true; RART = null; render(); }
 
-let WSEL = null;
+let WSEL = null, WLAST = null;
 function openWord(el){
   document.querySelectorAll(".jw .w.sel").forEach(x => x.classList.remove("sel"));
   el.classList.add("sel"); WSEL = el;
-  const w = el.dataset.w, a = analyze(w);
-  const bi = +el.closest("[data-b]").dataset.b, blk = RART.blocks[bi];
+  const blk = RART.blocks[+el.closest("[data-b]").dataset.b];
+  showWord(el.dataset.w, {s:blk.s, pt:blk.pt, onde:RART.title || "Reuniões"});
+}
+function showWord(w, ctx){
+  WLAST = [w, ctx];
+  const a = analyze(w), k = wkey(w), fx = LEIT.fix && LEIT.fix[k];
   const sh = $("#wsheet");
-  let h = `<div class="grab"></div><div class="in"><div class="big">${segHTML(w, a.parts)}<button class="wx" id="wclose" aria-label="Fechar">✕</button></div>`;
+  let h = `<div class="grab"></div><div class="in"><div class="big">${a.alt ? segHTML(a.k, a.parts) : segHTML(w, a.parts)}<button class="wx" id="wclose" aria-label="Fechar">✕</button></div>`;
+  if(a.alt) h += `<div class="wnote">Grafia do Peru: <b>${esc(w)}</b>. Li sem o x${/ch/.test(a.alt) && /tch/.test(a.k) ? " e com tch no lugar de ch" : ""} para achar a palavra.</div>`;
   if(a.pt) h += `<div class="tr">Tradução: <b>${esc(a.pt)}</b></div>`;
   const lit = litOf(a);
   if(a.parts.length > 1 && lit) h += `<div class="${a.pt ? "lit" : "tr"}">Ao pé da letra: <b>${esc(lit)}</b></div>`;
@@ -1793,23 +1859,92 @@ function openWord(el){
     h += `<ul class="parts">${a.parts.map(([f, kind, m]) => `<li><span class="kl">${KNAME[kind]}</span><span class="f k-${kind}">${kind === "pre" ? esc(f) + "-" : kind === "suf" ? "-" + esc(f) : esc(f)}</span><span>${esc(m || "(sentido não anotado)")}</span></li>`).join("")}</ul>`;
   }
   if(a.note) h += `<div class="wnote">${esc(a.note)}</div>`;
+  if(fx && fx.text) h += `<div class="wfix"><b>Você reportou:</b> ${esc(fx.text)}</div>`;
   if(a.src) h += `<div class="wsrc">Fonte: ${esc(SRCNAME[a.src] || a.src)}</div>`;
-  h += `<div class="acts">${blk.pt ? `<button id="wpt">Ver em português</button>` : ""}<button class="ai" id="wai">${a.known && a.src !== "deduz" ? "Perguntar ao Claude" : "Pedir análise ao Claude"}</button></div><div id="wextra"></div></div>`;
+  h += `<div class="acts">${ctx.pt && ctx.onde !== "Dicionário" ? `<button id="wpt">Ver em português</button>` : ""}<button class="ai" id="wai">${a.known && a.src !== "deduz" ? "Perguntar ao Claude" : "Pedir análise ao Claude"}</button><button id="wrep">Reportar erro</button></div><div id="wextra"></div></div>`;
   sh.innerHTML = h; sh.hidden = false;
   $("#wclose").onclick = closeWord;
-  const pb = $("#wpt"); if(pb) pb.onclick = () => { $("#wextra").innerHTML = `<div class="ptp">${esc(blk.pt)}</div>`; };
-  $("#wai").onclick = () => (a.known && a.src !== "deduz") ? askAbout(w, a, blk) : aiAnalyze(w, a, blk);
+  const pb = $("#wpt"); if(pb) pb.onclick = () => { $("#wextra").innerHTML = `<div class="ptp">${esc(ctx.pt)}</div>`; };
+  $("#wai").onclick = () => (a.known && a.src !== "deduz") ? askAbout(w, a, ctx) : aiAnalyze(w, a, ctx);
+  $("#wrep").onclick = () => reportForm(w, a, ctx);
 }
-function closeWord(){ $("#wsheet").hidden = true; document.querySelectorAll(".jw .w.sel").forEach(x => x.classList.remove("sel")); }
+function refreshWord(){ if(WLAST && !$("#wsheet").hidden) showWord(WLAST[0], WLAST[1]); }
+
+/* ---------- reportar erro de tradução ou dedução ---------- */
+let REPDB = null;
+function reportForm(w, a, ctx){
+  const box = $("#wextra");
+  box.innerHTML = `<div class="rep"><label for="reptx">O que está errado? Explique com suas palavras: a tradução certa, a divisão certa, ou de onde você sabe.</label><textarea id="reptx" rows="3"></textarea><div class="acts"><button class="pri" id="repgo">Enviar</button><button id="repno">Cancelar</button></div><div id="repmsg"></div></div>`;
+  const tx = $("#reptx"); tx.focus();
+  $("#repno").onclick = () => { box.innerHTML = ""; };
+  $("#repgo").onclick = async () => {
+    const text = tx.value.trim(); if(!text){ tx.focus(); return; }
+    $("#repgo").disabled = true;
+    const k = wkey(w);
+    const rec = {w, k, form:a.k, text, onde:ctx.onde || "", frase:String(ctx.s || "").slice(0, 600), frase_pt:String(ctx.pt || "").slice(0, 600),
+      analise:{pt:a.pt || null, partes:a.parts.map(p => p.join("|")).join(" + "), fonte:a.src || "nenhuma"}, t:Date.now()};
+    if(!LEIT.fix) LEIT.fix = {}; if(!LEIT.rep) LEIT.rep = [];
+    LEIT.rep.push(rec); LEIT.fix[k] = Object.assign({}, LEIT.fix[k], {text}); saveLeit();
+    const msg = $("#repmsg");
+    let answer = "";
+    if(SAMPLE){
+      msg.innerHTML = `<div class="ptp">Claude está lendo…</div>`;
+      try{
+        const prompt = `Você ajuda num app de estudo de Ticuna (grafia brasileira). Uma pessoa reportou um erro na análise da palavra "${w}" (forma analisada: "${a.k}").
+Análise atual do app: tradução: ${a.pt || "(nenhuma)"}; partes: ${a.parts.map(p => p[0] + "=" + KNAME[p[1]] + (p[2] ? " (" + p[2] + ")" : "")).join(" + ")}; fonte: ${SRCNAME[a.src] || "nenhuma"}.
+Frase onde a palavra aparece: ${ctx.s || "(sem frase)"}
+${ctx.pt ? "Em português: " + ctx.pt : ""}
+O que a pessoa explicou: ${text}
+Transforme a explicação numa correção. Use SÓ o que a pessoa disse e a frase acima; não invente palavras nem sentidos.
+Responda SÓ com JSON: {"traducao":"tradução certa da palavra, ou null se a pessoa não disse","partes":[{"texto":"...","tipo":"prefixo|raiz|sufixo","sentido":"..."}] ou null se a pessoa não corrigiu a divisão,"resposta":"uma frase curta, em português, dizendo o que você entendeu e gravou"}
+Se der "partes", juntando os "texto" na ordem tem que dar exatamente "${a.k}". Parte que a pessoa não explicou: copie da análise atual.`;
+        const {text:out} = await SAMPLE([{role:"user", content:prompt}], {cache:false});
+        const j = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
+        const kinds = {prefixo:"pre", raiz:"raiz", sufixo:"suf"};
+        let parts = Array.isArray(j.partes) ? j.partes.map(p => [wkey(String(p.texto)).replace(/^-|-$/g, ""), kinds[p.tipo] || "raiz", String(p.sentido || "")]) : null;
+        if(parts && parts.map(p => p[0]).join("") !== a.k) parts = null;
+        const pt = j.traducao ? String(j.traducao) : null;
+        if(parts || pt) LEIT.fix[k] = Object.assign(LEIT.fix[k], {k:a.k, pt:pt || a.pt || null, parts:parts || a.parts.map(p => p.slice())});
+        answer = j.resposta ? String(j.resposta) : "";
+        rec.claude = {traducao:pt, partes:parts ? parts.map(p => p.join("|")).join(" + ") : null, resposta:answer};
+        saveLeit(); ACACHE.clear();
+      }catch(e){ answer = ""; }
+    }
+    const sent = await sendReport(rec);
+    refreshWord();
+    document.querySelectorAll(".jw .w.nf").forEach(x => { if(wkey(x.dataset.w) === k) x.classList.remove("nf"); });
+    const m2 = $("#wextra");
+    let h = `<div class="ptp">${answer ? esc(answer) + "<br>" : ""}Gravado. Neste aparelho o app já mostra a sua correção.${sent ? " O Claude também recebeu o reporte e vai corrigir o glossário para todo mundo." : ""}</div>`;
+    if(!sent) h += `<div class="acts"><button id="repcopy">Copiar o reporte</button></div><div class="wnote">Aqui fora do Claude o reporte fica só neste aparelho. Copie e cole na conversa com o Claude para ele corrigir o glossário.</div>`;
+    m2.innerHTML = h;
+    const cb = $("#repcopy");
+    if(cb) cb.onclick = () => { const t = `Reporte de erro no Trilha Ticuna\nPalavra: ${rec.w}\nOnde: ${rec.onde}\nFrase: ${rec.frase}\nAnálise do app: ${rec.analise.pt || "-"} | ${rec.analise.partes} | ${rec.analise.fonte}\nO que está errado: ${rec.text}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { cb.textContent = "Copiado"; }).catch(() => { m2.insertAdjacentHTML("beforeend", `<textarea readonly rows="5" style="width:100%">${esc(t)}</textarea>`); }); };
+  };
+}
+async function sendReport(rec){
+  if(!REPDB) return false;
+  try{ await REPDB.db.doc("reports/" + REPDB.uid + "-" + rec.t).set(JSON.parse(JSON.stringify(rec))); rec.sent = true; saveLeit(); return true; }
+  catch(e){ return false; }
+}
+(async () => {
+  if(!window.claude || !window.claude.use) return;
+  const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+  if(!db || !user) return;
+  const uid = await user.id(); if(!uid) return;
+  REPDB = {db, uid};
+  for(const r of (LEIT.rep || [])) if(!r.sent) await sendReport(r);
+})();
+function closeWord(){ $("#wsheet").hidden = true; document.querySelectorAll(".dict .dw.sel").forEach(x => x.classList.remove("sel")); document.querySelectorAll(".jw .w.sel").forEach(x => x.classList.remove("sel")); }
 function askAbout(w, a, blk){
   openChat({id:"leit:" + w, kind:"vocab", tcn:w, pt:a.pt || litOf(a) || "?", note:"Parágrafo: " + blk.s + (blk.pt ? "\nEm português: " + blk.pt : "") + "\nPartes: " + a.parts.map(p => p[0] + " (" + KNAME[p[1]] + (p[2] ? ": " + p[2] : "") + ")").join(" + ")});
 }
 async function aiAnalyze(w, a, blk){
   if(!SAMPLE) return;
   const box = $("#wextra"); box.innerHTML = `<div class="ptp">Pensando…</div>`;
-  const k = wkey(w);
+  const k = a.k || wkey(w);
   const hints = a.parts.length > 1 ? "Minha divisão automática (pode estar errada): " + a.parts.map(p => p[0] + "=" + KNAME[p[1]] + (p[2] ? " (" + p[2] + ")" : "")).join(" + ") : "";
-  const prompt = `Você é professor de Ticuna (grafia brasileira). Analise a palavra "${w}" dentro deste parágrafo de A Sentinela.
+  const prompt = `Você é professor de Ticuna (grafia brasileira). Analise a palavra "${w}"${a.alt ? ` (grafia do Peru; sem o x fica "${a.k}")` : ""} dentro deste trecho (${blk.onde || "Reuniões"}).
 Ticuna: ${blk.s}
 ${blk.pt ? "Português (tradução oficial do parágrafo): " + blk.pt : ""}
 ${hints}
@@ -1822,9 +1957,9 @@ Regras: juntando os "texto" na ordem tem que dar exatamente "${k}" (minúsculas)
     const kinds = {prefixo:"pre", raiz:"raiz", sufixo:"suf"};
     const parts = j.partes.map(p => [wkey(String(p.texto)).replace(/^-|-$/g, ""), kinds[p.tipo] || "raiz", String(p.sentido || "")]);
     if(parts.map(p => p[0]).join("") !== k) throw new Error("partes não batem");
-    LEIT.ai[k] = {pt:j.traducao ? String(j.traducao) : null, parts}; saveLeit();
+    LEIT.ai[k] = {pt:j.traducao ? String(j.traducao) : null, parts}; saveLeit(); ACACHE.clear();
     document.querySelectorAll(`.jw .w`).forEach(x => { if(wkey(x.dataset.w) === k) x.classList.remove("nf"); });
-    if(WSEL) openWord(WSEL);
+    refreshWord();
   }catch(e){
     box.innerHTML = `<div class="ptp">${e.code === "rate_limited" ? "Muitas perguntas seguidas. Espere um pouco e tente de novo." : "Não consegui uma análise confiável desta vez. Tente \"Perguntar ao Claude\" no chat."}</div>`;
   }
