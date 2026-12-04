@@ -308,6 +308,69 @@ h2.sec{font-size:1.85rem;letter-spacing:-.02em;margin:26px 0 6px}
 .tile:hover,.wkc:hover{border-color:color-mix(in srgb,var(--river) 45%,var(--line))}
 .closing{text-align:center;color:var(--muted);font-size:.85rem;margin:0}
 /*LEITURA-CSS*/
+/* gravar */
+#main > .hsec{margin-top:28px}
+#main > .hsec h3{margin:0 0 12px}
+.gv-hero{background:var(--deep) var(--pat);color:var(--on-deep);border-radius:22px;padding:18px;display:grid;gap:12px;margin-top:6px}
+.gv-hero .n{display:flex;gap:10px}
+.gv-hero .n div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+.gv-hero .n b{display:block;font-family:var(--f-display);font-size:1.6rem;line-height:1}
+.gv-hero .n span{font-size:.8rem;color:var(--on-deep-mut)}
+.gv-hero .go{margin:0;width:100%;background:var(--urucum);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--urucum) 55%,#000)}
+.gv-hero p{margin:0;color:var(--on-deep-mut);font-size:.95rem}
+.gv-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.gv-steps li{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:start}
+.gv-steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--pre-bg);color:var(--pre);display:grid;place-items:center;font-weight:800}
+.gv-steps b{font-family:var(--f-display)}
+.gv-steps span{color:var(--muted);font-size:.92rem;line-height:1.4}
+.gv-src{font-size:.85rem;color:var(--muted);line-height:1.5}
+.gv-src a{color:inherit}
+.gv-deck{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.gv-deck li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+.gv-deck .e{width:28px;text-align:center;font-size:1.2rem}
+.gv-deck .w{flex:1;min-width:0}
+.gv-deck .w b{display:block}
+.gv-deck .w span{color:var(--muted);font-size:.88rem}
+.gv-deck .bx{display:flex;gap:3px}
+.gv-deck .bx i{width:7px;height:16px;border-radius:2px;background:var(--line)}
+.gv-deck .bx i.on{background:var(--river)}
+#grav{position:fixed;inset:0;z-index:35;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#grav[hidden]{display:none}
+#grav .gtop{max-width:640px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;box-sizing:border-box}
+#grav .gx{border:0;background:transparent;color:var(--muted);font-size:1.3rem;cursor:pointer;width:36px;height:36px}
+#grav .gbar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+#grav .gbar i{display:block;height:100%;background:var(--urucum);border-radius:99px;transition:width .3s}
+#grav .gbody{flex:1;overflow:auto;max-width:640px;width:100%;margin:0 auto;padding:4px 16px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+#grav .gfoot{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+#grav .gfoot .in{max-width:640px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap}
+#grav .gfoot .btn{flex:1;margin:0;min-width:0}
+#grav .k{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--urucum)}
+#grav .ask{font-family:var(--f-display);font-size:1.25rem;font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+#grav .pt{font-size:1.6rem;font-weight:700;font-family:var(--f-display);line-height:1.2}
+#grav .emo{font-size:3rem;line-height:1}
+#grav .big{font-size:2.3rem;font-weight:800;line-height:1.15;word-break:break-word}
+#grav .big .seg span{padding:2px 6px}
+#grav .syl{display:flex;gap:6px;flex-wrap:wrap}
+#grav .syl span{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:1.3rem;font-weight:700}
+#grav .tip{color:var(--muted);font-size:.95rem;line-height:1.45}
+#grav .ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.45}
+#grav .ex span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+#grav .says{display:flex;gap:10px}
+#grav .says button{flex:1;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 0;font:inherit;font-weight:700;cursor:pointer}
+#grav .says button[aria-pressed="true"]{border-color:var(--river);background:color-mix(in srgb,var(--river) 14%,var(--surface));color:var(--river)}
+#grav .emos{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#grav .emos button{font-size:1.5rem;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 0;cursor:pointer}
+#grav .emos button[aria-pressed="true"]{border-color:var(--urucum);background:color-mix(in srgb,var(--urucum) 14%,var(--surface))}
+#grav input.hook{font:inherit;width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.pad{position:relative;border:2px dashed var(--line);border-radius:16px;background:var(--surface);height:clamp(150px,28vh,260px)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:14px;cursor:crosshair}
+.pad .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.95rem;pointer-events:none;text-align:center;padding:0 20px}
+.pad .clr{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.gv-grade{display:flex;gap:8px}
+.gv-grade .btn{flex:1;margin:0;padding-inline:6px;min-width:0}
+.gv-grade .bad{background:#B23A2E;box-shadow:0 4px 0 #7d241b}
+.gv-grade .mid{background:#B9851A;box-shadow:0 4px 0 #7f5a0e}
+
 .dsel{margin:10px 0 12px;padding:10px 12px;font-size:.95rem}
 .dict .dw{cursor:pointer;border-radius:4px}
 .dict .dw:hover,.dict .dw.sel{background:var(--pre-bg)}
@@ -449,7 +512,7 @@ body.chat-on #wsheet .acts button.ai{display:inline-block}
   <button data-tab="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>Revisar</button>
   <button data-tab="leit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg>Reuniões</button>
   <button data-tab="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg>Dicionário</button>
-  <button data-tab="gram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Gramática</button>
+  <button data-tab="grav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c2-1 3-3 4-5l9-9a2.1 2.1 0 0 1 3 3l-9 9c-2 1-4 2-5 4z"/><path d="M14 7l3 3"/></svg>Gravar</button>
 </div></nav>
 
 <div id="lessonRoot"></div>
@@ -471,6 +534,7 @@ let S = Object.assign({done:{}, xp:0, streak:{n:0,last:null}, stats:{}, unlockAl
 if(!S.games) S.games = {};
 if(!S.epoch) S.epoch = 1;
 if(!S.fav) S.fav = {};
+if(!S.grav) S.grav = {};
 // favoritas: chave pelo texto em ticuna (não muda quando as lições são remontadas); valor = hora (+ marcada, − desmarcada)
 const favKey = it => it.kind + "|" + norm(it.tcn);
 const isFav = it => it && it.tcn && (S.fav[favKey(it)] || 0) > 0;
@@ -560,6 +624,7 @@ function render(){
   if(TAB==="leit") { m.innerHTML = viewLeitura(); bindLeitura(); }
   if(TAB==="dic") { m.innerHTML = viewDic(); bindDic(); }
   if(TAB==="gram") { m.innerHTML = viewGram(); bindGram(); }
+  if(TAB==="grav") { m.innerHTML = viewGrav(); bindGrav(); }
   bindCommon();
 }
 
@@ -1284,6 +1349,9 @@ function mergeState(a, b){
   m.done = Object.assign({}, b.done, a.done);
   m.fav = Object.assign({}, b.fav);
   for(const [k, v] of Object.entries(a.fav||{})) if(Math.abs(v) > Math.abs(m.fav[k] || 0)) m.fav[k] = v;
+  m.grav = Object.assign({}, b.grav);
+  for(const [k, v] of Object.entries(a.grav||{})) if(!m.grav[k] || (v.t||0) >= (m.grav[k].t||0)) m.grav[k] = v;
+  m.gravd = ((a.gravd||{}).d||"") >= ((b.gravd||{}).d||"") ? a.gravd : b.gravd;
   m.xp = Math.max(a.xp||0, b.xp||0);
   const sa = a.streak||{}, sb = b.streak||{};
   m.streak = (sa.last||"") > (sb.last||"") ? sa : (sb.last||"") > (sa.last||"") ? sb : ((sa.n||0) >= (sb.n||0) ? sa : sb);
@@ -1323,7 +1391,7 @@ const canon = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Ar
   function absorb(remote){
     const before = canon(S);
     S = mergeState(S, remote);
-    if(!S.games) S.games = {}; if(!S.fav) S.fav = {};
+    if(!S.games) S.games = {}; if(!S.fav) S.fav = {}; if(!S.grav) S.grav = {};
     try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
     if(canon(S) !== before && !LS && !GS) render();
     if(canon(S) !== canon(remote)) window.syncPush();
@@ -1446,6 +1514,7 @@ document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#chat")
 /*LEITURA-JS*/
 /* ---------- tela inicial ---------- */
 const HIC = {
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c2-1 3-3 4-5l9-9a2.1 2.1 0 0 1 3 3l-9 9c-2 1-4 2-5 4z"/><path d="M14 7l3 3"/></svg>',
   rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
   game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.8" r="1" fill="currentColor"/></svg>',
   dic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg>',
@@ -1493,10 +1562,12 @@ function viewHome(){
   }
   const favs = favItems().length, weak = ALL.filter(it => S.stats[it.id] && S.stats[it.id].wrong > 0).length;
   h += `<section class="hsec"><h3>Praticar</h3><div class="tiles">
+    <button class="tile" data-go="grav"><span class="ic" style="background:#7A3E9D">${HIC.pen}</span><b>Gravar</b><span>${gravSummary()}</span></button>
     <button class="tile" data-go="treino"><span class="ic" style="background:var(--river)">${HIC.rev}</span><b>Revisar</b><span>${favs ? favs + (favs === 1 ? " favorita" : " favoritas") : "Sem favoritas ainda"}${weak ? " · " + weak + " com erro" : ""}</span></button>
     <button class="tile" data-go="jogos"><span class="ic" style="background:var(--urucum)">${HIC.game}</span><b>Jogos</b><span>Pares, memória e mais</span></button>
     <button class="tile" data-go="dic"><span class="ic" style="background:#2E4A7D">${HIC.dic}</span><b>Dicionário</b><span>${ALL.length} palavras e frases</span></button>
     <button class="tile" data-go="leit"><span class="ic" style="background:#9B6D17">${HIC.dic}</span><b>Reuniões</b><span>Apostila e Sentinela</span></button>
+    <button class="tile" data-go="gram"><span class="ic" style="background:#4F5B66">${HIC.dic}</span><b>Gramática</b><span>Prefixos, pronomes e sons</span></button>
   </div></section>`;
   return h + `</div>`;
 }
@@ -1965,6 +2036,175 @@ Regras: juntando os "texto" na ordem tem que dar exatamente "${k}" (minúsculas)
   }
 }
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#wsheet").hidden && $("#chat").hidden) closeWord(); });
+
+/* ---------- gravar: método baseado em estudos de memória ---------- */
+// caixas: 0 = aprendendo (mesma sessão), depois 1, 3, 7, 16, 35 e 90 dias
+const GDAYS = [0, 1, 3, 7, 16, 35, 90], GNEW = 5, DAYMS = 864e5;
+const GEMO = ["🏠","🌳","🐟","💧","🔥","☀️","🌙","👤","👥","❤️","🙏","📖","🗣️","👀","✋","🚶","🍽️","🛶","🌧️","🐦","👶","⭐","❓","💬"];
+function gravPool(){
+  const seen = new Set(Object.keys(S.grav)), out = [], add = it => { const k = favKey(it); if(seen.has(k)) return; seen.add(k); out.push(it); };
+  const ok = it => (it.kind === "vocab" || it.kind === "phrase") && it.tcn && tokens(it.tcn).length <= 3 && it.pt;
+  favItems().filter(ok).forEach(add);
+  ALL.filter(it => ok(it) && S.stats[it.id] && S.stats[it.id].seen).sort((a, b) => (S.stats[b.id].wrong || 0) - (S.stats[a.id].wrong || 0)).forEach(add);
+  ALL.filter(it => ok(it) && it.kind === "vocab").forEach(add);
+  return out;
+}
+const GBY = () => { const m = {}; ALL.forEach(it => { const k = favKey(it); if(!m[k]) m[k] = it; }); return m; };
+function gravDue(){ const now = Date.now(), by = GBY(); return Object.entries(S.grav).filter(([k, v]) => v.due <= now && by[k]).sort((a, b) => a[1].due - b[1].due).map(([k]) => by[k]); }
+function gravNewLeft(){ const d = S.gravd || {}; return Math.max(0, GNEW - (d.d === today() ? d.n : 0)); }
+function gravSummary(){ const d = gravDue().length, n = Object.keys(S.grav).length; return d ? d + (d === 1 ? " para revisar agora" : " para revisar agora") : n ? n + " palavras gravando" : "Um jeito novo de memorizar"; }
+let GEX = null;
+function gravExample(it){
+  if(!GEX){ GEX = ALL.filter(x => x.kind === "phrase" && x.pt && tokens(x.tcn).length >= 3); }
+  const w = norm(it.tcn); if(w.includes(" ")) return null;
+  return GEX.find(x => tokens(x.tcn).some(t => norm(t) === w)) || null;
+}
+function viewGrav(){
+  const due = gravDue().length, left = gravNewLeft(), deck = Object.keys(S.grav).length, by = GBY();
+  const can = due + Math.min(left, gravPool().length);
+  let h = `<h2 class="sec">Gravar</h2><p class="lead">Poucas palavras por dia, trabalhadas com a mão, a voz e o corpo, e lembradas de memória em dias espaçados.</p>
+  <div class="gv-hero"><div class="n"><div><b>${due}</b><span>para lembrar agora</span></div><div><b>${left}</b><span>novas hoje</span></div><div><b>${deck}</b><span>gravando</span></div></div>
+  ${can ? `<button class="btn go" id="gvgo">${due ? "Começar a sessão" : "Gravar palavras novas"}</button>` : `<p>Por hoje está feito. ${deck ? "Volte amanhã: lembrar depois de dormir é o que grava." : ""}</p>`}</div>`;
+  h += `<section class="hsec"><h3>Como funciona cada palavra nova</h3><ol class="gv-steps">
+  <li><b>Chute antes de ver</b><span>Você tenta dizer a palavra antes de ver a resposta. Errar o chute e depois ver o certo grava melhor do que só ler.</span></li>
+  <li><b>Fale em voz alta</b><span>Três vezes, sílaba por sílaba. Dizer a palavra em voz alta é lembrado melhor do que ler em silêncio.</span></li>
+  <li><b>Gesto e imagem</b><span>Você inventa um gesto e faz enquanto fala, e escolhe uma imagem. Em estudos com vocabulário novo, as palavras feitas com gesto foram as mais lembradas.</span></li>
+  <li><b>Escreva à mão</b><span>Com o dedo ou a caneta, primeiro olhando, depois de memória. Escrever à mão ativa mais o cérebro do que tocar em botões.</span></li>
+  <li><b>Lembre de memória, em dias espaçados</b><span>Daqui a pouco, amanhã, em 3 dias, 7, 16… Cada revisão é você puxando a palavra da cabeça, não escolhendo entre opções. Continue revisando mesmo as que já sabe.</span></li></ol></section>
+  <section class="hsec"><h3>Dica de horário</h3><p class="tip" style="margin:0;color:var(--muted)">Faça uma sessão à noite e outra de manhã. Dormir entre as duas faz reaprender mais rápido e esquecer menos.</p></section>`;
+  if(deck){
+    const rows = Object.entries(S.grav).sort((a, b) => a[1].due - b[1].due).slice(0, 60).map(([k, v]) => { const it = by[k]; if(!it) return ""; const d = Math.ceil((v.due - Date.now()) / DAYMS);
+      return `<li><span class="e">${esc(v.e || "·")}</span><span class="w"><b>${esc(it.tcn)}</b><span>${esc(ptOf(it))} · ${v.due <= Date.now() ? "revisar agora" : d <= 1 ? "amanhã" : "em " + d + " dias"}</span></span><span class="bx" aria-label="caixa ${v.b} de 6">${[1,2,3,4,5,6].map(i => `<i class="${v.b >= i ? "on" : ""}"></i>`).join("")}</span></li>`; }).join("");
+    h += `<section class="hsec"><h3>Suas palavras</h3><ul class="gv-deck">${rows}</ul></section>`;
+  }
+  h += `<section class="hsec"><h3>De onde vem o método</h3><p class="gv-src">
+  Lembrar de memória em vez de reler: <a href="https://pubmed.ncbi.nlm.nih.gov/18276894/" target="_blank" rel="noopener">Karpicke e Roediger, Science 2008</a> (palavras em suaíli: cerca de 80% lembradas contra 33 a 36%).<br>
+  Chutar antes de ver: <a href="https://discovery-pp.ucl.ac.uk/id/eprint/1399515/1/RPottsLastRevision.pdf" target="_blank" rel="noopener">Potts e Shanks</a>.<br>
+  Falar em voz alta: <a href="https://uwaterloo.ca/memory-attention-cognition-lab/sites/default/files/uploads/files/jep10.pdf" target="_blank" rel="noopener">MacLeod e outros, 2010</a>.<br>
+  Gesto e imagem: <a href="https://medicalxpress.com/news/2015-02-movements-images-vocabulary.pdf" target="_blank" rel="noopener">Mayer, Macedonia e outros, Current Biology 2015</a>.<br>
+  Escrever à mão: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10853352/" target="_blank" rel="noopener">Van der Weel e Van der Meer, 2024</a> e <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8641140" target="_blank" rel="noopener">estudo com letras árabes, 2021</a>.<br>
+  Dormir entre as sessões: <a href="https://www.sciencedaily.com/releases/2016/08/160822083446.htm" target="_blank" rel="noopener">Mazza e outros, 2016</a>.</p></section>`;
+  return h;
+}
+function bindGrav(){ const b = $("#gvgo"); if(b) b.onclick = startGrav; }
+
+// sessão
+let GS2 = null;
+function startGrav(){
+  const due = gravDue().slice(0, 25).map(it => ({it, mode:"rev"}));
+  const fresh = gravPool().slice(0, gravNewLeft()).map(it => ({it, mode:"new", step:0}));
+  GS2 = {q:[...due, ...fresh], i:0, total:due.length + fresh.length * 5, done:0, newDone:[], stats:{ok:0, mid:0, bad:0}};
+  let el = $("#grav"); if(!el){ el = document.createElement("div"); el.id = "grav"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Sessão de gravar"); document.body.appendChild(el); }
+  el.hidden = false; gravCard();
+}
+function gravClose(){ $("#grav").hidden = true; GS2 = null; render(); }
+function gravShell(body, foot){
+  const g = GS2, pct = Math.min(100, Math.round(100 * g.done / Math.max(1, g.total)));
+  $("#grav").innerHTML = `<div class="gtop"><button class="gx" id="gx" aria-label="Sair">✕</button><div class="gbar"><i style="width:${pct}%"></i></div></div><div class="gbody">${body}</div><div class="gfoot"><div class="in">${foot}</div></div>`;
+  $("#gx").onclick = gravClose;
+  $("#grav .gbody").scrollTop = 0;
+}
+function wordHTML(it){ const a = !/\s/.test(it.tcn.trim()) ? analyze(it.tcn) : null; return a && a.parts.length > 1 && !a.alt ? segHTML(it.tcn, a.parts) : esc(it.tcn); }
+function exHTML(it){ const x = gravExample(it); return x ? `<div class="ex">${esc(x.tcn)}<span>${esc(x.pt)}</span></div>` : ""; }
+function padHTML(ph){ return `<div class="pad"><canvas></canvas><div class="ph">${esc(ph)}</div><button class="clr" type="button">Limpar</button></div>`; }
+function bindPad(root){
+  const pad = root.querySelector(".pad"); if(!pad) return;
+  const c = pad.querySelector("canvas"), ph = pad.querySelector(".ph"), ctx = c.getContext("2d");
+  const size = () => { const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = getComputedStyle(document.body).color; };
+  size();
+  let down = false, last = null;
+  const pos = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.onpointerdown = e => { down = true; last = pos(e); c.setPointerCapture(e.pointerId); if(ph) ph.hidden = true; ctx.beginPath(); ctx.arc(last[0], last[1], 1.5, 0, 6.3); ctx.fill(); };
+  c.onpointermove = e => { if(!down) return; const p = pos(e); ctx.lineWidth = e.pressure && e.pointerType === "pen" ? 2 + 4 * e.pressure : 4; ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; };
+  c.onpointerup = c.onpointercancel = () => { down = false; };
+  pad.querySelector(".clr").onclick = () => { ctx.clearRect(0, 0, c.width, c.height); if(ph) ph.hidden = false; };
+  ctx.fillStyle = ctx.strokeStyle;
+}
+function gravCard(){
+  const g = GS2;
+  if(g.i >= g.q.length) return gravEnd();
+  const c = g.q[g.i], it = c.it, st = S.grav[favKey(it)] || {};
+  if(c.mode === "rev" || c.mode === "again"){
+    const body = `<div class="k">${c.mode === "again" ? "Lembrar de novo" : "Lembre de memória"}</div>${st.e ? `<div class="emo">${esc(st.e)}</div>` : ""}<div class="pt">${esc(ptOf(it))}</div>
+      <p class="tip">Fale em voz alta ou escreva à mão, sem olhar. Faça o seu gesto.</p>${padHTML("Escreva aqui com o dedo ou a caneta")}<div id="gans"></div>`;
+    gravShell(body, `<button class="btn" id="gshow">Mostrar a resposta</button>`); bindPad($("#grav"));
+    $("#gshow").onclick = () => {
+      $("#gans").innerHTML = `<div class="big">${wordHTML(it)}</div>${st.g ? `<p class="tip">Seu gancho: ${esc(st.g)}</p>` : ""}${exHTML(it)}`;
+      $("#grav .gfoot .in").innerHTML = `<div class="gv-grade" style="flex:1"><button class="btn bad" data-gr="0">Esqueci</button><button class="btn mid" data-gr="1">Quase</button><button class="btn" data-gr="2">Lembrei</button></div>`;
+      document.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => gravGrade(c, +b.dataset.gr));
+      $("#gans").scrollIntoView({block:"nearest"});
+    };
+    return;
+  }
+  // palavra nova: 4 passos
+  const steps = ["Chute antes de ver", "Fale em voz alta", "Gesto e imagem", "Escreva à mão"];
+  const head = `<div class="k">Palavra nova · passo ${c.step + 1} de 4 · ${steps[c.step]}</div>`;
+  const next = () => { c.step++; g.done++; if(c.step >= 4) return gravLearned(c); gravCard(); };
+  if(c.step === 0){
+    gravShell(`${head}<div class="pt">${esc(ptOf(it))}</div><p class="ask">Como você acha que se diz isso em Ticuna?</p><p class="tip">Fale um chute em voz alta ou escreva abaixo, mesmo sem saber. Errar aqui ajuda a gravar a resposta certa.</p>${padHTML("Seu chute")}`,
+      `<button class="btn" id="gnext">Ver a palavra</button>`); bindPad($("#grav")); $("#gnext").onclick = next;
+  } else if(c.step === 1){
+    const syl = spellChunks(it.tcn);
+    gravShell(`${head}<div class="big">${wordHTML(it)}</div><div class="pt" style="font-size:1.1rem;color:var(--muted)">${esc(ptOf(it))}</div>${syl.length > 1 ? `<div class="syl">${syl.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+      <p class="tip">Fale em voz alta, devagar, ${syl.length > 1 ? "sílaba por sílaba e depois inteira" : "três vezes"}. Toque a cada vez que falar.</p><div class="says">${[1,2,3].map(n => `<button type="button" aria-pressed="false">${n}ª vez</button>`).join("")}</div>${exHTML(it)}`,
+      `<button class="btn" id="gnext" disabled>Continuar</button>`);
+    const bs = [...document.querySelectorAll("#grav .says button")];
+    bs.forEach(b => b.onclick = () => { b.setAttribute("aria-pressed", "true"); if(bs.every(x => x.getAttribute("aria-pressed") === "true")) $("#gnext").disabled = false; });
+    $("#gnext").onclick = next;
+  } else if(c.step === 2){
+    const cur = st.e || "";
+    gravShell(`${head}<div class="big">${wordHTML(it)}</div><p class="ask">Invente um gesto para “${esc(ptOf(it))}” e faça o gesto enquanto fala a palavra.</p>
+      <p class="tip">Pode ser simples: apontar, segurar, andar com os dedos. Use sempre o mesmo gesto para esta palavra.</p>
+      <p class="tip" style="margin-bottom:-6px">Escolha uma imagem para ela:</p><div class="emos">${GEMO.map(e => `<button type="button" data-e="${e}" aria-pressed="${e === cur}">${e}</button>`).join("")}</div>
+      <input class="hook" id="ghook" maxlength="80" placeholder="Gancho (opcional): com o que o som parece em português?" value="${esc(st.g || "")}">`,
+      `<button class="btn" id="gnext">Fiz o gesto</button>`);
+    let e = cur;
+    document.querySelectorAll("#grav [data-e]").forEach(b => b.onclick = () => { e = b.dataset.e; document.querySelectorAll("#grav [data-e]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    $("#gnext").onclick = () => { c.e = e; c.g = $("#ghook").value.trim(); next(); };
+  } else if(c.step === 3){
+    if(!c.cover){
+      gravShell(`${head}<div class="big">${wordHTML(it)}</div><p class="tip">Copie a palavra à mão, olhando, falando cada sílaba enquanto escreve.</p>${padHTML("Copie aqui")}`, `<button class="btn" id="gnext">Agora de memória</button>`);
+      bindPad($("#grav")); $("#gnext").onclick = () => { c.cover = true; gravCard(); };
+    } else {
+      gravShell(`${head}${c.e ? `<div class="emo">${esc(c.e)}</div>` : ""}<div class="pt">${esc(ptOf(it))}</div><p class="tip">A palavra está escondida. Escreva de memória e faça o gesto.</p>${padHTML("Escreva de memória")}<div id="gans"></div>`, `<button class="btn" id="gshow">Conferir</button>`);
+      bindPad($("#grav"));
+      $("#gshow").onclick = () => { $("#gans").innerHTML = `<div class="big">${wordHTML(it)}</div>`; $("#grav .gfoot .in").innerHTML = `<button class="btn" id="gnext">Continuar</button>`; $("#gnext").onclick = next; };
+    }
+  }
+}
+function gravLearned(c){
+  const k = favKey(c.it), now = Date.now();
+  S.grav[k] = Object.assign({}, S.grav[k], {b:0, due:now + 10 * 60e3, e:c.e || "", g:c.g || "", n:0, t:now});
+  const d = S.gravd && S.gravd.d === today() ? S.gravd : {d:today(), n:0}; d.n++; S.gravd = d;
+  save();
+  GS2.newDone.push(c.it);
+  // depois de outras palavras, lembrar de memória ainda nesta sessão
+  GS2.q.push({it:c.it, mode:"again"});
+  GS2.i++; gravCard();
+}
+function gravGrade(c, gr){
+  const g = GS2, k = favKey(c.it), v = Object.assign({b:0, n:0}, S.grav[k]), now = Date.now();
+  g.stats[["bad","mid","ok"][gr]]++;
+  if(c.mode === "again"){
+    if(gr === 0){ g.q.push({it:c.it, mode:"again"}); g.total++; }
+    else { v.b = 1; v.due = now + DAYMS - 3 * 3600e3; }
+  } else {
+    if(gr === 2) v.b = Math.min(6, (v.b || 0) + 1);
+    if(gr === 0){ v.b = 1; g.q.push({it:c.it, mode:"again"}); g.total++; }
+    v.due = now + Math.max(1, GDAYS[Math.max(1, v.b)]) * DAYMS - 3 * 3600e3;
+  }
+  v.n = (v.n || 0) + 1; v.t = now; S.grav[k] = v;
+  const s = S.stats[c.it.id] || (S.stats[c.it.id] = {right:0, wrong:0, seen:0}); s.seen++; if(gr === 2) s.right++; if(gr === 0) s.wrong++;
+  save(); g.done++; g.i++; gravCard();
+}
+function gravEnd(){
+  const g = GS2, n = g.newDone.length;
+  gravShell(`<div class="k">Sessão feita</div><p class="ask">${n ? `Você começou a gravar ${n} ${n === 1 ? "palavra nova" : "palavras novas"}.` : "Revisão feita."}</p>
+    <p class="tip">Lembrei ${g.stats.ok} · Quase ${g.stats.mid} · Esqueci ${g.stats.bad}</p>
+    <div class="ex">Faça a próxima revisão hoje à noite, antes de dormir, e de novo amanhã cedo. Lembrar depois de dormir é o que mais grava. Cada vez que lembrar, faça o gesto e fale em voz alta.</div>`,
+    `<button class="btn" id="gend">Concluir</button>`);
+  $("#gend").onclick = gravClose;
+}
 
 /* ---------- início ---------- */
 setTab("inicio"); // o app sempre abre na tela inicial
