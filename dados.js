@@ -4,10 +4,10 @@ window.CURSO = {
   etapa1: [
     { id: "e1-1", titulo: "Cumprimentar cada pessoa", fonte: "pdf",
       itens: [
-        { tcn: "Numae pa ó", pt: "oi (homem idoso, com carinho, como \"oi, vovô\")", fig: "idoso" },
-        { tcn: "Numae pa nó", pt: "oi (mulher idosa, como \"oi, vovó\")", fig: "idosa" },
-        { tcn: "Numae pa ya", pt: "oi (menino)", fig: "menino" },
-        { tcn: "Numae pa mi", pt: "oi (menina)", fig: "menina" }
+        { tcn: "Numae pa ó", gl: ["oi", "ó (chamando)", "vovô"], pt: "oi (homem idoso, com carinho, como \"oi, vovô\")", fig: "idoso" },
+        { tcn: "Numae pa nó", gl: ["oi", "ó (chamando)", "vovó"], pt: "oi (mulher idosa, como \"oi, vovó\")", fig: "idosa" },
+        { tcn: "Numae pa ya", gl: ["oi", "ó (chamando)", "menino"], pt: "oi (menino)", fig: "menino" },
+        { tcn: "Numae pa mi", gl: ["oi", "ó (chamando)", "menina"], pt: "oi (menina)", fig: "menina" }
       ],
       quiz: [
         { cena: "Uma senhora idosa abre a porta.", fig: "idosa", certo: 1 },
@@ -175,5 +175,14 @@ window.CURSO = {
         { tcn: "Ngetchutchu duü̃ü̃gümaã nüü̃ niu na ãẽ'gacü yiĩü̃ ya Tupana", pt: "Jesus prega sobre o Reino de Deus", fonte: "Histórias da Bíblia, história 78" }
       ]
     }
+  },
+  // significado curto de palavras do curso (vale mais que o analisador automático)
+  glossas: {
+    "numae": "oi", "pa": "ó (chamando)", "mémaré": "tudo bem", "marü": "já", "cudue": "você comeu",
+    "ngetá": "onde", "cuũ": "você vai", "naputchaü̃": "quer chover", "cuéga": "seu nome", "ngetácü̃ãꞌ": "de onde",
+    "cupé": "você mora", "nhure": "quanto", "curü": "seu (de você)", "taunecü": "ano(s)",
+    "teé": "quem", "ta'acü": "o quê", "nhuãcü": "como", "ngeü̃rüüü̃": "qual", "tü'cüü": "por quê", "nhugu": "quando", "e'na": "será que",
+    "rü": "rü (e / marca)", "niĩ": "é", "tchiĩ": "eu sou", "quiĩ": "você é", "tiĩ": "ela é", "tiĩgü": "somos", "piĩgü": "vocês são", "niĩgü": "eles são",
+    "tchama": "eu", "pema": "vocês", "amücü": "amigo", "i": "o, a", "ũ": "não é?"
   }
 };

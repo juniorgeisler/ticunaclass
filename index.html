@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F5F8FF;--card:#FFFFFF;--ink:#0F1E3D;--muted:#55617A;--soft:#687390;--line:#DCE3F2;--line2:#C3CDE3;--blue:#1D4ED8;--blue2:#1E40AF;--sun:#FACC15;--onsun:#1F1A05;--okbg:#DBEAFE;--ok:#1E3A8A;--warnbg:#FEF3C7;--warn:#92400E;--night:#0F1E3D;--night2:#1A2C52}
+:root{--bg:#F6F8FA;--card:#FFFFFF;--ink:#14293A;--muted:#526172;--soft:#66758A;--line:#DCE3EA;--line2:#C3CDD8;--blue:#00508F;--blue2:#003F72;--sun:#FFCD82;--onsun:#4F3815;--okbg:#DDEFFF;--ok:#00508F;--warnbg:#FFF0D9;--warn:#8F5601;--night:#14293A;--night2:#1F3A52;--sky:#ADDBFF}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
@@ -32,7 +32,7 @@ h1{font-size:28px}h2{font-size:20px}
 .tema.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tema.on .n{background:#fff;color:var(--blue)}
 .tema.done .n{background:var(--okbg);color:var(--ok)}
-.sub{font-size:13px;color:var(--muted)}.tema.on .sub{color:#E0E8FF}
+.sub{font-size:13px;color:var(--muted)}.tema.on .sub{color:#DCEEFF}
 .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px}
 .b-ok{color:var(--ok);background:var(--okbg)}.b-warn{color:var(--warn);background:var(--warnbg)}
 .btn{min-height:48px;border-radius:14px;border:none;font-weight:700;padding:0 16px}
@@ -56,13 +56,13 @@ h1{font-size:28px}h2{font-size:20px}
 .reveal{border:none;background:none;padding:0;text-align:left;color:var(--soft);font-size:14px}
 .reveal.shown{color:var(--ink)}
 .drop{min-height:56px;border-radius:12px;border:2px dashed var(--line2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff}
-.drop.ok{border-color:#2563EB;background:#EFF6FF}.drop.no{border-color:#D97706}
+.drop.ok{border-color:var(--blue);background:#EEF7FF}.drop.no{border-color:#D97706}
 .chip{font-weight:600;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px}
 .tiles button{min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:600;padding:0 12px}
 .tiles button:disabled{background:#EDF1F9;color:#A9B6D3;cursor:default}
 .opt{min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:600;text-align:left;padding:10px 14px;width:100%}
-.opt.ok{border-color:#2563EB;background:#EFF6FF}.opt.no{border-color:#D97706;background:#FFFBEB}
+.opt.ok{border-color:var(--blue);background:#EEF7FF}.opt.no{border-color:#C27A0E;background:#FFF8EC}
 .msg{font-size:14px;font-weight:600;min-height:21px}.msg.ok{color:var(--ok)}.msg.no{color:var(--warn)}
 .bubble{max-width:85%;border-radius:16px;padding:12px 14px}
 .bubble.m{background:#fff;border:1px solid var(--line);align-self:flex-start}
@@ -73,7 +73,43 @@ h1{font-size:28px}h2{font-size:20px}
 .check{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px}
 .lbl{font-size:11px;font-weight:600;color:var(--soft)}
 .banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px}
-.fig{width:48px;height:48px;border-radius:24px;background:#FEF9C3;color:var(--blue2);display:grid;place-items:center;flex:none}
+.fig{width:48px;height:48px;border-radius:24px;background:#FFF0D9;color:var(--blue2);display:grid;place-items:center;flex:none}
+/* barra de baixo */
+.nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:4px 4px 10px;z-index:5}
+.nav button{flex:1;min-height:56px;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);font-size:11px;font-weight:600}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=page]{color:var(--blue)}
+.nav button[aria-current=page] .pill{background:var(--sky)}
+.nav .pill{border-radius:12px;padding:3px 14px;display:grid;place-items:center}
+.hero{background:var(--blue);color:#fff;padding:22px 18px 20px;border-radius:0 0 26px 26px;display:grid;gap:14px}
+.hero .glass{background:rgba(255,255,255,.13);border-radius:16px;padding:14px;display:grid;gap:8px}
+.streak{background:var(--sun);color:var(--onsun);border-radius:14px;padding:6px 10px;text-align:center;min-width:56px}
+.bar5{height:6px;border-radius:3px;background:#E3E9F0;overflow:hidden}.bar5 i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+/* tradução por cores */
+.cw{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:baseline}
+.cw .w{display:inline-flex;align-items:baseline;border-bottom:3px solid currentColor;padding-bottom:1px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;line-height:1.25}
+.cw .w .af{font-size:14px;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:5px;padding:0 3px}
+.cw .w.q{border-bottom-style:dotted}
+.gl{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;font-weight:600;line-height:1.35;margin-top:6px}
+.sent{border-top:1px dashed var(--line2);margin-top:8px;padding-top:8px;font-size:15px;font-weight:600}
+.sent .lbl{display:block;margin-bottom:2px}
+.thumb{width:72px;height:41px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#E3E9F0}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:90px}
+.chart i{flex:1;border-radius:3px 3px 0 0;background:var(--sky);min-height:3px}
+.chart i.now{background:var(--blue)}
+.letters{display:flex;flex-wrap:wrap;gap:6px}
+.letters button{width:40px;height:44px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:700}
+.letters button:disabled{opacity:.35}
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700}
+.slots span{min-width:22px;border-bottom:3px solid var(--ink);text-align:center}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mem button{min-height:72px;border-radius:12px;border:2px solid var(--line);background:var(--night);color:#fff;font-weight:700;font-size:13px;padding:4px}
+.mem button.up{background:#fff;color:var(--ink)}.mem button.done{background:#EEF7FF;color:var(--soft);border-color:var(--sky)}
+.rb{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.rb.h{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px}
 #gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:24px;z-index:9}
 #gate[hidden]{display:none}
 .hide{display:none!important}
@@ -90,6 +126,8 @@ h1{font-size:28px}h2{font-size:20px}
 <video id="vid" playsinline preload="metadata" class="hide"></video>
 <script src="firebase-config.js"></script>
 <script src="dados.js"></script>
+<script src="lex.js"></script>
+<script src="reunioes.js"></script>
 <script>
 {
 const C = window.CURSO, $app = document.getElementById("app"), vid = document.getElementById("vid");
@@ -98,7 +136,7 @@ const KEY = "cursoTicuna.v1";
 let P; try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { P = {}; }
 P.feitas = P.feitas || {}; P.aprov = P.aprov || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} if (window.__sync) window.__sync(P); };
-let V = { tela: "home", aba: "v" }; // estado da tela
+let V = { tela: "home", aba: "i" }; // estado da tela
 const ir = o => { pararTrecho(); V = Object.assign({}, o); desenhar(); scrollTo(0, 0); };
 const icoBack = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const icoPlay = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>';
@@ -155,32 +193,248 @@ async function montarVideo(u) {
 }
 
 /* ---------- telas ---------- */
-function home() {
-  const aba = V.aba;
-  const tabs = `<div class="seg tabs" role="tablist">${[["v","Vídeos"],["g","Gramática"],["a","Arquivo"]].map(([k, n]) => `<button role="tab" aria-pressed="${aba === k}" data-aba="${k}">${n}</button>`).join("")}</div>`;
-  let corpo = "";
-  if (aba === "v") {
-    const pend = C.unidades.governo.falas.filter((f, i) => f.fonte === "confirmar" && !P.aprov["governo:" + i]).length;
-    const cardL = (l, eb) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-${l.dialogo ? "dl" : "l"}="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${eb} · ${P.feitas[l.id] ? "feita" : l.fonte === "pdf" ? "frases do seu PDF" : l.fonte === "aula5" ? "Aula 5" : "Aula 4"}</span></span>${icoNext}</button>`;
-    const e1 = C.etapa1.map(l => cardL(l, "Etapa 1")).join("");
-    const temas = C.temas.map((t, i) => {
-      const feito = P.feitas["u:" + t.id];
-      const foto = t.img ? `<img src="${t.img}" alt="" loading="lazy" style="width:72px;height:41px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#E3E9F6">` : `<span class="n">${i + 1}</span>`;
-      if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}">${foto}<span style="flex:1"><span style="display:block;font-weight:700">${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}</span></span>${icoNext}</button>`;
-      return `<div class="card tema" style="opacity:.75">${foto}<span style="flex:1"><span style="display:block;font-weight:600">${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · em preparação</span></span></div>`;
-    }).join("");
-    corpo = `${pend ? `<button class="banner" data-go="conferir" style="border:none;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center">${pend} frases para você conferir ouvindo ${icoNext}</button>` : ""}
-    <div class="eyebrow" style="margin-top:4px">ETAPA 1 · CHEGAR E PUXAR CONVERSA</div>${e1}
+/* ---------- tradução por cores ---------- */
+const CORES = ["#00508F", "#8F5601", "#047857", "#B4235A", "#6D28D9", "#0E7490"];
+const CURSO_PT = {}; // palavras do próprio curso (vocabulário dos vídeos e lições)
+Object.values(C.unidades).forEach(U => U.vocab.forEach(v => { CURSO_PT[v.tcn.toLowerCase()] = v.pt; }));
+function anal(w) {
+  const k = w.toLowerCase().replace(/[ꞌ’]/g, "'");
+  const g = C.glossas && C.glossas[k.normalize("NFC")];
+  if (g) return { pt: g, parts: [[w, "raiz", g]], known: true };
+  if (CURSO_PT[k]) return { pt: CURSO_PT[k], parts: [[w, "raiz", CURSO_PT[k]]], known: true };
+  try { return window.analisar ? window.analisar(w) : { parts: [[w, "raiz", ""]], known: false }; } catch (e) { return { parts: [[w, "raiz", ""]], known: false }; }
+}
+function brilho(a) { // significado curto da palavra inteira
+  if (a.pt) return window.curto ? window.curto(a.pt) : a.pt;
+  const m = a.parts.map(p => p[2]).filter(Boolean);
+  return m.length ? m.join(" + ") : "?";
+}
+// texto Ticuna em cores; aberto = mostra a tradução palavra por palavra e o sentido
+function cores(txt, pt, id, gl) {
+  const aberto = !!V["c_" + id];
+  const toks = [...String(txt).matchAll(/[\p{L}\p{M}'ꞌ’]+|[^\p{L}\p{M}'ꞌ’]+/gu)].map(m => m[0]);
+  let n = 0; const ws = [], gls = [];
+  toks.forEach(t => {
+    if (!/[\p{L}]/u.test(t)) { if (t.trim()) ws.push(`<span style="font-size:18px;font-weight:700">${esc(t.trim())}</span>`); return; }
+    const cor = CORES[n % CORES.length], a = gl && gl[n] ? { pt: gl[n], parts: [[t, "raiz", gl[n]]], known: true } : anal(t), w = t.normalize("NFC"); n++;
+    let pos = 0, partes = a.parts.length > 1 && a.parts.map(p => p[0]).join("").length === w.length ? a.parts : [[w, "raiz"]];
+    const html = partes.map(([f, kind]) => { const sl = w.slice(pos, pos + f.length); pos += f.length; return kind === "raiz" ? esc(sl) : `<span class="af">${kind === "pre" ? esc(sl) + "-" : "-" + esc(sl)}</span>`; }).join("");
+    ws.push(`<span class="w${a.known ? "" : " q"}" style="color:${cor}">${html}</span>`);
+    gls.push(`<span style="color:${cor}">${esc(brilho(a))}</span>`);
+  });
+  return `<div class="cw" lang="tca">${ws.join("")}</div>` +
+    (aberto ? `<div class="gl">${gls.join("")}</div>${pt ? `<div class="sent"><span class="lbl">SENTIDO EM PORTUGUÊS</span>${esc(pt)}</div>` : ""}` : "") +
+    `<button class="reveal" data-rev="c_${id}" style="margin-top:6px">${aberto ? "esconder português" : "ver em português"}</button>`;
+}
+
+/* ---------- progresso para o perfil ---------- */
+P.dias = P.dias || {}; P.sabe = P.sabe || {}; P.erros = P.erros || {}; P.jogos = P.jogos || {}; P.falas = P.falas || {}; P.lidos = P.lidos || {};
+const hoje = () => new Date().toISOString().slice(0, 10);
+setInterval(() => { if (document.visibilityState === "visible") { P.dias[hoje()] = (P.dias[hoje()] || 0) + 1; save(); } }, 60000);
+if (!P.dias[hoje()]) { P.dias[hoje()] = 0; }
+const acertou = t => { if (t) { P.sabe[t] = (P.sabe[t] || 0) + 1; } };
+const errou = t => { if (t) { P.erros[t] = (P.erros[t] || 0) + 1; } };
+function seguidos() { let n = 0; const d = new Date(); for (;;) { const k = d.toISOString().slice(0, 10); if (P.dias[k] == null) { if (n === 0 && k === hoje()) { d.setDate(d.getDate() - 1); continue; } break; } n++; d.setDate(d.getDate() - 1); } return n; }
+
+/* ---------- ícones da barra ---------- */
+const NI = {
+  i: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+  p: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/>',
+  r: '<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3"/><path d="M20 5v13h-7"/>',
+  j: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17.5 13.5h.01"/>',
+  e: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+};
+const nav = aba => `<nav class="nav" aria-label="Seções">${[["i","Início"],["p","Pregar"],["r","Reuniões"],["j","Jogos"],["e","Perfil"]].map(([k, n]) => `<button data-aba="${k}" ${aba === k ? 'aria-current="page"' : ""}><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k]}</svg></span>${n}</button>`).join("")}</nav>`;
+
+/* ---------- telas da barra ---------- */
+function semanaAtual() {
+  const R = (window.REUNIOES || []).slice().sort((a, b) => a.week.localeCompare(b.week));
+  const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7), k = y + "-" + String(w).padStart(2, "0");
+  return R.find(x => x.week === k) || R.filter(x => x.week <= k).pop() || R[R.length - 1];
+}
+const ptBloco = (d, i) => P.lidos[d.id + ":" + i];
+function pctDoc(d) { const n = d.blocks.length; return n ? Math.round(100 * d.blocks.filter((_, i) => ptBloco(d, i)).length / n) : 0; }
+const NOMEDOC = { apostila: "APOSTILA · VIDA E MINISTÉRIO", sentinela: "A SENTINELA · ESTUDO" };
+
+function abaInicio() {
+  const nome = (window.__auth && window.__auth.user && (window.__auth.user.displayName || "").split(" ")[0]) || "";
+  const u = P.ult, sem = semanaAtual();
+  const e1 = C.etapa1.filter(l => P.feitas[l.id]).length, g = C.gram.filter(l => P.feitas[l.id]).length;
+  const prontos = C.temas.filter(t => t.pronto), feitos = prontos.filter(t => P.feitas["u:" + t.id]).length;
+  const cont = u ? `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">CONTINUAR DE ONDE PAROU</div><div style="font-size:18px;font-weight:700">${esc(u.titulo)}</div><button class="btn sun" style="justify-self:start" data-cont="1">Continuar</button></div>`
+    : `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">COMECE POR AQUI</div><div style="font-size:18px;font-weight:700">Cumprimentar cada pessoa</div><button class="btn sun" style="justify-self:start" data-l="e1-1">Começar</button></div>`;
+  return `<div class="hero"><div class="row" style="justify-content:space-between"><div><div style="font-size:14px;opacity:.85">Numae${nome ? ", " + esc(nome) : ""}!</div><h1 style="font-size:26px">Aprender pregando</h1></div><div class="streak"><b style="font-family:'Space Grotesk';font-size:20px;display:block">${seguidos()}</b><span style="font-size:10px;font-weight:700">DIAS</span></div></div>${cont}</div>
+  <div class="main">${window.__loginInfo || ""}
+  <div class="eyebrow">HOJE</div>
+  <div class="grid2" style="gap:10px"><button data-aba="r" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Reunião da semana</span><span class="sub">${sem ? esc(sem.docs[0].title || sem.label) : "Apostila e Sentinela"}</span></button>
+  <button data-jogo="forca" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Jogo do dia</span><span class="sub">Forca com palavras dos vídeos</span></button></div>
+  <div class="eyebrow" style="margin-top:6px">SEUS BLOCOS</div>
+  ${[["P", "Pregação com vídeos", `Etapa 1: ${e1} de ${C.etapa1.length} · conversas: ${feitos} de ${C.temas.length}`, (e1 + feitos) / (C.etapa1.length + C.temas.length), "p", "#DDEFFF", "#00508F"],
+     ["G", "Gramática", `${g} de ${C.gram.length} lições`, g / C.gram.length, "p", "#DCF5E8", "#047857"],
+     ["R", "Reuniões", sem ? `Esta semana: ${Math.round((pctDoc(sem.docs[0]) + pctDoc(sem.docs[1] || sem.docs[0])) / 2)}% lido` : "", sem ? (pctDoc(sem.docs[0]) + pctDoc(sem.docs[1] || sem.docs[0])) / 200 : 0, "r", "#FFF0D9", "#8F5601"]]
+    .map(([sg, n, sub, pc, aba, f, c]) => `<button class="card row" data-aba="${aba}" style="gap:14px;text-align:left;width:100%"><span style="width:46px;height:46px;border-radius:14px;background:${f};color:${c};display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:18px;flex:none">${sg}</span><span style="flex:1;display:grid;gap:4px"><b>${n}</b><span class="sub">${esc(sub)}</span><span class="bar5"><i style="width:${Math.round(pc * 100)}%;background:${c}"></i></span></span></button>`).join("")}
+  </div>`;
+}
+
+function abaPregar() {
+  const pend = C.unidades.governo.falas.filter((f, i) => f.fonte === "confirmar" && !P.aprov["governo:" + i]).length;
+  const cardL = (l, eb) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-${l.dialogo ? "dl" : "l"}="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${eb} · ${P.feitas[l.id] ? "feita" : l.fonte === "pdf" ? "frases do seu PDF" : l.fonte === "aula5" ? "Aula 5" : "Aula 4"}</span></span>${icoNext}</button>`;
+  const temas = C.temas.map((t, i) => {
+    const feito = P.feitas["u:" + t.id];
+    const foto = t.img ? `<img class="thumb" src="${t.img}" alt="">` : `<span class="n">${i + 1}</span>`;
+    if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}">${foto}<span style="flex:1"><span style="display:block;font-weight:700">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}</span></span>${icoNext}</button>`;
+    return `<div class="card tema" style="opacity:.75">${foto}<span style="flex:1"><span style="display:block;font-weight:600">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · em preparação</span></span></div>`;
+  }).join("");
+  return top("PREGAR", "Pregação com vídeos").replace('data-act="voltar"', 'data-aba="i"') + `<div class="main">
+    ${pend ? `<button class="banner" data-go="conferir" style="border:none;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center">${pend} frases para você conferir ouvindo ${icoNext}</button>` : ""}
+    <div class="eyebrow">ETAPA 1 · CHEGAR E PUXAR CONVERSA</div>${C.etapa1.map(l => cardL(l, "Etapa 1")).join("")}
     <div class="eyebrow" style="margin-top:4px">ETAPA 2 · AS 10 CONVERSAS</div>${temas}
-    <button class="card" data-go="revisao" style="border:2px dashed var(--line2);text-align:left;font-weight:600">Revisão com jogo · palavras dos vídeos</button>`;
-  } else if (aba === "g") {
-    corpo = `<div class="eyebrow" style="margin-top:4px">GRAMÁTICA · LIÇÕES CURTAS</div>${C.gram.map(l => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-l="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${P.feitas[l.id] ? "feita" : "Aula 4"}</span></span>${icoNext}</button>`).join("")}
-    <div class="card"><p class="sub" style="font-size:14px;margin:0">Depois vêm pronomes e prefixos, verbos, sufixos e construção de palavras.</p></div>`;
-  } else {
-    corpo = `<div class="card"><div class="big">Arquivo</div><p class="sub" style="font-size:15px">A Trilha antiga continua aqui, com o seu progresso salvo neste aparelho.</p><a class="btn blue" href="trilha/" style="display:inline-flex;align-items:center;text-decoration:none">Abrir a Trilha antiga</a></div>`;
+    <div class="eyebrow" style="margin-top:4px">GRAMÁTICA</div>${C.gram.map(l => cardL(l, "Gramática")).join("")}
+    <button class="card" data-go="revisao" style="border:2px dashed var(--line2);text-align:left;font-weight:600">Revisão com jogo · palavras dos vídeos</button></div>`;
+}
+
+function abaReunioes() {
+  const R = (window.REUNIOES || []).slice().sort((a, b) => b.week.localeCompare(a.week)), cur = semanaAtual();
+  if (!cur) return top("REUNIÕES", "Reuniões") + `<div class="main"><p class="sub">Ainda não há reuniões aqui.</p></div>`;
+  const doc = (w, d) => `<button class="card" data-doc="${w.week}|${d.kind}" style="text-align:left;width:100%;display:grid;gap:6px"><span class="eyebrow" style="color:${d.kind === "apostila" ? "#8F5601" : "#00508F"}">${NOMEDOC[d.kind] || d.kind}</span><b style="font-size:17px">${esc(d.title || w.label)}</b><span class="sub">${esc(d.ptitle || "")}</span><span class="bar5"><i style="width:${pctDoc(d)}%;background:${d.kind === "apostila" ? "#8F5601" : "#00508F"}"></i></span></button>`;
+  return `<div class="top" style="padding-top:22px"><div><div class="eyebrow">REUNIÕES</div><h1>Esta semana</h1></div></div><div class="main">
+    <div class="sub">${esc(cur.plabel || cur.label)}</div>${cur.docs.map(d => doc(cur, d)).join("")}
+    <p class="sub" style="margin:0">Toque numa frase para ver a tradução por cores. A frase lida fica marcada.</p>
+    <details><summary class="eyebrow" style="cursor:pointer;min-height:44px;display:flex;align-items:center">OUTRAS SEMANAS</summary><div style="display:grid;gap:10px">${R.filter(w => w !== cur).map(w => `<div class="sub" style="margin-top:6px">${esc(w.plabel || w.label)}</div>` + w.docs.map(d => doc(w, d)).join("")).join("")}</div></details></div>`;
+}
+
+function leitor() {
+  const [wk, kind] = V.doc.split("|"); const w = (window.REUNIOES || []).find(x => x.week === wk); const d = w.docs.find(x => x.kind === kind);
+  const tit = new Set(["title", "wdate", "kick", "wsec", "cap", "focusk"]);
+  const corpo = d.blocks.map((b, i) => {
+    if (!b.s) return "";
+    const lido = ptBloco(d, i), aberto = V.blk === i;
+    if (aberto) return `<div class="card" style="border-color:var(--blue);display:grid;gap:4px">${cores(b.s, b.pt || "", "r" + i)}</div>`;
+    return `<button class="rb${tit.has(b.t) ? " h" : ""}" data-blk="${i}" style="${lido ? "color:var(--soft)" : ""}">${lido ? "✓ " : ""}${esc(b.s)}</button>`;
+  }).join("");
+  return top(NOMEDOC[d.kind] || "REUNIÃO", d.title || w.label) + `<div class="main"><div class="bar5"><i style="width:${pctDoc(d)}%"></i></div>${corpo}</div>`;
+}
+
+/* ---------- jogos ---------- */
+const JOGOS = [
+  { id: "forca", ico: "A_", nome: "Forca", desc: "Descubra a palavra em Ticuna, letra por letra.", u: "palavras" },
+  { id: "anagrama", ico: "↻", nome: "Anagrama", desc: "Coloque as letras na ordem certa.", u: "palavras" },
+  { id: "vf", ico: "✓✗", nome: "Verdadeiro ou falso", desc: "60 segundos: a tradução está certa?", u: "acertos" },
+  { id: "memoria", ico: "▣", nome: "Jogo da memória", desc: "Vire as cartas e junte a palavra com o significado.", u: "jogadas", menor: true },
+  { id: "lacuna", ico: "_?", nome: "Complete a frase", desc: "Escolha a palavra que falta nas frases.", u: "frases" }
+];
+function poolPal() { // primeiro as palavras do curso, depois as da Trilha
+  const curso = [];
+  Object.values(C.unidades).forEach(U => U.vocab.forEach(v => curso.push({ t: v.tcn, p: v.pt })));
+  [...C.etapa1, ...C.gram].forEach(l => (l.chaves || []).forEach(c => curso.push({ t: c.tcn, p: c.pt })));
+  const resto = ((window.POOL && window.POOL.palavras) || []).filter(x => /^[\p{L}\p{M}']{3,12}$/u.test(x.t) && x.p.length < 40);
+  return [...curso, ...shuf(resto).slice(0, 60)];
+}
+function poolFrases() {
+  const fr = [];
+  Object.values(C.unidades).forEach(U => U.bonus.forEach(b => fr.push({ t: b.tcn, p: b.pt })));
+  [...C.etapa1, ...C.gram].forEach(l => (l.itens || []).forEach(it => { if (it.tcn.split(" ").length >= 3) fr.push({ t: it.tcn, p: it.pt }); }));
+  return [...fr, ...shuf((window.POOL && window.POOL.frases) || []).filter(f => f.t.split(" ").length >= 3 && f.t.split(" ").length <= 8).slice(0, 20)];
+}
+function abaJogos() {
+  return `<div class="top" style="padding-top:22px"><div><div class="eyebrow">JOGOS</div><h1>Jogos</h1></div></div><div class="main"><p class="sub" style="margin:0">Usam primeiro as palavras dos vídeos e das lições.</p>` +
+    JOGOS.map(g => `<button class="card row" data-jogo="${g.id}" style="gap:14px;text-align:left;width:100%"><span style="width:46px;height:46px;border-radius:14px;background:var(--okbg);color:var(--blue);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;flex:none">${g.ico}</span><span style="flex:1"><b style="display:block">${g.nome}</b><span class="sub">${g.desc}</span></span><span class="sub" style="font-weight:700;color:var(--warn)">${P.jogos[g.id] != null ? P.jogos[g.id] + " " + g.u : ""}</span></button>`).join("") + `</div>`;
+}
+const norm = s => s.normalize("NFC").toLowerCase();
+const letras = w => [...norm(w).normalize("NFD")].reduce((a, c) => { if (/\p{M}/u.test(c) && a.length) a[a.length - 1] += c; else a.push(c); return a; }, []).map(x => x.normalize("NFC"));
+function fimJogo(pts) {
+  const g = JOGOS.find(x => x.id === V.jogo), ant = P.jogos[g.id];
+  const rec = ant == null || (g.menor ? pts < ant : pts > ant); if (rec) P.jogos[g.id] = pts; save();
+  V.fim = { pts, rec };
+}
+function jogo() {
+  const g = JOGOS.find(x => x.id === V.jogo), J = V.J;
+  let corpo = "";
+  if (V.fim) corpo = `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">${V.fim.rec ? "Novo recorde!" : "Fim de jogo"}</div><div style="font-family:'Space Grotesk';font-size:40px;font-weight:700;color:var(--blue)">${V.fim.pts}</div><div class="sub">${g.u}</div></div>`;
+  else if (g.id === "forca") {
+    const ls = letras(J.w.t), mostra = ls.map(c => J.tent.includes(c) || !/\p{L}/u.test(c) ? c : "");
+    const erros = J.tent.filter(c => !ls.includes(c)).length, ganhou = mostra.every(Boolean);
+    const teclado = [...new Set([...ls.filter(c => /\p{L}/u.test(c)), ..."aeiouücdgmnrt".split("")])].sort();
+    corpo = `<div class="card" style="display:grid;gap:14px;text-align:center"><div class="sub">Dica: ${esc(J.w.p)}</div><div class="slots">${mostra.map(c => `<span>${esc(c)}</span>`).join("")}</div><div class="sub">Erros: ${erros} de 6 · palavras: ${J.pts}</div></div>
+      ${ganhou || erros >= 6 ? `<div class="msg ${ganhou ? "ok" : "no"}">${ganhou ? "Acertou!" : "Era: " + esc(J.w.t)}</div><button class="btn blue" data-jg="prox">${erros >= 6 ? "Ver pontos" : "Próxima palavra"}</button>` : `<div class="letters">${teclado.map(c => `<button data-letra="${esc(c)}" ${J.tent.includes(c) ? "disabled" : ""}>${esc(c)}</button>`).join("")}</div>`}`;
+  } else if (g.id === "anagrama") {
+    const ok = J.resp.map(i => J.ls[i]).join("") === letras(J.w.t).join("");
+    corpo = `<div class="card" style="display:grid;gap:14px;text-align:center"><div class="sub">Significa: ${esc(J.w.p)}</div><div class="slots">${letras(J.w.t).map((_, i) => `<span>${J.resp[i] != null ? esc(J.ls[J.resp[i]]) : ""}</span>`).join("")}</div><div class="sub">Palavras: ${J.pts} de ${J.n}</div></div>
+      ${J.resp.length === J.ls.length ? `<div class="msg ${ok ? "ok" : "no"}">${ok ? "Certo!" : "Era: " + esc(J.w.t)}</div><button class="btn blue" data-jg="prox">${J.n >= 8 ? "Ver pontos" : "Próxima"}</button>` : `<div class="letters" style="justify-content:center">${J.ordem.map(i => `<button data-ana="${i}" ${J.resp.includes(i) ? "disabled" : ""}>${esc(J.ls[i])}</button>`).join("")}</div><button class="btn ghost small" data-jg="apaga">Apagar</button>`}`;
+  } else if (g.id === "vf") {
+    const resta = Math.max(0, 60 - Math.round((Date.now() - J.ini) / 1000));
+    corpo = `<div class="row" style="justify-content:space-between"><span class="sub">Tempo: <b>${resta}s</b></span><span class="sub">Acertos: <b>${J.pts}</b></span></div><div class="card" style="text-align:center;display:grid;gap:10px;padding:26px 16px"><div class="big" lang="tca">${esc(J.w.t)}</div><div style="font-size:17px">= ${esc(J.p)}?</div></div>
+      <div class="msg ${J.ult === true ? "ok" : "no"}" style="text-align:center">${J.ult == null ? "" : J.ult ? "Certo!" : "Errado: " + esc(J.w.p)}</div><div class="row"><button class="btn blue" style="flex:1" data-vf="1">Verdadeiro</button><button class="btn ghost" style="flex:1" data-vf="0">Falso</button></div>`;
+  } else if (g.id === "memoria") {
+    corpo = `<div class="sub">Jogadas: ${J.jog} · pares: ${J.feitos.length / 2} de 6</div><div class="mem">${J.cartas.map((c, i) => `<button data-mem="${i}" class="${J.feitos.includes(i) ? "done" : J.ab.includes(i) ? "up" : ""}" ${J.feitos.includes(i) ? "disabled" : ""}>${J.feitos.includes(i) || J.ab.includes(i) ? esc(c.txt) : "?"}</button>`).join("")}</div>`;
+  } else if (g.id === "lacuna") {
+    corpo = `<div class="card" style="display:grid;gap:8px"><div class="tcn" lang="tca">${esc(J.lac)}</div><div class="sub">${esc(J.f.p)}</div></div>${J.ops.map((o, i) => `<button class="opt${J.esc === i ? (o === J.certa ? " ok" : " no") : ""}" data-lac="${i}">${esc(o)}</button>`).join("")}
+      <div class="sub">Frases: ${J.pts} de ${J.n}</div>${J.esc != null ? `<button class="btn blue" data-jg="prox">${J.n >= 8 ? "Ver pontos" : "Próxima frase"}</button>` : ""}`;
   }
-  return `<div class="top" style="flex-direction:column;align-items:flex-start;gap:2px;padding-top:24px"><div class="eyebrow" style="color:var(--blue)">TICUNA</div><h1>Aprender pregando</h1></div>
-  <div class="main">${window.__loginInfo || ""}${tabs}${corpo}</div>`;
+  return top("JOGOS", g.nome).replace('data-act="voltar"', 'data-aba="j"') + `<div class="main">${corpo}</div>${V.fim ? `<div class="foot"><button class="btn sun" data-jogo="${g.id}">Jogar de novo</button></div>` : ""}`;
+}
+function novoJogo(id) {
+  const pal = poolPal(), fr = poolFrases(); let J = { pts: 0, n: 0 };
+  if (id === "forca") { J.lista = shuf(pal.filter(w => !/\s/.test(w.t))); J.w = J.lista.pop(); J.tent = []; }
+  if (id === "anagrama") { J.lista = shuf(pal.filter(w => !/\s/.test(w.t) && letras(w.t).length <= 9)); }
+  if (id === "vf") { J.lista = shuf(pal); J.todos = pal; J.ini = Date.now(); }
+  if (id === "memoria") { const ps = shuf(pal.filter(w => w.t.length < 18 && w.p.length < 28)).slice(0, 6); J.cartas = shuf(ps.flatMap((w, k) => [{ k, txt: w.t }, { k, txt: window.curto ? window.curto(w.p) : w.p }])); J.ab = []; J.feitos = []; J.jog = 0; }
+  if (id === "lacuna") { J.lista = shuf(fr); J.pal = pal; }
+  V = { tela: "jogo", jogo: id, J }; if (id === "anagrama") proxAna(); if (id === "vf") proxVf(); if (id === "lacuna") proxLac();
+  if (id === "vf") { clearInterval(window.__vfT); window.__vfT = setInterval(() => { if (V.tela !== "jogo" || V.jogo !== "vf" || V.fim) { clearInterval(window.__vfT); return; } if (Date.now() - V.J.ini >= 60000) { fimJogo(V.J.pts); } desenhar(); }, 1000); }
+  desenhar(); scrollTo(0, 0);
+}
+function proxAna() { const J = V.J; J.w = J.lista.pop(); J.ls = letras(J.w.t); J.ordem = shuf(J.ls.map((_, i) => i)); J.resp = []; J.n++; }
+function proxVf() { const J = V.J; J.w = J.lista.pop(); J.p = Math.random() < .5 ? J.w.p : shuf(J.todos.filter(x => x.p !== J.w.p))[0].p; if (window.curto) J.p = window.curto(J.p); }
+function proxLac() {
+  const J = V.J; J.f = J.lista.pop(); const ws = J.f.t.split(" "); const i = ws.map((w, k) => [w, k]).filter(([w]) => w.replace(/[^\p{L}]/gu, "").length >= 3); const [w, k] = i[Math.floor(Math.random() * i.length)];
+  J.certa = w.replace(/[.,!?¿¡“”"]/g, ""); J.lac = ws.map((x, j) => j === k ? x.replace(J.certa, "____") : x).join(" ");
+  const outros = shuf(J.lista.concat(J.pal.map(x => ({ t: x.t }))).flatMap(f => f.t.split(" ")).map(x => x.replace(/[.,!?¿¡“”"]/g, "")).filter(x => x.length >= 3 && x !== J.certa));
+  J.ops = shuf([J.certa, ...[...new Set(outros)].slice(0, 3)]); J.esc = null; J.n++;
+}
+function cliqueJogo(d) {
+  const J = V.J;
+  if (d.letra) { J.tent.push(d.letra); const ls = letras(J.w.t); if (ls.filter(c => /\p{L}/u.test(c)).every(c => J.tent.includes(c))) { J.pts++; acertou(J.w.t); } if (J.tent.filter(c => !ls.includes(c)).length >= 6) errou(J.w.t); return true; }
+  if (d.ana) { J.resp.push(+d.ana); if (J.resp.length === J.ls.length) { if (J.resp.map(i => J.ls[i]).join("") === J.ls.join("")) { J.pts++; acertou(J.w.t); } else errou(J.w.t); } return true; }
+  if (d.vf) { if (V.fim) return true; const certo = (J.p === (window.curto ? window.curto(J.w.p) : J.w.p)) === (d.vf === "1"); J.ult = certo; if (certo) { J.pts++; acertou(J.w.t); } else errou(J.w.t); proxVf(); return true; }
+  if (d.mem) { const i = +d.mem; if (J.ab.length === 2) J.ab = []; if (J.ab.includes(i)) return true; J.ab.push(i); if (J.ab.length === 2) { J.jog++; const [a, b] = J.ab; if (J.cartas[a].k === J.cartas[b].k) { J.feitos.push(a, b); J.ab = []; if (J.feitos.length === J.cartas.length) fimJogo(J.jog); } } return true; }
+  if (d.lac) { if (J.esc != null) return true; J.esc = +d.lac; if (J.ops[J.esc] === J.certa) { J.pts++; acertou(J.certa); } else errou(J.certa); return true; }
+  if (d.jg === "apaga") { J.resp.pop(); return true; }
+  if (d.jg === "prox") {
+    if (V.jogo === "forca") { const ls = letras(J.w.t); if (J.tent.filter(c => !ls.includes(c)).length >= 6 || !J.lista.length) fimJogo(J.pts); else { J.w = J.lista.pop(); J.tent = []; } }
+    if (V.jogo === "anagrama") { if (J.n >= 8 || !J.lista.length) fimJogo(J.pts); else proxAna(); }
+    if (V.jogo === "lacuna") { if (J.n >= 8 || !J.lista.length) fimJogo(J.pts); else proxLac(); }
+    return true;
+  }
+  return false;
+}
+
+/* ---------- perfil ---------- */
+function abaPerfil() {
+  const u = window.__auth && window.__auth.user, nome = (u && u.displayName) || "Você";
+  const sabe = Object.keys(P.sabe).length, falas = Object.keys(P.falas).length + Object.keys(P.feitas).length;
+  const dias = []; for (let i = 27; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); dias.push(P.dias[d.toISOString().slice(0, 10)] || 0); }
+  const mx = Math.max(10, ...dias);
+  const e1 = C.etapa1.filter(l => P.feitas[l.id]).length, g = C.gram.filter(l => P.feitas[l.id]).length, cv = C.temas.filter(t => P.feitas["u:" + t.id]).length;
+  const semLidas = (window.REUNIOES || []).filter(w => w.docs.some(d => pctDoc(d) >= 50)).length;
+  const fracas = Object.entries(P.erros).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
+  const nivel = cv >= 3 ? "Faz a primeira conversa" : e1 >= 3 ? "Puxa conversa na porta" : e1 >= 1 ? "Já cumprimenta" : "Começando";
+  const bloco = (n, t, pc, c) => `<div style="display:grid;gap:5px"><div class="row" style="justify-content:space-between;font-size:14px"><span>${n}</span><span class="sub">${t}</span></div><div class="bar5" style="height:8px"><i style="width:${Math.round(pc * 100)}%;background:${c}"></i></div></div>`;
+  const conq = [["Primeira conversa", "Terminar a encenação de um vídeo", cv >= 1], ["7 dias seguidos", `Agora: ${seguidos()} dias`, seguidos() >= 7], ["Leitor da reunião", "Ler metade de uma Apostila ou Sentinela", semLidas >= 1], ["Gramática em dia", "Terminar as lições de gramática", g === C.gram.length]];
+  return `<div class="top" style="padding-top:22px;gap:14px"><span style="width:58px;height:58px;border-radius:29px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:'Space Grotesk';font-size:24px;font-weight:700;flex:none">${esc(nome[0])}</span><div><h1 style="font-size:22px">${esc(nome)}</h1><div class="sub">${nivel}</div></div></div>
+  <div class="main"><div class="stat"><div><b style="color:var(--warn)">${seguidos()}</b><span class="sub">dias seguidos</span></div><div><b style="color:var(--blue)">${sabe}</b><span class="sub">palavras que você já acertou</span></div><div><b style="color:#047857">${falas}</b><span class="sub">lições e falas feitas</span></div></div>
+  <div class="card" style="display:grid;gap:10px"><div class="row" style="justify-content:space-between"><b>Últimas 4 semanas</b><span class="sub">minutos por dia</span></div><div class="chart">${dias.map((m, i) => `<i class="${i >= 21 ? "now" : ""}" style="height:${Math.max(3, Math.round(86 * m / mx))}px" title="${m} min"></i>`).join("")}</div><div class="row sub" style="justify-content:space-between;font-size:11px"><span>4 semanas atrás</span><span>hoje</span></div></div>
+  <div class="card" style="display:grid;gap:12px"><b>Por bloco</b>${bloco("Etapa 1 na porta", `${e1} de ${C.etapa1.length}`, e1 / C.etapa1.length, "#00508F")}${bloco("As 10 conversas", `${cv} de ${C.temas.length}`, cv / C.temas.length, "#00508F")}${bloco("Gramática", `${g} de ${C.gram.length}`, g / C.gram.length, "#047857")}${bloco("Reuniões", `${semLidas} semanas lidas`, Math.min(1, semLidas / 4), "#8F5601")}</div>
+  <div class="card" style="display:grid;gap:10px"><b>Palavras para reforçar</b>${fracas.length ? `<div class="tiles">${fracas.map(w => `<span class="chip" style="background:var(--warnbg);color:var(--onsun)">${esc(w)}</span>`).join("")}</div><button class="btn sun" data-jogo="memoria">Treinar com o jogo da memória</button>` : `<p class="sub" style="margin:0">As palavras que você errar nos jogos e lições aparecem aqui.</p>`}</div>
+  <div class="card" style="display:grid;gap:10px"><b>Conquistas</b>${conq.map(([n, s, ok]) => `<div class="row" style="gap:12px;opacity:${ok ? 1 : .5}"><span style="width:36px;height:36px;border-radius:18px;background:${ok ? "var(--sun)" : "var(--okbg)"};display:grid;place-items:center;font-weight:700">${ok ? "✓" : "·"}</span><div><div style="font-weight:600;font-size:14px">${n}</div><div class="sub">${s}</div></div></div>`).join("")}</div>
+  <div class="card" style="display:grid;gap:8px"><b>Arquivo</b><p class="sub" style="margin:0">A Trilha antiga continua aqui, com o progresso salvo neste aparelho.</p><a class="btn ghost" href="trilha/" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">Abrir a Trilha antiga</a></div></div>`;
+}
+
+function home() {
+  const aba = V.aba || "i";
+  const T = { i: abaInicio, p: abaPregar, r: abaReunioes, j: abaJogos, e: abaPerfil }[aba] || abaInicio;
+  return `<div style="flex:1">${T()}</div>${nav(aba)}`;
 }
 
 function licao1() {
@@ -191,7 +445,7 @@ function licao1() {
     const intro = L.intro || (L.id === "e1-1" ? "Na porta, o cumprimento muda conforme quem atende. Toque para ver o português." : "Perguntas do dia a dia para começar a conversa. Toque para ver o português.");
     const chaves = L.chaves ? `<div class="card" style="display:grid;gap:8px"><div class="lbl">PALAVRAS DE PERGUNTA</div><div class="tiles">${L.chaves.map((c, i) => `<button data-rev="c${i}" style="${V["c" + i] ? "background:#DBEAFE" : ""}">${esc(c.tcn)}${V["c" + i] ? " · " + esc(c.pt) : ""}</button>`).join("")}</div></div>` : "";
     corpo = `<p class="sub" style="font-size:15px;margin:0">${esc(intro)}</p>${chaves}` +
-      L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}<div class="big">${esc(it.tcn)}</div><button class="reveal${V["r" + i] ? " shown" : ""}" data-rev="r${i}">${V["r" + i] ? esc(it.pt) : "toque para ver"}</button>${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}</div></div>`).join("") +
+      L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}${cores(it.tcn, it.pt, "l" + i, it.gl)}${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}</div></div>`).join("") +
       `<div>${selo(L.fonte)} <span class="sub">${L.fonte === "pdf" ? '"Frases para iniciar conversas"' : L.fonte === "aula5" ? "Pronomes interrogativos" : "O rü e o verbo SER"}</span></div>`;
   } else {
     const q = L.quiz[passo - 1];
@@ -214,11 +468,11 @@ function licao1() {
 
 function dialogo() {
   const L = lic(V.l), D = L.dialogo, k = V.k || 0;
-  const hist = D.slice(0, k).map((d, i) => `<div class="bubble ${d.quem === "P" ? "p" : "m"}"><div style="font-size:12px;opacity:.8">${d.quem === "P" ? "Você" : "Morador"}</div><div class="tcn">${esc(d.tcn)}</div><button class="reveal${V["d" + i] ? " shown" : ""}" data-rev="d${i}" style="${d.quem === "P" ? "color:#A9B6D3" : ""}">${V["d" + i] ? esc(d.pt) : "ver em português"}</button></div>`).join("");
+  const hist = D.slice(0, k).map((d, i) => d.quem === "M" ? `<div class="bubble m"><div class="sub">Morador</div>${cores(d.tcn, d.pt, "d" + i)}</div>` : `<div class="bubble ${d.quem === "P" ? "p" : "m"}"><div style="font-size:12px;opacity:.8">${d.quem === "P" ? "Você" : "Morador"}</div><div class="tcn">${esc(d.tcn)}</div><button class="reveal${V["d" + i] ? " shown" : ""}" data-rev="d${i}" style="${d.quem === "P" ? "color:#A9B6D3" : ""}">${V["d" + i] ? esc(d.pt) : "ver em português"}</button></div>`).join("");
   let agora = "", pode = true;
   if (k < D.length) {
     const d = D[k];
-    if (d.quem === "M") agora = `<div class="bubble m"><div class="sub">Morador</div><div class="tcn">${esc(d.tcn)}</div><button class="reveal${V["d" + k] ? " shown" : ""}" data-rev="d${k}">${V["d" + k] ? esc(d.pt) : "ver em português"}</button></div>`;
+    if (d.quem === "M") agora = `<div class="bubble m"><div class="sub">Morador</div>${cores(d.tcn, d.pt, "d" + k)}</div>`;
     else {
       if (!V.ops || V.opsK !== k) { V.opsK = k; V.esc = null; const outros = shuf(D.map((_, i) => i).filter(i => i !== k && D[i].quem === "P")).slice(0, 2); V.ops = shuf([k, ...outros]).map(i => ({ t: D[i].tcn, ok: i === k })); }
       const e = V.esc, ok = e != null && V.ops[e].ok; pode = ok;
@@ -241,7 +495,7 @@ function unidade() {
       U.vocab.map((v, i) => `<div class="card row" style="gap:12px"><div style="flex:1;display:grid;gap:4px"><div class="big">${esc(v.tcn)}</div><button class="reveal${V["v" + i] ? " shown" : ""}" data-rev="v${i}">${V["v" + i] ? esc(v.pt) : "toque para ver"}</button><div>${selo(v.fonte)}</div></div><button class="btn ghost small" data-t="${v.a},${v.b}" style="color:var(--blue)">${fmt(v.a)}</button></div>`).join("");
   } else if (parte === 2) {
     corpo = `<p class="sub" style="margin:0">Ouça, repita em voz alta e tente entender sem o português. Use 0,75x ou 0,5x se precisar.</p>` +
-      U.falas.map((f, i) => `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="sub">${{P:"Publicador",M:"Morador",B:"Bíblia"}[f.quem]} · ${fmt(f.a)}–${fmt(f.b)}</span>${seloF(u, i)}</div><div class="tcn">${esc(falaTxt(u, i))}</div><button class="reveal${V["f" + i] ? " shown" : ""}" data-rev="f${i}">${V["f" + i] ? esc(f.pt) : "ver em português (só se precisar)"}</button><div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>${f.gram ? `<div class="row" style="flex-wrap:wrap;gap:6px">${f.gram.map(g => `<button class="btn ghost small" style="min-height:36px;font-size:12px;color:var(--blue)" data-l="${g}">ver na Gramática: ${esc(lic(g).titulo)}</button>`).join("")}</div>` : ""}</div>`).join("");
+      U.falas.map((f, i) => `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="sub">${{P:"Publicador",M:"Morador",B:"Bíblia"}[f.quem]} · ${fmt(f.a)}–${fmt(f.b)}</span>${seloF(u, i)}</div>${cores(falaTxt(u, i), f.pt, "f" + i)}<div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>${f.gram ? `<div class="row" style="flex-wrap:wrap;gap:6px">${f.gram.map(g => `<button class="btn ghost small" style="min-height:36px;font-size:12px;color:var(--blue)" data-l="${g}">ver na Gramática: ${esc(lic(g).titulo)}</button>`).join("")}</div>` : ""}</div>`).join("");
   } else if (parte === 3) {
     const k = V.mk || 0, idx = U.montar[k], f = U.falas[idx];
     const certo = falaTxt(u, idx).split(/\s+/);
@@ -255,7 +509,7 @@ function unidade() {
     ${V.ok ? `<button class="btn sun" data-act="proxM">${k + 1 < U.montar.length ? "Próxima fala" : "Recomeçar"}</button>` : ""}</div>`;
   } else {
     corpo = `<p class="sub" style="margin:0">Frases dos livros sobre o mesmo assunto. Toque para ver o português.</p>` +
-      U.bonus.map((b, i) => `<div class="card" style="display:grid;gap:6px"><div class="tcn">${esc(b.tcn)}</div><button class="reveal${V["b" + i] ? " shown" : ""}" data-rev="b${i}">${V["b" + i] ? esc(b.pt) : "toque para ver"}</button><div><span class="badge b-ok">✓ ${esc(b.fonte)}</span></div></div>`).join("");
+      U.bonus.map((b, i) => `<div class="card" style="display:grid;gap:6px">${cores(b.tcn, b.pt, "b" + i)}<div><span class="badge b-ok">✓ ${esc(b.fonte)}</span></div></div>`).join("");
   }
   const foot = parte < 4 ? `<button class="btn sun" data-parte="${parte + 1}">Próxima parte</button>` : `<button class="btn sun" data-go="encenacao">Encenação final</button>`;
   return top("PRIMEIRA CONVERSA", U.nome) + `<div style="padding:0 16px">${player(u, parte === 3)}</div><div class="main">${seg}${corpo}</div><div class="foot">${foot}</div>`;
@@ -319,7 +573,7 @@ function conferir() {
 }
 
 function desenhar() {
-  const T = { home, licao1, dialogo, unidade, encenacao, revisao, conferir }[V.tela] || home;
+  const T = { home, licao1, dialogo, unidade, encenacao, revisao, conferir, jogo, leitor }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
   $app.innerHTML = T();
   if (["unidade", "encenacao", "conferir"].includes(V.tela)) montarVideo(V.u || "governo");
@@ -327,41 +581,48 @@ function desenhar() {
 }
 const precisaLogin = t => ["unidade", "encenacao", "conferir"].includes(t);
 function abrir(o) {
+  const tit = o.tela === "unidade" ? C.unidades[o.u].nome : (o.tela === "licao1" || o.tela === "dialogo") ? lic(o.l).titulo : null;
+  if (tit) { P.ult = { titulo: tit, o: { tela: o.tela, l: o.l, u: o.u, passo: 0, k: 0, parte: o.parte || 1, volta: { tela: "home", aba: "p" } } }; save(); }
   if (precisaLogin(o.tela) && window.__auth && !window.__auth.user) { window.__auth.pedir(o); return; }
   ir(o);
 }
 
 $app.addEventListener("click", e => {
   const b = e.target.closest("button,[data-go]"); if (!b) return; const d = b.dataset;
-  if (d.go) { abrir({ tela: d.go, aba: "v", u: V.u || "governo" }); return; }
-  if (d.aba) { V.aba = d.aba; desenhar(); return; }
-  if (d.l) { abrir({ tela: "licao1", l: d.l, passo: 0, volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: V.aba || "v" } }); return; }
-  if (d.dl) { abrir({ tela: "dialogo", l: d.dl, k: 0, volta: { tela: "home", aba: "v" } }); return; }
+  if (V.tela === "jogo" && cliqueJogo(d)) { desenhar(); return; }
+  if (d.jogo) { novoJogo(d.jogo); return; }
+  if (d.doc) { ir({ tela: "leitor", doc: d.doc, volta: { tela: "home", aba: "r" } }); return; }
+  if (d.blk) { const i = +d.blk, [wk, kind] = V.doc.split("|"), dd = window.REUNIOES.find(x => x.week === wk).docs.find(x => x.kind === kind); V.blk = i; P.lidos[dd.id + ":" + i] = 1; save(); desenhar(); return; }
+  if (d.cont) { const u = P.ult; if (u && u.o) abrir(Object.assign({}, u.o)); return; }
+  if (d.go) { abrir({ tela: d.go, u: V.u || "governo", volta: { tela: "home", aba: "p" } }); return; }
+  if (d.aba) { if (V.tela !== "home") ir({ tela: "home", aba: d.aba }); else { V.aba = d.aba; desenhar(); scrollTo(0, 0); } return; }
+  if (d.l) { abrir({ tela: "licao1", l: d.l, passo: 0, volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: V.aba || "p" } }); return; }
+  if (d.dl) { abrir({ tela: "dialogo", l: d.dl, k: 0, volta: { tela: "home", aba: "p" } }); return; }
   if (d.u) { abrir({ tela: "unidade", u: d.u, parte: 1 }); return; }
   if (d.parte) { pararTrecho(); V.parte = +d.parte; desenhar(); scrollTo(0, 0); return; }
   if (d.rev) { V[d.rev] = !V[d.rev]; desenhar(); return; }
   if (d.t) { loop = false; const [a, c] = d.t.split(",").map(Number); tocar(a, c); return; }
   if (d.loop) { loop = true; const [a, c] = d.loop.split(",").map(Number); tocar(a, c); return; }
   if (d.vel) { vel = +d.vel; vid.playbackRate = vel; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
-  if (d.opt) { V.esc = +d.opt; desenhar(); return; }
+  if (d.opt) { V.esc = +d.opt; const o = V.ops && V.ops[V.esc]; if (o) (o.ok ? acertou : errou)(o.ok ? o.t : (V.ops.find(x => x.ok) || {}).t); save(); desenhar(); return; }
   if (d.tile) { V.resp.push(+d.tile); V.ok = null; desenhar(); return; }
-  if (d.esc) { V.esc = +d.esc; desenhar(); return; }
+  if (d.esc) { V.esc = +d.esc; const s = C.unidades[V.u || "governo"].encenacao[V.k || 0]; if (s && V.esc === s.fala) { P.falas[(V.u || "governo") + ":" + s.fala] = 1; save(); } desenhar(); return; }
   if (d.pe) { V.sel = +d.pe; V.err = null; desenhar(); return; }
   if (d.pd) { const i = +d.pd; if (V.sel == null) return; if (V.sel === i) { V.feitos.push(i); V.pts += 10; V.sel = null; V.err = null; } else { V.err = i; V.pts = Math.max(0, V.pts - 2); } desenhar(); return; }
   if (d.ok) { P.aprov["governo:" + d.ok] = { ok: true }; V.ed = null; save(); desenhar(); return; }
   if (d.ed) { const i = +d.ed; if (V.ed === i) { const t = document.getElementById("edtxt").value.trim(); if (t) P.aprov["governo:" + i] = { tcn: t }; V.ed = null; save(); } else V.ed = i; desenhar(); return; }
   const act = d.act;
   if (act === "replay") { if (V.trecho) tocar(V.trecho[0], V.trecho[1]); return; }
-  if (act === "voltar") { ir(V.volta || { tela: "home", aba: "v" }); return; }
+  if (act === "voltar") { ir(V.volta || { tela: "home", aba: "p" }); return; }
   if (act === "prox1") { V.passo++; V.esc = null; V.ops = null; desenhar(); scrollTo(0, 0); return; }
-  if (act === "fim1") { P.feitas[V.l] = 1; save(); ir(V.volta || { tela: "home", aba: "v" }); return; }
+  if (act === "fim1") { P.feitas[V.l] = 1; save(); ir(V.volta || { tela: "home", aba: "p" }); return; }
   if (act === "proxD") { V.k = (V.k || 0) + 1; V.ops = null; V.esc = null; desenhar(); return; }
-  if (act === "jogoL") { P.feitas[V.l] = 1; save(); ir({ tela: "revisao", src: V.l, volta: { tela: "home", aba: "g" } }); return; }
+  if (act === "jogoL") { P.feitas[V.l] = 1; save(); ir({ tela: "revisao", src: V.l, volta: { tela: "home", aba: "p" } }); return; }
   if (act === "apagar") { V.resp.pop(); V.ok = null; desenhar(); return; }
-  if (act === "conferirM") { const n = V.ordem.length; V.ok = V.resp.length === n && V.resp.every((j, i) => j === i); desenhar(); return; }
+  if (act === "conferirM") { const n = V.ordem.length; V.ok = V.resp.length === n && V.resp.every((j, i) => j === i); if (V.ok) { const U = C.unidades[V.u]; P.falas[V.u + ":" + U.montar[V.mk || 0]] = 1; save(); } desenhar(); return; }
   if (act === "proxM") { const U = C.unidades[V.u]; V.mk = ((V.mk || 0) + 1) % U.montar.length; V.ordem = null; desenhar(); const f = U.falas[U.montar[V.mk]]; tocar(f.a, f.b); return; }
   if (act === "proxE") { V.k = (V.k || 0) + 1; V.esc = null; V.ops = null; desenhar(); return; }
-  if (act === "fimE") { P.feitas["u:" + (V.u || "governo")] = 1; save(); ir({ tela: "home", aba: "v" }); return; }
+  if (act === "fimE") { P.feitas["u:" + (V.u || "governo")] = 1; save(); ir({ tela: "home", aba: "p" }); return; }
   if (act === "denovo") { V.dir = null; desenhar(); return; }
   if (act === "copiar") {
     const U = C.unidades.governo; const linhas = Object.entries(P.aprov).map(([k, v]) => { const i = +k.split(":")[1]; return `${fmt(U.falas[i].a)} ${v.tcn ? "CORRIGIDO: " + v.tcn : "CERTO: " + U.falas[i].tcn}`; });
