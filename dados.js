@@ -37,7 +37,7 @@ window.CURSO = {
         { cena: "Um jovem atende. Pergunte quantos anos ele tem.", certo: 7 }
       ] },
     { id: "e1-3", titulo: "Fazer perguntas sobre a Bíblia", fonte: "aula5",
-      intro: "As palavras de pergunta vêm no começo da frase (por isso não levam rü). Toque para ver o português.",
+      intro: "As palavras de pergunta vêm no começo da frase (por isso não levam rü). Toque nas palavras para ver a tradução.",
       chaves: [
         { tcn: "Teé", pt: "Quem?" }, { tcn: "Ta'acü", pt: "O quê?" }, { tcn: "Nhuãcü", pt: "Como?" },
         { tcn: "Ngeü̃rüüü̃", pt: "Qual?" }, { tcn: "Tü'cüü", pt: "Por quê?" }, { tcn: "Nhure", pt: "Quanto?" },

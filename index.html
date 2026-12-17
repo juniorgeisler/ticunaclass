@@ -113,6 +113,93 @@ h1{font-size:28px}h2{font-size:20px}
 #gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:24px;z-index:9}
 #gate[hidden]{display:none}
 .hide{display:none!important}
+/* tradução palavra por palavra (toque) */
+.twl{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:flex-start;line-height:1.3}
+.twl .tp{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;padding:2px 0}
+.tw{display:inline-flex;flex-direction:column;align-items:flex-start;border:none;background:none;padding:2px 3px;border-radius:6px;text-align:left}
+.tw .tt{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:var(--ink);border-bottom:2px solid transparent}
+.tw .tg{display:none;font-size:13px;font-weight:600;color:var(--blue);line-height:1.25;max-width:150px}
+.tw:hover .tt{border-bottom-color:var(--line2)}
+.tw.on{background:#E8F3FF}.tw.on .tt{color:var(--blue2)}.tw.on .tg{display:block}
+.tw.q .tt{text-decoration:underline dotted var(--soft);text-underline-offset:4px}
+.twh{font-size:12px;color:var(--soft)}
+.sent[hidden],.twh[hidden]{display:none}
+.bubble.b{background:var(--warnbg);border:1px solid #F3D9AE;align-self:center;max-width:95%}
+button.bubble{border:none;font:inherit;text-align:left;color:inherit}
+button.bubble.m,button.bubble.b{border:1px solid var(--line)}
+.conv{display:flex;flex-direction:column;gap:8px}
+/* Reuniões: capas e leitor no estilo do JW Library */
+:root{--jw-head:#37474F;--jw-box:#9E9E9E;--jw-bg:#FFFFFF;--jw-ink:#1F1F1F;--jw-muted:#6B6B6B;--jw-line:#E3E3E3;--jw-soft:#F2F2F2;--jw-accent:#4A6DA7;--jw-mark:#FFE58A;
+  --pre:#2F63C8;--pre-bg:#E3ECFB;--raiz:#1D7A46;--raiz-bg:#DDF2E5;--suf:#C2410C;--suf-bg:#FCE6DA;--sec-gem:#2A6B77;--sec-wheat:#9B6D17;--sec-sheep:#942926}
+.lib{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.libcard{display:flex;gap:14px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;width:100%}
+.libcard .cover{flex:0 0 64px;border-radius:6px;background:linear-gradient(160deg,#5B7DB8,#2E4A7D);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:6px;font-size:10px;font-weight:700;line-height:1.15;letter-spacing:.02em;min-height:84px}
+.libcard .cover.wb{background:linear-gradient(160deg,#3B8796,#1F5560)}
+.libcard .meta{flex:1;min-width:0;display:flex;flex-direction:column}
+.libcard .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.libcard .t{font-weight:700;margin:2px 0;line-height:1.3}
+.libcard .p{font-size:14px;color:var(--muted);line-height:1.35}
+.wk{margin:6px 0 12px}
+.wk h3{font-family:"Space Grotesk",sans-serif;margin:0 0 4px;font-size:16px}
+details.oldwk summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+body.jwr{background:var(--jw-bg)}
+.rbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--jw-line);background:var(--jw-bg);color:var(--jw-ink)}
+.rbar .rt{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.rbar .ib{border:0;background:none;color:var(--jw-ink);min-width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;padding:0 8px}
+.rbar .ib[aria-pressed="true"]{background:var(--jw-soft);color:var(--jw-accent)}
+.rprog{height:3px;background:var(--jw-line)}.rprog i{display:block;height:100%;background:var(--jw-accent)}
+.jw{background:var(--jw-bg);color:var(--jw-ink);padding:22px 20px 140px;font-family:"Noto Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--jw-fs,18px);line-height:1.75}
+.jw .kick{font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:var(--jw-muted);font-weight:600;margin:0 0 6px}
+.jw .song{font-size:.78em;color:var(--jw-muted);display:flex;gap:6px;align-items:center;margin:0 0 14px;text-transform:uppercase;letter-spacing:.04em}
+.jw .song svg,.jw .wsong svg{width:1.1em;height:1.1em;flex:0 0 auto}
+.jw h1{font-family:inherit;font-size:1.6em;line-height:1.22;font-weight:700;margin:0 0 14px}
+.jw .theme{font-style:italic;margin:0 0 16px}
+.jw .focus{background:var(--jw-soft);border-radius:4px;padding:10px 14px;margin:0 0 22px;font-size:.88em}
+.jw .focus b{display:block;font-size:.8em;letter-spacing:.07em;text-transform:uppercase;color:var(--jw-muted);margin-bottom:2px}
+.jw h2{font-family:inherit;font-size:1.25em;line-height:1.3;font-weight:800;text-transform:uppercase;margin:40px 0 20px;color:var(--jw-head)}
+.jw p{margin:0 0 30px}
+.jw p .pn{font-weight:700;font-size:.62em;vertical-align:.7em;line-height:0;margin-right:.3em}
+.jw .jq{margin:0 0 12px;font-size:.84em;line-height:1.55;color:var(--jw-muted)}
+.jw .jq .qn{font-weight:700;margin-right:.3em;color:var(--jw-ink)}
+.jw .small{font-size:.8em;color:var(--jw-muted)}
+.jw .cap{font-size:.82em;color:var(--jw-muted);font-style:italic}
+.jw .ptl{display:block;color:var(--jw-muted);font-size:.92em;margin-top:6px;border-left:3px solid var(--jw-line);padding-left:10px;font-style:normal;text-transform:none;font-weight:400;letter-spacing:0}
+.jw .w{cursor:pointer;border-radius:3px}
+.jw .w:hover{background:var(--jw-soft)}
+.jw .w.sel{background:var(--jw-mark)}
+.jw .w.nf{text-decoration:underline dotted var(--jw-muted);text-underline-offset:3px}
+.jw .wdate{font-size:1.3em;font-weight:700;color:var(--jw-muted);margin:0 0 6px;line-height:1.3}
+.jw .wread{font-size:.95em;font-weight:700;color:var(--sec-gem);margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--jw-line)}
+.jw .wsong{display:flex;gap:8px;align-items:baseline;font-weight:600;font-size:.95em;margin:0 0 22px}
+.jw .wsong svg{color:var(--jw-muted);align-self:center}
+.jw .wsec{display:flex;align-items:center;gap:12px;font-size:1.3em;line-height:1.25;font-weight:800;margin:34px 0 18px;color:var(--sec);text-transform:none}
+.jw .wsec .ico{flex:0 0 auto;width:34px;height:34px;border-radius:4px;background:var(--sec);color:var(--jw-bg);display:inline-flex;align-items:center;justify-content:center}
+.jw .wsec .ico svg{width:22px;height:22px}
+.jw .wpart{font-family:inherit;font-weight:700;color:var(--sec);margin:22px 0 2px;font-size:1em;line-height:1.5}
+.jw .time{color:var(--jw-muted);margin:0 0 10px;font-size:.92em}
+.jw .wp{margin:0 0 14px 1.2em}
+.jw .wli{margin:0 0 10px 1.2em;display:flex;gap:8px}
+.jw .wli::before{content:"•";color:var(--jw-muted)}
+.jw .bh{font-weight:800;text-transform:uppercase;font-size:.95em;margin:0 0 10px;color:var(--jw-head)}
+.jw .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75em;color:var(--jw-muted);border-top:1px solid var(--jw-line);padding-top:12px;margin-top:28px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.k-pre{color:var(--pre);background:var(--pre-bg)}.k-raiz{color:var(--raiz);background:var(--raiz-bg)}.k-suf{color:var(--suf);background:var(--suf-bg)}
+#wsheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--jw-bg);color:var(--jw-ink);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);max-height:70vh;overflow:auto;padding:8px 18px calc(16px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+#wsheet[hidden]{display:none}
+#wsheet .grab{width:40px;height:4px;border-radius:2px;background:var(--jw-line);margin:4px auto 10px}
+#wsheet .big{font-size:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+#wsheet .big .seg{display:inline-flex;gap:0;border-radius:6px;overflow:hidden}
+#wsheet .big .seg span{padding:2px 6px}
+#wsheet .wx{margin-left:auto;border:0;background:var(--jw-soft);border-radius:999px;width:44px;height:44px;font-size:16px}
+#wsheet .tr{font-size:17px;margin:10px 0 4px}
+#wsheet .parts{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+#wsheet .parts li{display:flex;gap:10px;align-items:baseline}
+#wsheet .parts .kl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--jw-muted);width:62px;flex:0 0 auto}
+#wsheet .parts .f{font-weight:700;border-radius:4px;padding:0 5px}
+#wsheet .wnote{font-size:14px;color:var(--jw-muted);margin:4px 0}
+#wsheet .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#wsheet .acts button{border:1px solid var(--jw-line);background:var(--jw-soft);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600;min-height:44px}
+#wsheet .ptp{font-size:15px;background:var(--jw-soft);border-radius:8px;padding:10px 12px;margin-top:10px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -210,22 +297,27 @@ function brilho(a) { // significado curto da palavra inteira
   const m = a.parts.map(p => p[2]).filter(Boolean);
   return m.length ? m.join(" + ") : "?";
 }
-// texto Ticuna em cores; aberto = mostra a tradução palavra por palavra e o sentido
+// texto Ticuna: toque em cada palavra para ver a tradução dela; quando todas foram vistas, aparece o sentido
 function cores(txt, pt, id, gl) {
-  const aberto = !!V["c_" + id];
+  const vis = V["tw_" + id] || [];
   const toks = [...String(txt).matchAll(/[\p{L}\p{M}'ꞌ’]+|[^\p{L}\p{M}'ꞌ’]+/gu)].map(m => m[0]);
-  let n = 0; const ws = [], gls = [];
+  let n = 0; const out = [];
   toks.forEach(t => {
-    if (!/[\p{L}]/u.test(t)) { if (t.trim()) ws.push(`<span style="font-size:18px;font-weight:700">${esc(t.trim())}</span>`); return; }
-    const cor = CORES[n % CORES.length], a = gl && gl[n] ? { pt: gl[n], parts: [[t, "raiz", gl[n]]], known: true } : anal(t), w = t.normalize("NFC"); n++;
-    let pos = 0, partes = a.parts.length > 1 && a.parts.map(p => p[0]).join("").length === w.length ? a.parts : [[w, "raiz"]];
-    const html = partes.map(([f, kind]) => { const sl = w.slice(pos, pos + f.length); pos += f.length; return kind === "raiz" ? esc(sl) : `<span class="af">${kind === "pre" ? esc(sl) + "-" : "-" + esc(sl)}</span>`; }).join("");
-    ws.push(`<span class="w${a.known ? "" : " q"}" style="color:${cor}">${html}</span>`);
-    gls.push(`<span style="color:${cor}">${esc(brilho(a))}</span>`);
+    if (!/[\p{L}]/u.test(t)) { if (t.trim()) out.push(`<span class="tp">${esc(t.trim())}</span>`); return; }
+    const a = gl && gl[n] ? { pt: gl[n], parts: [[t, "raiz", gl[n]]], known: true } : anal(t);
+    out.push(`<button type="button" class="tw${a.known ? "" : " q"}${vis.includes(n) ? " on" : ""}" data-tw="${id}:${n}"><span class="tt">${esc(t)}</span><span class="tg">${esc(brilho(a))}</span></button>`); n++;
   });
-  return `<div class="cw" lang="tca">${ws.join("")}</div>` +
-    (aberto ? `<div class="gl">${gls.join("")}</div>${pt ? `<div class="sent"><span class="lbl">SENTIDO EM PORTUGUÊS</span>${esc(pt)}</div>` : ""}` : "") +
-    `<button class="reveal" data-rev="c_${id}" style="margin-top:6px">${aberto ? "esconder português" : "ver em português"}</button>`;
+  const fim = n > 0 && vis.length >= n;
+  return `<div class="twl" lang="tca" data-twid="${esc(id)}" data-tot="${n}" data-s="${esc(txt)}">${out.join("")}</div>` +
+    (pt ? `<div class="sent" data-sent="${esc(id)}"${fim ? "" : " hidden"}><span class="lbl">SENTIDO</span>${esc(pt)}</div>` : "");
+}
+function tocaPalavra(b) {
+  const [id, n] = b.dataset.tw.split(":"), k = "tw_" + id, vis = V[k] || (V[k] = []), i = +n;
+  if (vis.includes(i)) { vis.splice(vis.indexOf(i), 1); b.classList.remove("on"); } else { vis.push(i); b.classList.add("on"); }
+  const box = b.closest("[data-twid]"), tot = +box.dataset.tot;
+  if (vis.length >= tot) {
+    box.parentNode.querySelectorAll(`[data-sent="${CSS.escape(id)}"]`).forEach(x => x.hidden = false);
+  }
 }
 
 /* ---------- progresso para o perfil ---------- */
@@ -297,26 +389,87 @@ function abaPregar() {
     <button class="card" data-go="revisao" style="border:2px dashed var(--line2);text-align:left;font-weight:600">Revisão com jogo · palavras dos vídeos</button></div>`;
 }
 
+function capaDoc(w, d) {
+  const ap = d.kind === "apostila", ref = d.blocks.find(b => b.t === (ap ? "wread" : "title")) || {};
+  return `<button class="libcard" data-doc="${esc(w.week + "|" + d.kind)}"><span class="cover${ap ? " wb" : ""}">${ap ? "VIDA E<br>MINISTÉRIO" : "A SENTINELA<br>ESTUDO"}</span><span class="meta"><span class="k">${ap ? "Apostila da reunião" : "Estudo de A Sentinela"}</span><span class="t">${esc(ap ? (ref.s || d.title) : d.title)}</span>${ref.pt && ref.pt !== ref.s ? `<span class="p">${esc(ref.pt)}</span>` : ""}<span class="bar5" style="margin-top:8px"><i style="width:${pctDoc(d)}%"></i></span></span></button>`;
+}
 function abaReunioes() {
   const R = (window.REUNIOES || []).slice().sort((a, b) => b.week.localeCompare(a.week)), cur = semanaAtual();
   if (!cur) return top("REUNIÕES", "Reuniões") + `<div class="main"><p class="sub">Ainda não há reuniões aqui.</p></div>`;
-  const doc = (w, d) => `<button class="card" data-doc="${w.week}|${d.kind}" style="text-align:left;width:100%;display:grid;gap:6px"><span class="eyebrow" style="color:${d.kind === "apostila" ? "#8F5601" : "#00508F"}">${NOMEDOC[d.kind] || d.kind}</span><b style="font-size:17px">${esc(d.title || w.label)}</b><span class="sub">${esc(d.ptitle || "")}</span><span class="bar5"><i style="width:${pctDoc(d)}%;background:${d.kind === "apostila" ? "#8F5601" : "#00508F"}"></i></span></button>`;
   return `<div class="top" style="padding-top:22px"><div><div class="eyebrow">REUNIÕES</div><h1>Esta semana</h1></div></div><div class="main">
-    <div class="sub">${esc(cur.plabel || cur.label)}</div>${cur.docs.map(d => doc(cur, d)).join("")}
-    <p class="sub" style="margin:0">Toque numa frase para ver a tradução por cores. A frase lida fica marcada.</p>
-    <details><summary class="eyebrow" style="cursor:pointer;min-height:44px;display:flex;align-items:center">OUTRAS SEMANAS</summary><div style="display:grid;gap:10px">${R.filter(w => w !== cur).map(w => `<div class="sub" style="margin-top:6px">${esc(w.plabel || w.label)}</div>` + w.docs.map(d => doc(w, d)).join("")).join("")}</div></details></div>`;
+    <div class="wk"><h3>${esc(cur.plabel || cur.label)}</h3><div class="lib">${cur.docs.map(d => capaDoc(cur, d)).join("")}</div></div>
+    <p class="sub" style="margin:0">Toque em qualquer palavra para ver a tradução e as partes dela.</p>
+    <details class="oldwk"><summary>Outras semanas</summary>${R.filter(w => w !== cur).map(w => `<div class="wk"><h3>${esc(w.plabel || w.label)}</h3><div class="lib">${w.docs.map(d => capaDoc(w, d)).join("")}</div></div>`).join("")}</details></div>`;
 }
 
-function leitor() {
-  const [wk, kind] = V.doc.split("|"); const w = (window.REUNIOES || []).find(x => x.week === wk); const d = w.docs.find(x => x.kind === kind);
-  const tit = new Set(["title", "wdate", "kick", "wsec", "cap", "focusk"]);
-  const corpo = d.blocks.map((b, i) => {
-    if (!b.s) return "";
-    const lido = ptBloco(d, i), aberto = V.blk === i;
-    if (aberto) return `<div class="card" style="border-color:var(--blue);display:grid;gap:4px">${cores(b.s, b.pt || "", "r" + i)}</div>`;
-    return `<button class="rb${tit.has(b.t) ? " h" : ""}" data-blk="${i}" style="${lido ? "color:var(--soft)" : ""}">${lido ? "✓ " : ""}${esc(b.s)}</button>`;
+/* ---------- leitor no estilo do JW Library ---------- */
+const ICS = {
+  gem: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9z"/></svg>',
+  wheat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21V8"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5zm0 5c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5zM12 7c-1.5-1-1.5-3 0-4 1.5 1 1.5 3 0 4z"/></svg>',
+  sheep: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="10" r="3.2"/><circle cx="13.5" cy="9" r="3.2"/><circle cx="16" cy="12.5" r="3"/><circle cx="11" cy="13.5" r="3.4"/><rect x="9" y="16" width="1.8" height="4" rx=".9"/><rect x="14" y="16" width="1.8" height="4" rx=".9"/><circle cx="6" cy="12" r="2.2"/></svg>'
+};
+const icoNota = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5A2.5 2.5 0 1 1 7 15V4l11-2v12.5a2.5 2.5 0 1 1-2-2.45V6.3L9 7.6z"/></svg>';
+function palavrasJW(s) {
+  return [...String(s).matchAll(/[\p{L}\p{M}'ꞌ’]+|[^\p{L}\p{M}'ꞌ’]+/gu)].map(([m]) => {
+    if (!/\p{L}/u.test(m)) return esc(m);
+    const w = m.replace(/^['’]+/, "").replace(/’+$/, ""), lead = m.slice(0, m.indexOf(w)), tail = m.slice(lead.length + w.length);
+    return esc(lead) + `<span class="w${anal(w).known ? "" : " nf"}" data-w="${esc(w)}">${esc(w)}</span>` + esc(tail);
   }).join("");
-  return top(NOMEDOC[d.kind] || "REUNIÃO", d.title || w.label) + `<div class="main"><div class="bar5"><i style="width:${pctDoc(d)}%"></i></div>${corpo}</div>`;
+}
+function blocoJW(b, i, lado) {
+  const W = palavrasJW(b.s), A = `data-b="${i}"`, S2 = b.c ? ` style="--sec:var(--sec-${b.c})"` : "";
+  const pt = lado && b.pt && b.pt !== b.s ? `<span class="ptl">${esc(b.pt)}</span>` : "";
+  switch (b.t) {
+    case "wdate": return `<div class="wdate" ${A}>${W}${pt}</div>`;
+    case "wread": return `<div class="wread" ${A}>${W}${pt}</div>`;
+    case "wsong": return `<div class="wsong" ${A}>${icoNota}<span>${W}${pt}</span></div>`;
+    case "wsec": return `<h2 class="wsec" ${A}${S2}><span class="ico">${ICS[b.c] || ""}</span><span>${W}${pt}</span></h2>`;
+    case "wpart": return `<h3 class="wpart" ${A}${S2}>${W}${pt}</h3>`;
+    case "time": return `<div class="time" ${A}>${W}${pt}</div>`;
+    case "wp": case "bp": return `<p class="wp" ${A}>${W}${pt}</p>`;
+    case "bh": return `<div class="bh" ${A}>${W}${pt}</div>`;
+    case "kick": return `<div class="kick" ${A}>${W}${pt}</div>`;
+    case "song": return `<div class="song" ${A}>${icoNota}<span>${W}${pt}</span></div>`;
+    case "title": return `<h1 ${A}>${W}${lado && b.pt ? `<span class="ptl" style="font-size:.6em;font-weight:500">${esc(b.pt)}</span>` : ""}</h1>`;
+    case "theme": return `<p class="theme" ${A}>${W}${pt}</p>`;
+    case "focusk": return `<div class="focus" ${A}><b>${W}</b>${pt}</div>`;
+    case "focus": return `<div class="focus" ${A}>${W}${pt}</div>`;
+    case "h": return `<h2 ${A}>${W}${pt}</h2>`;
+    case "q": return `<div class="jq" ${A}>${b.n ? `<span class="qn">${esc(b.n)}.</span>` : ""}${W}${pt}</div>`;
+    case "p": return `<p ${A}>${b.n ? `<span class="pn">${esc(b.n)}</span>` : ""}${W}${pt}</p>`;
+    case "li": return `<div class="wli" ${A}><span>${W}${pt}</span></div>`;
+    case "cap": return `<p class="cap" ${A}>${W}${pt}</p>`;
+    default: return `<p class="small" ${A}>${W}${pt}</p>`;
+  }
+}
+const docAtual = () => { const [wk, kind] = V.doc.split("|"); const w = (window.REUNIOES || []).find(x => x.week === wk); return w && w.docs.find(x => x.kind === kind); };
+function leitor() {
+  const d = docAtual(), fs = P.fs || 18;
+  return `<div class="rbar"><button class="ib" data-act="voltar" aria-label="Voltar">${icoBack}</button><span class="rt">${d.kind === "apostila" ? "Vida e Ministério" : "A Sentinela"}</span>
+    <button class="ib" data-act="rpt" aria-pressed="${!!P.lado}" title="Mostrar o português embaixo de cada parágrafo">PT</button>
+    <button class="ib" data-act="rfs" data-n="-2" aria-label="Letra menor">A−</button><button class="ib" data-act="rfs" data-n="2" aria-label="Letra maior">A+</button></div>
+    <div class="rprog"><i style="width:${pctDoc(d)}%"></i></div>
+    <article class="jw" id="jw" style="--jw-fs:${fs}px">${d.blocks.map((b, i) => b.s ? blocoJW(b, i, P.lado) : "").join("")}
+    <div class="legend"><span><i class="dot" style="background:var(--pre)"></i>prefixo</span><span><i class="dot" style="background:var(--raiz)"></i>raiz</span><span><i class="dot" style="background:var(--suf)"></i>sufixo</span><span>palavra sublinhada = ainda sem tradução</span></div></article>
+    <div id="wsheet" hidden role="dialog" aria-label="Tradução da palavra"></div>`;
+}
+const KNOME = { pre: "prefixo", raiz: "raiz", suf: "sufixo" };
+function abrePalavra(el) {
+  document.querySelectorAll(".jw .w.sel").forEach(x => x.classList.remove("sel")); el.classList.add("sel");
+  const d = docAtual(), bi = +el.closest("[data-b]").dataset.b, b = d.blocks[bi], w = el.dataset.w, a = anal(w);
+  if (!P.lidos[d.id + ":" + bi]) { P.lidos[d.id + ":" + bi] = 1; save(); const pr = document.querySelector(".rprog i"); if (pr) pr.style.width = pctDoc(d) + "%"; }
+  const partes = a.parts.length > 1 && a.parts.map(p => p[0]).join("").length === w.normalize("NFC").length ? a.parts : null;
+  let pos = 0; const wN = w.normalize("NFC");
+  const big = partes ? `<span class="seg">${partes.map(([f, k]) => { const sl = wN.slice(pos, pos + f.length); pos += f.length; return `<span class="k-${k}">${esc(sl)}</span>`; }).join("")}</span>` : `<span>${esc(w)}</span>`;
+  let h = `<div class="grab"></div><div class="big">${big}<button class="wx" data-act="wfecha" aria-label="Fechar">✕</button></div>`;
+  if (a.pt) h += `<div class="tr">Tradução: <b>${esc(a.pt)}</b></div>`;
+  else if (partes) h += `<div class="tr">Ao pé da letra: <b>${esc(partes.map(p => p[2]).filter(Boolean).join(" + "))}</b></div>`;
+  if (!a.known) h += `<div class="tr">Essa palavra ainda não está no glossário.</div>`;
+  if (partes) h += `<ul class="parts">${partes.map(([f, k, m]) => `<li><span class="kl">${KNOME[k] || k}</span><span class="f k-${k}">${k === "pre" ? esc(f) + "-" : k === "suf" ? "-" + esc(f) : esc(f)}</span><span>${esc(m || "(sentido não anotado)")}</span></li>`).join("")}</ul>`;
+  if (a.note) h += `<div class="wnote">${esc(a.note)}</div>`;
+  if (a.src === "deduz") h += `<div class="wnote">Dedução pelas partes: confirmar.</div>`;
+  if (b.pt && b.pt !== b.s) h += `<div class="acts"><button data-act="wpt">Ver o parágrafo em português</button></div><div class="ptp" id="wptp" hidden>${esc(b.pt)}</div>`;
+  const sh = document.getElementById("wsheet"); sh.innerHTML = h; sh.hidden = false;
 }
 
 /* ---------- jogos ---------- */
@@ -445,7 +598,7 @@ function licao1() {
   const total = 1 + L.quiz.length;
   let corpo;
   if (passo === 0) {
-    const intro = L.intro || (L.id === "e1-1" ? "Na porta, o cumprimento muda conforme quem atende. Toque para ver o português." : "Perguntas do dia a dia para começar a conversa. Toque para ver o português.");
+    const intro = L.intro || (L.id === "e1-1" ? "Na porta, o cumprimento muda conforme quem atende. Toque nas palavras para ver a tradução." : "Perguntas do dia a dia para começar a conversa. Toque nas palavras para ver a tradução.");
     const chaves = L.chaves ? `<div class="card" style="display:grid;gap:8px"><div class="lbl">PALAVRAS DE PERGUNTA</div><div class="tiles">${L.chaves.map((c, i) => `<button data-rev="c${i}" style="${V["c" + i] ? "background:#DBEAFE" : ""}">${esc(c.tcn)}${V["c" + i] ? " · " + esc(c.pt) : ""}</button>`).join("")}</div></div>` : "";
     corpo = `<p class="sub" style="font-size:15px;margin:0">${esc(intro)}</p>${chaves}` +
       L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}${cores(it.tcn, it.pt, "l" + i, it.gl)}${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}</div></div>`).join("") +
@@ -488,63 +641,170 @@ function dialogo() {
   <div class="foot"><button class="btn sun" data-act="${k >= D.length ? "fim1" : "proxD"}" ${pode ? "" : "disabled style='opacity:.5'"}>${k >= D.length ? "Concluir" : "Continuar"}</button></div>`;
 }
 
+/* ---------- unidade de vídeo em 6 passos ---------- */
+const PASSOS = [
+  ["Assistir o vídeo", "O vídeo inteiro, sem legenda"],
+  ["Vocabulário", "Aprenda as palavras e depois jogue"],
+  ["Frases", "Cada frase: veja, ouça e monte só com o áudio"],
+  ["Revisão só com áudio", "Ouça e escolha a frase certa"],
+  ["Montar a conversa", "Monte a conversa inteira pelo som"],
+  ["Bônus", "Frases dos livros sobre o assunto"]
+];
+P.up = P.up || {};
+const feitoP = (u, n) => (P.up[u] || 0) >= n;
+const abertoP = (u, n) => n === 1 || feitoP(u, n - 1);
+const QUEM = { P: "Publicador", M: "Morador", B: "Bíblia" };
+const palavrasF = (u, i) => falaTxt(u, i).split(/\s+/).filter(Boolean);
+function msg(ok, txtOk, txtNo) { return `<div class="msg ${ok ? "ok" : "no"}" aria-live="polite">${ok == null ? "" : ok ? txtOk : txtNo}</div>`; }
+const travado = ok => ok ? "" : "disabled style='opacity:.5'";
+
 function unidade() {
-  const u = V.u, U = C.unidades[u], parte = V.parte || 1;
-  const partes = ["Vocabulário", "Frases", "Montar", "Bônus"];
-  const seg = `<div class="seg">${partes.map((p, i) => `<button aria-pressed="${parte === i + 1}" data-parte="${i + 1}"><span style="display:block;font-size:11px;opacity:.8">${i + 1}</span>${p}</button>`).join("")}</div>`;
-  let corpo = "";
-  if (parte === 1) {
-    corpo = `<p class="sub" style="margin:0">Toque na palavra para ver o significado. O botão toca o trecho do vídeo em que ela aparece.</p>` +
-      U.vocab.map((v, i) => `<div class="card row" style="gap:12px"><div style="flex:1;display:grid;gap:4px"><div class="big">${esc(v.tcn)}</div><button class="reveal${V["v" + i] ? " shown" : ""}" data-rev="v${i}">${V["v" + i] ? esc(v.pt) : "toque para ver"}</button><div>${selo(v.fonte)}</div></div><button class="btn ghost small" data-t="${v.a},${v.b}" style="color:var(--blue)">${fmt(v.a)}</button></div>`).join("");
-  } else if (parte === 2) {
-    corpo = `<p class="sub" style="margin:0">Ouça, repita em voz alta e tente entender sem o português. Use 0,75x ou 0,5x se precisar.</p>` +
-      U.falas.map((f, i) => `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="sub">${{P:"Publicador",M:"Morador",B:"Bíblia"}[f.quem]} · ${fmt(f.a)}–${fmt(f.b)}</span>${seloF(u, i)}</div>${cores(falaTxt(u, i), f.pt, "f" + i)}<div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>${f.gram ? `<div class="row" style="flex-wrap:wrap;gap:6px">${f.gram.map(g => `<button class="btn ghost small" style="min-height:36px;font-size:12px;color:var(--blue)" data-l="${g}">ver na Gramática: ${esc(lic(g).titulo)}</button>`).join("")}</div>` : ""}</div>`).join("");
-  } else if (parte === 3) {
-    const k = V.mk || 0, idx = U.montar[k], f = U.falas[idx];
-    const certo = falaTxt(u, idx).split(/\s+/);
-    if (!V.ordem || V.ordemK !== k) { V.ordemK = k; V.ordem = certo.map((_, i) => i).sort(() => Math.random() - .5); V.resp = []; V.ok = null; }
-    corpo = `<p class="sub" style="margin:0">Sem imagem e sem tradução: ouça a fala e monte com os blocos, na ordem.</p>
-    <div class="card" style="display:grid;gap:10px"><div class="row" style="justify-content:space-between"><span class="sub">Fala ${k + 1} de ${U.montar.length}</span>${seloF(u, idx)}</div>
-    <div class="drop${V.ok === true ? " ok" : V.ok === false ? " no" : ""}">${V.resp.length ? V.resp.map(j => `<span class="chip">${esc(certo[j])}</span>`).join("") : '<span class="sub">Toque nos blocos abaixo</span>'}</div>
-    <div class="tiles">${V.ordem.map(j => `<button data-tile="${j}" ${V.resp.includes(j) ? "disabled" : ""}>${esc(certo[j])}</button>`).join("")}</div>
-    <div class="msg ${V.ok ? "ok" : "no"}" aria-live="polite">${V.ok === true ? "Certo! Ouça de novo e diga a fala inteira." : V.ok === false ? (V.resp.length < certo.length ? "Ainda faltam blocos." : "Quase. Ouça o trecho de novo.") : ""}</div>
-    <div class="row"><button class="btn ghost" style="flex:1" data-act="apagar">Apagar</button><button class="btn blue" style="flex:2" data-act="conferirM">Conferir</button></div>
-    ${V.ok ? `<button class="btn sun" data-act="proxM">${k + 1 < U.montar.length ? "Próxima fala" : "Recomeçar"}</button>` : ""}</div>`;
-  } else {
-    corpo = `<p class="sub" style="margin:0">Frases dos livros sobre o mesmo assunto. Toque para ver o português.</p>` +
-      U.bonus.map((b, i) => `<div class="card" style="display:grid;gap:6px">${cores(b.tcn, b.pt, "b" + i)}<div><span class="badge b-ok">✓ ${esc(b.fonte)}</span></div></div>`).join("");
+  const u = V.u, U = C.unidades[u], n = V.parte || 0; V.S = V.S || {};
+  if (!n) {
+    const t = C.temas.find(x => x.id === u) || {};
+    const itens = PASSOS.map(([nome, desc], i) => {
+      const k = i + 1, ok = feitoP(u, k), ab = abertoP(u, k);
+      return `<button class="card tema${ok ? " done" : ab ? " on" : ""}" ${ab ? `data-parte="${k}"` : "disabled"} style="${ab ? "" : "opacity:.55;cursor:default"}"><span class="n">${ok ? "✓" : k}</span><span style="flex:1"><span style="display:block;font-weight:700">${nome}</span><span class="sub">${ab ? desc : "Termine o passo anterior para abrir"}</span></span>${ab ? icoNext : ""}</button>`;
+    }).join("");
+    const prox = PASSOS.findIndex((_, i) => !feitoP(u, i + 1)) + 1;
+    return top("PRIMEIRA CONVERSA", U.nome) + `<div class="main">${t.img ? `<img src="${t.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#E3E9F0">` : ""}
+      <div class="tcn" lang="tca" style="font-size:16px">${esc(U.titulo || "")}</div>${itens}</div>
+      <div class="foot"><button class="btn sun" data-parte="${prox || 1}">${prox === 1 ? "Começar" : prox ? "Continuar: " + PASSOS[prox - 1][0] : "Fazer de novo"}</button></div>`;
   }
-  const foot = parte < 4 ? `<button class="btn sun" data-parte="${parte + 1}">Próxima parte</button>` : `<button class="btn sun" data-go="encenacao">Encenação final</button>`;
-  return top("PRIMEIRA CONVERSA", U.nome) + `<div style="padding:0 16px">${player(u, parte === 3)}</div><div class="main">${seg}${corpo}</div><div class="foot">${foot}</div>`;
+  const c = [null, uAssistir, uVocab, uFrases, uAudio, uConversa, uBonus][n](u, U, V.S);
+  V.soAudio = !!c.audio;
+  return top(`PASSO ${n} DE 6 · ${U.nome.toUpperCase()}`, PASSOS[n - 1][0]).replace('data-act="voltar"', 'data-parte="0"') +
+    (c.semPlayer ? "" : `<div style="padding:0 16px">${player(u, c.audio)}</div>`) + `<div class="main">${c.html}</div><div class="foot">${c.foot}</div>`;
+}
+const fimPasso = (ok, txt = "Próximo passo") => `<button class="btn sun" data-act="fimP" ${travado(ok)}>${txt}</button>`;
+
+function uAssistir(u, U, S) {
+  if (!S.ops) S.ops = shuf([u, ...shuf(Object.keys(C.unidades).filter(k => k !== u)).slice(0, 2)]);
+  const ok = S.esc == null ? null : S.esc === u;
+  return { html: `<button class="btn blue" data-t="0,9999">▶ Assistir o vídeo inteiro</button>
+    <p class="sub" style="margin:0">Assista sem pressa. Não precisa entender tudo: tente pegar a ideia da conversa.</p>
+    <div class="card" style="display:grid;gap:8px"><div class="lbl">DEPOIS DE ASSISTIR</div><div style="font-weight:700">Sobre o que eles conversam?</div>
+    ${S.ops.map(k => `<button class="opt${S.esc === k ? (k === u ? " ok" : " no") : ""}" data-aq="${k}">${esc(C.unidades[k].nome)}</button>`).join("")}
+    ${msg(ok, "Isso! Agora vamos às palavras.", "Não é esse. Assista de novo.")}</div>`, foot: fimPasso(ok) };
 }
 
-function encenacao() {
-  const u = V.u || "governo", U = C.unidades[u], E = U.encenacao, k = V.k || 0;
-  let hist = "";
-  for (let i = 0; i < Math.min(k, E.length); i++) {
-    const s = E[i];
-    hist += s.morador ? `<div class="bubble m"><div class="sub">Morador</div><button class="btn ghost small" data-t="${s.morador}">▶ ${fmt(s.morador[0])}</button></div>`
-      : `<div class="bubble p"><div style="font-size:12px;opacity:.8">${s.eu === false ? "Morador" : "Você"}</div><div class="tcn">${esc(falaTxt(u, s.fala))}</div></div>`;
+function uVocab(u, U, S) {
+  const N = U.vocab.length; S.f = S.f || "aprender";
+  if (S.f === "aprender") {
+    const i = S.i || 0, v = U.vocab[i];
+    if (S.auto !== i) { S.auto = i; V.auto = [v.a, v.b]; }
+    return { html: `<div class="row" style="justify-content:space-between"><span class="sub">Palavra ${i + 1} de ${N}</span><span class="sub">depois: jogo</span></div><div class="bar5"><i style="width:${Math.round(100 * i / N)}%"></i></div>
+      <div class="card" style="display:grid;gap:12px;justify-items:start"><div lang="tca" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700">${esc(v.tcn)}</div>
+      <button class="btn ghost small" data-t="${v.a},${v.b}">▶ Ouvir no vídeo</button>
+      <button class="reveal${S.r ? " shown" : ""}" data-sv="r" style="font-size:17px">${S.r ? esc(v.pt) : "toque para ver o significado"}</button>${selo(v.fonte)}</div>
+      <p class="sub" style="margin:0">Ouça o trecho, ache a palavra e diga em voz alta.</p>`,
+      foot: `<button class="btn sun" data-sv="proxV">${i + 1 < N ? "Próxima palavra" : "Agora o jogo"}</button>` };
   }
-  let agora = "";
-  if (k < E.length) {
-    const s = E[k];
-    if (s.morador || s.eu === false) {
-      const t = s.morador || [U.falas[s.fala].a, U.falas[s.fala].b];
-      agora = `<div class="bubble m"><div class="sub">Morador fala</div><button class="btn blue small" data-t="${t}">▶ Ouvir</button></div>`;
-    } else {
-      const certo = s.fala, outros = U.falas.map((_, i) => i).filter(i => i !== certo && U.falas[i].quem === "P");
-      if (!V.ops || V.opsK !== k) { V.opsK = k; V.ops = [certo, ...outros.sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5); V.esc = null; }
-      agora = `<div class="eyebrow" style="color:var(--blue)">SUA VEZ: o que você diz agora?</div>` +
-        V.ops.map(i => `<button class="opt${V.esc === i ? (i === certo ? " ok" : " no") : ""}" data-esc="${i}">${esc(falaTxt(u, i))}</button>`).join("") +
-        `<div class="msg ${V.esc === certo ? "ok" : "no"}" aria-live="polite">${V.esc == null ? "" : V.esc === certo ? "Isso! Diga em voz alta e depois ouça o original." : "Essa vem em outro momento da conversa."}</div>` +
-        (V.esc === certo ? `<button class="btn ghost small" data-t="${U.falas[certo].a},${U.falas[certo].b}">Ouvir o publicador do vídeo</button>` : "");
-    }
-  } else agora = `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Conversa completa!</div><p class="sub" style="margin:0">Repita a encenação até conseguir sem olhar as opções.</p></div>`;
-  const pode = k >= E.length || E[k].morador || E[k].eu === false || V.esc === E[k].fala;
-  return top("ENCENAÇÃO · " + U.nome.toUpperCase(), "Você é o publicador") + `<div style="padding:0 16px">${player(u, true)}</div>
-  <div class="main"><p class="sub" style="margin:0">O morador fala só pelo áudio. Na sua vez, escolha a fala e diga em voz alta.</p><div style="display:flex;flex-direction:column;gap:10px">${hist}${agora}</div></div>
-  <div class="foot"><button class="btn sun" data-act="${k >= E.length ? "fimE" : "proxE"}" ${pode ? "" : "disabled style='opacity:.5'"}>${k >= E.length ? "Concluir unidade" : "Continuar"}</button></div>`;
+  if (S.f === "ligar") {
+    if (!S.dir) { S.dir = shuf(U.vocab.map((_, i) => i)); S.feitos = []; S.sel = null; S.err = null; }
+    const tudo = S.feitos.length === N;
+    return { html: `<p class="sub" style="margin:0">Jogo 1 de 2: toque na palavra em Ticuna e depois no que ela quer dizer.</p>
+      <div class="grid2"><div style="display:grid;gap:10px">${U.vocab.map((v, i) => `<button lang="tca" class="${S.feitos.includes(i) ? "done" : S.sel === i ? "sel" : ""}" data-ve="${i}" ${S.feitos.includes(i) ? "disabled" : ""}>${esc(v.tcn)}</button>`).join("")}</div>
+      <div style="display:grid;gap:10px">${S.dir.map(i => `<button class="${S.feitos.includes(i) ? "done" : S.err === i ? "err" : ""}" data-vd="${i}" style="font-weight:600;font-size:14px" ${S.feitos.includes(i) ? "disabled" : ""}>${esc(U.vocab[i].pt)}</button>`).join("")}</div></div>
+      ${msg(tudo ? true : S.err != null ? false : null, "Todos os pares certos!", "Não é esse. Tente outro.")}`,
+      foot: `<button class="btn sun" data-sv="ouvir" ${travado(tudo)}>Jogo 2: ouvir e escolher</button>`, semPlayer: true };
+  }
+  // ouvir: toca o trecho e a pessoa escolhe a palavra que ouviu; erro volta para o fim da fila
+  if (!S.q) S.q = shuf(U.vocab.map((_, i) => i));
+  if (!S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Vocabulário feito!</div><p class="sub" style="margin:0">Agora cada frase do vídeo.</p></div>`, foot: fimPasso(true), audio: true };
+  const i = S.q[0], v = U.vocab[i];
+  if (!S.ops || S.opsI !== (S.qn || 0)) {
+    S.opsI = S.qn || 0; S.esc = null; S.errou = false;
+    const outros = shuf(U.vocab.map((_, j) => j).filter(j => j !== i && (U.vocab[j].a !== v.a || U.vocab[j].b !== v.b))).slice(0, 3);
+    S.ops = shuf([i, ...outros]); V.auto = [v.a, v.b];
+  }
+  const ok = S.esc == null ? null : S.esc === i;
+  return { html: `<p class="sub" style="margin:0">Jogo 2 de 2: ouça o trecho. Qual destas palavras aparece nele? Faltam ${S.q.length}.</p>
+    ${S.ops.map(j => `<button lang="tca" class="opt${S.esc === j ? (j === i ? " ok" : " no") : ""}" data-vo="${j}">${esc(U.vocab[j].tcn)}</button>`).join("")}
+    ${msg(ok, "Isso! " + esc(v.tcn) + " = " + esc(v.pt), "Não é essa. Ouça de novo (ela volta no fim).")}`,
+    foot: `<button class="btn sun" data-sv="proxO" ${travado(ok)}>Próxima</button>`, audio: true };
+}
+
+function uFrases(u, U, S) {
+  const N = U.falas.length, k = S.k || 0, f = U.falas[k], ws = palavrasF(u, k), monta = ws.length >= 2 && ws.length <= 14;
+  S.f = S.f || "ver";
+  const cab = `<div class="row" style="justify-content:space-between"><span class="sub">Frase ${k + 1} de ${N} · ${QUEM[f.quem] || ""}</span>${seloF(u, k)}</div><div class="bar5"><i style="width:${Math.round(100 * k / N)}%"></i></div>`;
+  const ultima = k + 1 >= N, prox = ultima ? fimPasso(true) : `<button class="btn sun" data-sv="proxF">Próxima frase</button>`;
+  if (S.f === "ver") {
+    if (S.auto !== "v" + k) { S.auto = "v" + k; V.auto = [f.a, f.b]; }
+    return { html: cab + `<div class="card" style="display:grid;gap:10px">${cores(falaTxt(u, k), f.pt, "f" + k)}
+      <div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>
+      ${f.gram ? `<div class="row" style="flex-wrap:wrap;gap:6px">${f.gram.map(g => `<button class="btn ghost small" style="min-height:36px;font-size:12px;color:var(--blue)" data-l="${g}">ver na Gramática: ${esc(lic(g).titulo)}</button>`).join("")}</div>` : ""}</div>
+      <p class="sub" style="margin:0">Veja e ouça. Toque nas palavras para ver a tradução e repita em voz alta.</p>`,
+      foot: monta ? `<button class="btn sun" data-sv="montar">Agora só com áudio</button>` : prox };
+  }
+  if (!S.ordem || S.ordemK !== k) { S.ordemK = k; S.resp = []; S.ok = null; do { S.ordem = shuf(ws.map((_, i) => i)); } while (ws.length > 1 && S.ordem.every((j, i) => ws[j] === ws[i])); V.auto = [f.a, f.b]; }
+  return { html: cab + `<p class="sub" style="margin:0">Só com o áudio: ouça e monte a frase com os blocos, na ordem.</p>
+    <div class="drop${S.ok === true ? " ok" : S.ok === false ? " no" : ""}" lang="tca">${S.resp.length ? S.resp.map(j => `<span class="chip">${esc(ws[j])}</span>`).join("") : '<span class="sub">Toque nos blocos abaixo</span>'}</div>
+    <div class="tiles" lang="tca">${S.ordem.map(j => `<button data-tile="${j}" ${S.resp.includes(j) ? "disabled" : ""}>${esc(ws[j])}</button>`).join("")}</div>
+    ${msg(S.ok, "Certo! Ouça de novo e diga a frase inteira.", S.resp.length < ws.length ? "Ainda faltam blocos." : "Quase. Ouça de novo.")}
+    <div class="row"><button class="btn ghost" style="flex:1" data-act="apagar">Apagar</button><button class="btn blue" style="flex:2" data-act="conferirM">Conferir</button></div>`,
+    foot: S.ok ? prox : `<button class="btn ghost" data-sv="ver">Ver a frase de novo</button>`, audio: true };
+}
+
+function uAudio(u, U, S) {
+  if (!S.q) S.q = shuf(U.falas.map((_, i) => i));
+  if (!S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Você reconheceu todas as frases!</div><p class="sub" style="margin:0">Agora monte a conversa inteira pelo som.</p></div>`, foot: fimPasso(true), audio: true };
+  const i = S.q[0], f = U.falas[i];
+  if (!S.ops || S.opsI !== (S.qn || 0)) {
+    S.opsI = S.qn || 0; S.esc = null;
+    S.ops = shuf([i, ...shuf(U.falas.map((_, j) => j).filter(j => j !== i && falaTxt(u, j) !== falaTxt(u, i))).slice(0, 2)]); V.auto = [f.a, f.b];
+  }
+  const ok = S.esc == null ? null : S.esc === i;
+  return { html: `<p class="sub" style="margin:0">Ouça e escolha a frase que você ouviu. Faltam ${S.q.length}.</p>
+    ${S.ops.map(j => `<button lang="tca" class="opt${S.esc === j ? (j === i ? " ok" : " no") : ""}" data-ao="${j}">${esc(falaTxt(u, j))}</button>`).join("")}
+    ${msg(ok, "Isso!", "Não é essa. Ouça de novo (ela volta no fim).")}`,
+    foot: `<button class="btn sun" data-sv="proxA" ${travado(ok)}>Próxima</button>`, audio: true };
+}
+
+function uConversa(u, U, S) {
+  const N = U.falas.length, k = S.k || 0, fim = k >= N;
+  const hist = U.falas.slice(0, k).map((f, i) => `<button class="bubble ${f.quem === "P" ? "p" : f.quem === "B" ? "b" : "m"}" data-t="${f.a},${f.b}" lang="tca"><span class="sub" style="display:block;${f.quem === "P" ? "color:#A9B6D3" : ""}">${QUEM[f.quem] || ""} · ▶</span>${esc(falaTxt(u, i))}</button>`).join("");
+  if (fim) return { html: `<div class="conv">${hist}</div><div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Conversa montada!</div><p class="sub" style="margin:0">Agora assista o vídeo inteiro de novo e veja quanto você entende.</p><button class="btn blue" data-t="0,9999">▶ Assistir o vídeo inteiro</button></div>`, foot: fimPasso(true) };
+  const f = U.falas[k];
+  if (!S.ops || S.opsI !== k) {
+    S.opsI = k; S.esc = null;
+    const resto = U.falas.map((_, j) => j).filter(j => j > k && falaTxt(u, j) !== falaTxt(u, k));
+    S.ops = shuf([k, ...shuf(resto).slice(0, 3)]); V.auto = [f.a, f.b];
+  }
+  return { html: `<p class="sub" style="margin:0">Ouça cada fala do vídeo, na ordem, e escolha o cartão certo. Fala ${k + 1} de ${N}.</p>
+    <div class="conv">${hist}</div><div class="eyebrow" style="color:var(--blue)">QUAL CARTÃO É ESSA FALA?</div>
+    ${S.ops.map(j => `<button lang="tca" class="opt${S.esc === j ? " no" : ""}" data-co="${j}">${esc(falaTxt(u, j))}</button>`).join("")}
+    ${msg(S.esc != null ? false : null, "", "Não é esse. Ouça de novo.")}`,
+    foot: `<button class="btn ghost" data-act="replay">▶ Ouvir de novo</button>`, audio: true };
+}
+
+function uBonus(u, U) {
+  return { html: `<p class="sub" style="margin:0">Frases dos livros sobre o mesmo assunto. Toque nas palavras para ver a tradução.</p>` +
+    U.bonus.map((b, i) => `<div class="card" style="display:grid;gap:6px">${cores(b.tcn, b.pt, "b" + i)}<div><span class="badge b-ok">✓ ${esc(b.fonte)}</span></div></div>`).join(""),
+    foot: fimPasso(true, "Concluir unidade"), semPlayer: true };
+}
+
+// cliques da unidade; devolve true quando tratou
+function cliqueUnidade(d) {
+  const u = V.u, U = C.unidades[u], S = V.S || (V.S = {}), n = V.parte || 0;
+  if (d.tile) { S.resp.push(+d.tile); S.ok = null; return true; }
+  if (d.aq) { S.esc = d.aq; (S.esc === u ? acertou : errou)(U.nome); save(); return true; }
+  if (d.ve) { S.sel = +d.ve; S.err = null; return true; }
+  if (d.vd) { const i = +d.vd; if (S.sel == null) return true; if (S.sel === i) { S.feitos.push(i); acertou(U.vocab[i].tcn); S.sel = null; S.err = null; } else { S.err = i; errou(U.vocab[S.sel].tcn); } save(); return true; }
+  if (d.vo) { const j = +d.vo, i = S.q[0]; if (S.esc === i) return true; S.esc = j; if (j === i) acertou(U.vocab[i].tcn); else { errou(U.vocab[i].tcn); if (!S.errou) { S.errou = true; S.q.push(i); } } save(); return true; }
+  if (d.ao) { const j = +d.ao, i = S.q[0]; if (S.esc === i) return true; S.esc = j; if (j === i) { acertou(falaTxt(u, i)); P.falas[u + ":" + i] = 1; } else { errou(falaTxt(u, i)); if (!S.errouA) { S.errouA = 1; S.q.push(i); } } save(); return true; }
+  if (d.co) { const j = +d.co, k = S.k || 0; if (j === k) { acertou(falaTxt(u, k)); P.falas[u + ":" + k] = 1; S.k = k + 1; S.ops = null; } else { S.esc = j; errou(falaTxt(u, k)); } save(); return true; }
+  const sv = d.sv; if (!sv) return false;
+  if (sv === "r") S.r = !S.r;
+  else if (sv === "proxV") { if ((S.i || 0) + 1 < U.vocab.length) { S.i = (S.i || 0) + 1; S.r = false; } else { S.f = "ligar"; pararTrecho(); } }
+  else if (sv === "ouvir") S.f = "ouvir";
+  else if (sv === "proxO") { S.q.shift(); S.qn = (S.qn || 0) + 1; }
+  else if (sv === "proxA") { S.q.shift(); S.qn = (S.qn || 0) + 1; S.errouA = 0; }
+  else if (sv === "montar") S.f = "montar";
+  else if (sv === "ver") { S.f = "ver"; S.auto = null; }
+  else if (sv === "proxF") { S.k = (S.k || 0) + 1; S.f = "ver"; S.ordem = null; }
+  scrollTo(0, 0); return true;
 }
 
 function revisao() {
@@ -577,41 +837,43 @@ function conferir() {
 }
 
 function desenhar() {
-  const T = { home, licao1, dialogo, unidade, encenacao, revisao, conferir, jogo, leitor }[V.tela] || home;
+  const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
   $app.innerHTML = T();
-  if (["unidade", "encenacao", "conferir"].includes(V.tela)) montarVideo(V.u || "governo");
-  if (V.tela === "unidade") V.soAudio = (V.parte || 1) === 3; else V.soAudio = V.tela === "encenacao";
+  document.body.classList.toggle("jwr", V.tela === "leitor");
+  if (V.tela !== "unidade") V.soAudio = false;
+  if (document.getElementById("pscreen")) montarVideo(V.u || "governo");
+  if (V.auto) { const [a, b] = V.auto; V.auto = null; loop = false; tocar(a, b); }
 }
-const precisaLogin = t => ["unidade", "encenacao", "conferir"].includes(t);
+const precisaLogin = t => ["unidade", "conferir"].includes(t);
 function abrir(o) {
   const tit = o.tela === "unidade" ? C.unidades[o.u].nome : (o.tela === "licao1" || o.tela === "dialogo") ? lic(o.l).titulo : null;
-  if (tit) { P.ult = { titulo: tit, o: { tela: o.tela, l: o.l, u: o.u, passo: 0, k: 0, parte: o.parte || 1, volta: { tela: "home", aba: "p" } } }; save(); }
+  if (tit) { P.ult = { titulo: tit, o: { tela: o.tela, l: o.l, u: o.u, passo: 0, k: 0, parte: o.parte || 0, volta: { tela: "home", aba: "p" } } }; save(); }
   if (precisaLogin(o.tela) && window.__auth && !window.__auth.user) { window.__auth.pedir(o); return; }
   ir(o);
 }
 
 $app.addEventListener("click", e => {
+  const tw = e.target.closest("[data-tw]"); if (tw) { tocaPalavra(tw); return; }
+  const wj = e.target.closest(".jw .w"); if (wj) { abrePalavra(wj); return; }
   const b = e.target.closest("button,[data-go]"); if (!b) return; const d = b.dataset;
+  if (V.tela === "unidade" && V.parte && cliqueUnidade(d)) { desenhar(); return; }
   if (V.tela === "jogo" && cliqueJogo(d)) { desenhar(); return; }
   if (d.jogo) { novoJogo(d.jogo); return; }
   if (d.doc) { ir({ tela: "leitor", doc: d.doc, volta: { tela: "home", aba: "r" } }); return; }
-  if (d.blk) { const i = +d.blk, [wk, kind] = V.doc.split("|"), dd = window.REUNIOES.find(x => x.week === wk).docs.find(x => x.kind === kind); V.blk = i; P.lidos[dd.id + ":" + i] = 1; save(); desenhar(); return; }
-  if (d.cont) { const u = P.ult; if (u && u.o) abrir(Object.assign({}, u.o)); return; }
+    if (d.cont) { const u = P.ult; if (u && u.o) abrir(Object.assign({}, u.o)); return; }
   if (d.go) { abrir({ tela: d.go, u: d.cu || V.u || "governo", volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: "p" } }); return; }
   if (d.aba) { if (V.tela !== "home") ir({ tela: "home", aba: d.aba }); else { V.aba = d.aba; desenhar(); scrollTo(0, 0); } return; }
   if (d.l) { abrir({ tela: "licao1", l: d.l, passo: 0, volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: V.aba || "p" } }); return; }
   if (d.dl) { abrir({ tela: "dialogo", l: d.dl, k: 0, volta: { tela: "home", aba: "p" } }); return; }
-  if (d.u) { abrir({ tela: "unidade", u: d.u, parte: 1 }); return; }
-  if (d.parte) { pararTrecho(); V.parte = +d.parte; desenhar(); scrollTo(0, 0); return; }
+  if (d.u) { abrir({ tela: "unidade", u: d.u, parte: 0 }); return; }
+  if (d.parte) { pararTrecho(); V.parte = +d.parte; V.S = {}; desenhar(); scrollTo(0, 0); return; }
   if (d.rev) { V[d.rev] = !V[d.rev]; desenhar(); return; }
   if (d.t) { loop = false; const [a, c] = d.t.split(",").map(Number); tocar(a, c); return; }
   if (d.loop) { loop = true; const [a, c] = d.loop.split(",").map(Number); tocar(a, c); return; }
   if (d.vel) { vel = +d.vel; vid.playbackRate = vel; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
   if (d.opt) { V.esc = +d.opt; const o = V.ops && V.ops[V.esc]; if (o) (o.ok ? acertou : errou)(o.ok ? o.t : (V.ops.find(x => x.ok) || {}).t); save(); desenhar(); return; }
-  if (d.tile) { V.resp.push(+d.tile); V.ok = null; desenhar(); return; }
-  if (d.esc) { V.esc = +d.esc; const s = C.unidades[V.u || "governo"].encenacao[V.k || 0]; if (s && V.esc === s.fala) { P.falas[(V.u || "governo") + ":" + s.fala] = 1; save(); } desenhar(); return; }
-  if (d.pe) { V.sel = +d.pe; V.err = null; desenhar(); return; }
+    if (d.pe) { V.sel = +d.pe; V.err = null; desenhar(); return; }
   if (d.pd) { const i = +d.pd; if (V.sel == null) return; if (V.sel === i) { V.feitos.push(i); V.pts += 10; V.sel = null; V.err = null; } else { V.err = i; V.pts = Math.max(0, V.pts - 2); } desenhar(); return; }
   if (d.cu && V.tela === "conferir") { pararTrecho(); V.u = d.cu; V.ed = null; desenhar(); scrollTo(0, 0); return; }
   if (d.ok) { P.aprov[V.u + ":" + d.ok] = { ok: true }; V.ed = null; save(); desenhar(); return; }
@@ -623,11 +885,13 @@ $app.addEventListener("click", e => {
   if (act === "fim1") { P.feitas[V.l] = 1; save(); ir(V.volta || { tela: "home", aba: "p" }); return; }
   if (act === "proxD") { V.k = (V.k || 0) + 1; V.ops = null; V.esc = null; desenhar(); return; }
   if (act === "jogoL") { P.feitas[V.l] = 1; save(); ir({ tela: "revisao", src: V.l, volta: { tela: "home", aba: "p" } }); return; }
-  if (act === "apagar") { V.resp.pop(); V.ok = null; desenhar(); return; }
-  if (act === "conferirM") { const n = V.ordem.length; V.ok = V.resp.length === n && V.resp.every((j, i) => j === i); if (V.ok) { const U = C.unidades[V.u]; P.falas[V.u + ":" + U.montar[V.mk || 0]] = 1; save(); } desenhar(); return; }
-  if (act === "proxM") { const U = C.unidades[V.u]; V.mk = ((V.mk || 0) + 1) % U.montar.length; V.ordem = null; desenhar(); const f = U.falas[U.montar[V.mk]]; tocar(f.a, f.b); return; }
-  if (act === "proxE") { V.k = (V.k || 0) + 1; V.esc = null; V.ops = null; desenhar(); return; }
-  if (act === "fimE") { P.feitas["u:" + (V.u || "governo")] = 1; save(); ir({ tela: "home", aba: "p" }); return; }
+  if (act === "apagar") { V.S.resp.pop(); V.S.ok = null; desenhar(); return; }
+  if (act === "conferirM") { const S = V.S, k = S.k || 0, ws = palavrasF(V.u, k); S.ok = S.resp.map(j => ws[j]).join(" ") === ws.join(" "); if (S.ok) { P.falas[V.u + ":" + k] = 1; acertou(falaTxt(V.u, k)); } else if (S.resp.length === ws.length) errou(falaTxt(V.u, k)); save(); desenhar(); return; }
+  if (act === "fimP") { const n = V.parte, u = V.u; if ((P.up[u] || 0) < n) P.up[u] = n; if (n === 6) P.feitas["u:" + u] = 1; save(); pararTrecho(); V.parte = n < 6 ? n + 1 : 0; V.S = {}; desenhar(); scrollTo(0, 0); return; }
+  if (act === "rpt") { P.lado = !P.lado; save(); const y = scrollY; desenhar(); scrollTo(0, y); return; }
+  if (act === "rfs") { P.fs = Math.max(14, Math.min(28, (P.fs || 18) + +d.n)); save(); document.getElementById("jw").style.setProperty("--jw-fs", P.fs + "px"); return; }
+  if (act === "wfecha") { document.getElementById("wsheet").hidden = true; document.querySelectorAll(".jw .w.sel").forEach(x => x.classList.remove("sel")); return; }
+  if (act === "wpt") { const x = document.getElementById("wptp"); x.hidden = !x.hidden; return; }
   if (act === "denovo") { V.dir = null; desenhar(); return; }
   if (act === "copiar") {
     const U = C.unidades[V.u]; const linhas = Object.entries(P.aprov).filter(([k]) => k.startsWith(V.u + ":")).map(([k, v]) => { const i = +k.split(":")[1]; return `${fmt(U.falas[i].a)} ${v.tcn ? "CORRIGIDO: " + v.tcn : "CERTO: " + U.falas[i].tcn}`; });
