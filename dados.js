@@ -57,6 +57,10 @@ window.CURSO = {
       falas: [
         { a: 9.1, b: 12.6, quem: "P", tcn: "Tüxü̃ nidexagü i ãẽ̱xgacüchigacüna, ¿ũ?", pt: "Está todo mundo falando sobre o governo hoje, não é?", fonte: "confirmar",
           check: "nidexagü: dexa = fala (dicionário), -gü = eles. ãẽ̱xgacüchiga: governo + -chiga = acerca de (dicionário). Combina com a legenda." },
+        { a: 12.7, b: 15.2, quem: "P", tcn: "¿Taxacü ãẽ'gacü cuna meü̃?", pt: "Que tipo de governo você acha bom?", fonte: "ouvido",
+          check: "Junior conferiu ouvindo (17/dez). Taxacü = Ta'acü, 'o que / que tipo' (Aula 5); cu- = você; meü̃ = bom." },
+        { a: 18.9, b: 21.1, quem: "M", tcn: "¿Wüi ãẽ'gacü ya Tupana?", pt: "Deus tem um governo?", fonte: "ouvido",
+          check: "Junior conferiu ouvindo (17/dez). wüi = um; ya Tupana = de Deus. Pergunta do morador, combina com a legenda." },
         { a: 26.7, b: 30.4, quem: "P", tcn: "Rü duü̃xü̃gü nayumüxẽgü Tupanaãrü ãẽ̱xgacüca̱x,", pt: "Muitas pessoas oram pelo governo de Deus,", fonte: "confirmar",
           check: "na-yumüxẽ-gü = eles oram (nayumüxẽ = orar, dicionário). Sujeito duü̃xü̃gü = pessoas. -ca̱x = para/por. Faz sentido." },
         { a: 30.4, b: 33.3, quem: "P", tcn: "natürü tama nüxü̃ nacua̱xgü.", pt: "só que elas nem se dão conta.", fonte: "confirmar",
@@ -69,13 +73,15 @@ window.CURSO = {
           check: "Igual à Bíblia e ao livro de histórias bíblicas (história 82)." },
         { a: 49.3, b: 51.2, quem: "P", tcn: "¿Marü nüxü̃ cuxĩnü?", pt: "Já ouviu isso antes?", fonte: "confirmar",
           check: "marü = já (como 'Marü cudue?' do seu PDF); cu- = você. Pergunta curta, combina com a legenda." },
+        { a: 69.7, b: 73.5, quem: "P", tcn: "Tchanaxügütae ngẽma popera", pt: "Vou deixar esta revista com você.", fonte: "ouvido",
+          check: "Junior conferiu ouvindo (17/dez). tcha- = eu; popera = papel, revista (Aula 4: Tchorü popera niĩ)." },
         { a: 79.4, b: 82.2, quem: "M", tcn: "Name.", pt: "Ok.", fonte: "video",
           check: "Palavra clara no áudio; 'name' = está bem." }
       ],
-      montar: [5, 4, 7, 6],
+      montar: [7, 6, 9, 8],
       encenacao: [
-        { fala: 0 }, { morador: [11.9, 21.5] }, { fala: 1 }, { fala: 2 }, { fala: 3 }, { fala: 5 },
-        { morador: [51.2, 53.4] }, { morador: [67.1, 69.9] }, { fala: 7, eu: false }
+        { fala: 0 }, { fala: 1 }, { morador: [15.2, 18.9] }, { fala: 2, eu: false }, { fala: 3 }, { fala: 4 }, { fala: 5 }, { fala: 7 },
+        { morador: [51.2, 53.4] }, { morador: [67.1, 69.9] }, { fala: 9 }, { fala: 10, eu: false }
       ],
       bonus: [
         { tcn: "Rü Tupanaarü Ãẽ'gacü guü̃ma i Naanemaã inacua'ü̃ tá", pt: "O Reino de Deus vai governar a Terra inteira", fonte: "Seja Feliz para Sempre, lição 31" },
