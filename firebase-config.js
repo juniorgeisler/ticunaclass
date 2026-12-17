@@ -1,8 +1,10 @@
-// Cole aqui a configuração do seu projeto Firebase (Configurações do projeto > Seus apps > Web).
-// Enquanto estiver "COLE_AQUI", o curso funciona sem login.
+// Configuração do projeto Firebase "TicunaClass" (app da Web "Curso Ticuna site").
+// Estes valores são públicos por natureza; quem protege os dados são as regras do Firestore.
 window.FIREBASE_CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyD1TxlQZpePZfzEB1DJJOMOKpad9_dhWXo",
+  authDomain: "ticunaclass.firebaseapp.com",
+  projectId: "ticunaclass",
+  storageBucket: "ticunaclass.firebasestorage.app",
+  messagingSenderId: "474790780108",
+  appId: "1:474790780108:web:deab3b061e53bb17da3669"
 };
