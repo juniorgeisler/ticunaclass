@@ -278,17 +278,19 @@ function abaInicio() {
   </div>`;
 }
 
+const pendentes = u => C.unidades[u].falas.filter((f, i) => f.fonte === "confirmar" && !P.aprov[u + ":" + i]).length;
+const primeiroPend = () => Object.keys(C.unidades).find(u => pendentes(u)) || "governo";
 function abaPregar() {
-  const pend = C.unidades.governo.falas.filter((f, i) => f.fonte === "confirmar" && !P.aprov["governo:" + i]).length;
+  const pend = Object.keys(C.unidades).reduce((n, u) => n + pendentes(u), 0);
   const cardL = (l, eb) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-${l.dialogo ? "dl" : "l"}="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${eb} · ${P.feitas[l.id] ? "feita" : l.fonte === "pdf" ? "frases do seu PDF" : l.fonte === "aula5" ? "Aula 5" : "Aula 4"}</span></span>${icoNext}</button>`;
   const temas = C.temas.map((t, i) => {
     const feito = P.feitas["u:" + t.id];
     const foto = t.img ? `<img class="thumb" src="${t.img}" alt="">` : `<span class="n">${i + 1}</span>`;
-    if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}">${foto}<span style="flex:1"><span style="display:block;font-weight:700">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}</span></span>${icoNext}</button>`;
+    if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}">${foto}<span style="flex:1"><span style="display:block;font-weight:700">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}${pendentes(t.id) ? " · " + pendentes(t.id) + " para conferir" : ""}</span></span>${icoNext}</button>`;
     return `<div class="card tema" style="opacity:.75">${foto}<span style="flex:1"><span style="display:block;font-weight:600">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · em preparação</span></span></div>`;
   }).join("");
   return top("PREGAR", "Pregação com vídeos").replace('data-act="voltar"', 'data-aba="i"') + `<div class="main">
-    ${pend ? `<button class="banner" data-go="conferir" style="border:none;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center">${pend} frases para você conferir ouvindo ${icoNext}</button>` : ""}
+    ${pend ? `<button class="banner" data-go="conferir" data-cu="${primeiroPend()}" style="border:none;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center">${pend} frases para você conferir ouvindo ${icoNext}</button>` : ""}
     <div class="eyebrow">ETAPA 1 · CHEGAR E PUXAR CONVERSA</div>${C.etapa1.map(l => cardL(l, "Etapa 1")).join("")}
     <div class="eyebrow" style="margin-top:4px">ETAPA 2 · AS 10 CONVERSAS</div>${temas}
     <div class="eyebrow" style="margin-top:4px">GRAMÁTICA</div>${C.gram.map(l => cardL(l, "Gramática")).join("")}
@@ -546,7 +548,7 @@ function encenacao() {
 }
 
 function revisao() {
-  const pares = V.src ? lic(V.src).itens.map(it => [it.tcn, it.nota]) : C.unidades.governo.vocab.slice(0, 6).map(v => [v.tcn, v.pt]);
+  const pares = V.src ? lic(V.src).itens.map(it => [it.tcn, it.nota]) : shuf(Object.values(C.unidades).flatMap(U => U.vocab)).slice(0, 6).map(v => [v.tcn, v.pt]);
   if (!V.dir) { V.dir = pares.map((_, i) => i).sort(() => Math.random() - .5); V.feitos = []; V.pts = 0; V.sel = null; V.err = null; V.ini = Date.now(); }
   const tudo = V.feitos.length === pares.length;
   return top(V.src ? "GRAMÁTICA" : "REVISÃO", V.src ? "Jogo de ligar · " + lic(V.src).titulo : "Jogo dos pares", `<div style="text-align:right"><div class="big" style="color:var(--blue)">${V.pts}</div><div class="sub">pontos</div></div>`) +
@@ -558,10 +560,11 @@ function revisao() {
 }
 
 function conferir() {
-  const u = "governo", U = C.unidades[u];
+  const u = V.u = V.u || primeiroPend(), U = C.unidades[u];
+  const chips = Object.keys(C.unidades).filter(k => C.unidades[k].falas.some(f => f.fonte === "confirmar")).map(k => `<button data-cu="${k}" aria-pressed="${k === u}" style="min-height:34px;padding:4px 10px;font-size:13px;${k === u ? "background:var(--blue);color:#fff" : ""}">${esc(C.unidades[k].nome)}${pendentes(k) ? " · " + pendentes(k) : " ✓"}</button>`).join("");
   const lista = U.falas.map((f, i) => [f, i]).filter(([f]) => f.fonte === "confirmar");
   const falta = lista.filter(([, i]) => !P.aprov[u + ":" + i]).length;
-  return top("PARA VOCÊ CONFERIR", "Frases do vídeo", `<span class="badge b-warn">${falta} faltam</span>`) + `<div style="padding:0 16px">${player(u, false)}</div>
+  return top("PARA VOCÊ CONFERIR", U.nome, `<span class="badge b-warn">${falta} faltam</span>`) + `<div class="tiles" style="padding:0 16px 10px">${chips}</div><div style="padding:0 16px">${player(u, false)}</div>
   <div class="main"><p class="sub" style="margin:0">O transcritor pode ouvir diferente do real. Eu conferi cada fala com o dicionário, a gramática e o resto da conversa. Ouça e diga se está certo.</p>
   ${lista.map(([f, i]) => { const a = P.aprov[u + ":" + i];
     return `<div class="card" style="display:grid;gap:8px;border-width:2px;border-color:${a ? "#BFDBFE" : "var(--line)"}"><div class="row" style="justify-content:space-between"><span class="sub">${fmt(f.a)}–${fmt(f.b)}</span>${a ? '<span class="badge b-ok">conferido</span>' : '<span class="badge b-warn">confirmar</span>'}</div>
@@ -595,7 +598,7 @@ $app.addEventListener("click", e => {
   if (d.doc) { ir({ tela: "leitor", doc: d.doc, volta: { tela: "home", aba: "r" } }); return; }
   if (d.blk) { const i = +d.blk, [wk, kind] = V.doc.split("|"), dd = window.REUNIOES.find(x => x.week === wk).docs.find(x => x.kind === kind); V.blk = i; P.lidos[dd.id + ":" + i] = 1; save(); desenhar(); return; }
   if (d.cont) { const u = P.ult; if (u && u.o) abrir(Object.assign({}, u.o)); return; }
-  if (d.go) { abrir({ tela: d.go, u: V.u || "governo", volta: { tela: "home", aba: "p" } }); return; }
+  if (d.go) { abrir({ tela: d.go, u: d.cu || V.u || "governo", volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: "p" } }); return; }
   if (d.aba) { if (V.tela !== "home") ir({ tela: "home", aba: d.aba }); else { V.aba = d.aba; desenhar(); scrollTo(0, 0); } return; }
   if (d.l) { abrir({ tela: "licao1", l: d.l, passo: 0, volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: V.aba || "p" } }); return; }
   if (d.dl) { abrir({ tela: "dialogo", l: d.dl, k: 0, volta: { tela: "home", aba: "p" } }); return; }
@@ -610,8 +613,9 @@ $app.addEventListener("click", e => {
   if (d.esc) { V.esc = +d.esc; const s = C.unidades[V.u || "governo"].encenacao[V.k || 0]; if (s && V.esc === s.fala) { P.falas[(V.u || "governo") + ":" + s.fala] = 1; save(); } desenhar(); return; }
   if (d.pe) { V.sel = +d.pe; V.err = null; desenhar(); return; }
   if (d.pd) { const i = +d.pd; if (V.sel == null) return; if (V.sel === i) { V.feitos.push(i); V.pts += 10; V.sel = null; V.err = null; } else { V.err = i; V.pts = Math.max(0, V.pts - 2); } desenhar(); return; }
-  if (d.ok) { P.aprov["governo:" + d.ok] = { ok: true }; V.ed = null; save(); desenhar(); return; }
-  if (d.ed) { const i = +d.ed; if (V.ed === i) { const t = document.getElementById("edtxt").value.trim(); if (t) P.aprov["governo:" + i] = { tcn: t }; V.ed = null; save(); } else V.ed = i; desenhar(); return; }
+  if (d.cu && V.tela === "conferir") { pararTrecho(); V.u = d.cu; V.ed = null; desenhar(); scrollTo(0, 0); return; }
+  if (d.ok) { P.aprov[V.u + ":" + d.ok] = { ok: true }; V.ed = null; save(); desenhar(); return; }
+  if (d.ed) { const i = +d.ed; if (V.ed === i) { const t = document.getElementById("edtxt").value.trim(); if (t) P.aprov[V.u + ":" + i] = { tcn: t }; V.ed = null; save(); } else V.ed = i; desenhar(); return; }
   const act = d.act;
   if (act === "replay") { if (V.trecho) tocar(V.trecho[0], V.trecho[1]); return; }
   if (act === "voltar") { ir(V.volta || { tela: "home", aba: "p" }); return; }
@@ -626,8 +630,8 @@ $app.addEventListener("click", e => {
   if (act === "fimE") { P.feitas["u:" + (V.u || "governo")] = 1; save(); ir({ tela: "home", aba: "p" }); return; }
   if (act === "denovo") { V.dir = null; desenhar(); return; }
   if (act === "copiar") {
-    const U = C.unidades.governo; const linhas = Object.entries(P.aprov).map(([k, v]) => { const i = +k.split(":")[1]; return `${fmt(U.falas[i].a)} ${v.tcn ? "CORRIGIDO: " + v.tcn : "CERTO: " + U.falas[i].tcn}`; });
-    const txt = "Correções do Junior · Governo de Deus\n" + linhas.join("\n");
+    const U = C.unidades[V.u]; const linhas = Object.entries(P.aprov).filter(([k]) => k.startsWith(V.u + ":")).map(([k, v]) => { const i = +k.split(":")[1]; return `${fmt(U.falas[i].a)} ${v.tcn ? "CORRIGIDO: " + v.tcn : "CERTO: " + U.falas[i].tcn}`; });
+    const txt = "Correções do Junior · " + U.nome + "\n" + linhas.join("\n");
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => document.getElementById("copmsg").textContent = "Copiado! Cole na conversa com o Claude.", () => { document.getElementById("copmsg").textContent = txt; });
     return;
   }
