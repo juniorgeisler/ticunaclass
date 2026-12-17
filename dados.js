@@ -115,16 +115,16 @@ window.CURSO = {
       ] }
   ],
   temas: [
-    { id: "jesus", nome: "Jesus", textos: "Mt 16:16 · Mt 20:28" },
-    { id: "oracao", nome: "Oração", textos: "Sal 65:2 · 1 Jo 5:14" },
-    { id: "governo", nome: "Governo de Deus", textos: "Mt 6:9, 10 · Mt 14:19, 20", pronto: true },
-    { id: "biblia1", nome: "A Bíblia", textos: "Rom 15:4 · Ap 21:3, 4" },
-    { id: "preocupa", nome: "Deus se preocupa", textos: "Mt 10:29-31 · Jer 29:11" },
-    { id: "mundo", nome: "Um mundo melhor", textos: "Sal 37:10, 11 · Ap 21:3, 4" },
-    { id: "biblia2", nome: "A Bíblia (outra)", textos: "2 Tim 3:16, 17 · Jó 26:7" },
-    { id: "sofrimento", nome: "Sofrimento", textos: "Tia 1:13 · 1 Jo 5:19" },
-    { id: "querdeus", nome: "O que Deus quer", textos: "Gên 1:28 · Isa 55:11" },
-    { id: "estudo", nome: "Oferecer o estudo", textos: "Sal 37:29" }
+    { id: "jesus", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202103/univ/art/mwbv_univ_202103_wss_01_sm.jpg", nome: "Jesus", textos: "Mt 16:16 · Mt 20:28" },
+    { id: "oracao", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202301/univ/art/mwbv_univ_202301_wss_01_sm.jpg", nome: "Oração", textos: "Sal 65:2 · 1 Jo 5:14" },
+    { id: "governo", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202011/univ/art/mwbv_univ_202011_wss_01_sm.jpg", nome: "Governo de Deus", textos: "Mt 6:9, 10 · Mt 14:19, 20", pronto: true },
+    { id: "biblia1", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202111/univ/art/mwbv_univ_202111_wss_01_sm.jpg", nome: "A Bíblia", textos: "Rom 15:4 · Ap 21:3, 4" },
+    { id: "preocupa", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202201/univ/art/mwbv_univ_202201_wss_01_sm.jpg", nome: "Deus se preocupa", textos: "Mt 10:29-31 · Jer 29:11" },
+    { id: "mundo", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202211/univ/art/mwbv_univ_202211_wss_01_sm.jpg", nome: "Um mundo melhor", textos: "Sal 37:10, 11 · Ap 21:3, 4" },
+    { id: "biblia2", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202209/univ/art/mwbv_univ_202209_wss_01_sm.jpg", nome: "A Bíblia (outra)", textos: "2 Tim 3:16, 17 · Jó 26:7" },
+    { id: "sofrimento", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202205/univ/art/mwbv_univ_202205_wss_01_sm.jpg", nome: "Sofrimento", textos: "Tia 1:13 · 1 Jo 5:19" },
+    { id: "querdeus", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202207/univ/art/mwbv_univ_202207_wss_01_sm.jpg", nome: "O que Deus quer", textos: "Gên 1:28 · Isa 55:11" },
+    { id: "estudo", img: "https://cms-imgp.jw-cdn.org/img/p/mwbv/202209/univ/art/mwbv_univ_202209_wss_03_sm.jpg", nome: "Oferecer o estudo", textos: "Sal 37:29" }
   ],
   unidades: {
     governo: {
