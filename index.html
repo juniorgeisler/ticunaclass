@@ -352,7 +352,7 @@ window.__depoisLogin = () => { document.getElementById("gate").hidden = true; if
 const cfg = window.FIREBASE_CONFIG;
 if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("COLE")) {
   const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
   const { getFirestore, doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
   const app = initializeApp(cfg), auth = getAuth(app), fs = getFirestore(app);
   document.getElementById("gateBtn").onclick = async () => {
@@ -363,7 +363,15 @@ if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("COLE")) {
     window.__auth.user = user;
     if (!user) return;
     const ref = doc(fs, "curso", user.uid);
-    try { const s = await getDoc(ref); if (s.exists()) window.__aplicarRemoto(s.data()); } catch (e) {}
+    try { const s = await getDoc(ref); if (s.exists()) window.__aplicarRemoto(s.data()); }
+    catch (e) {
+      if (e && e.code === "permission-denied") {
+        window.__auth.user = null; await signOut(auth);
+        document.getElementById("gate").hidden = false;
+        document.getElementById("gateMsg").textContent = "A conta " + (user.email || "") + " ainda não tem acesso ao curso. Peça para o Junior liberar.";
+        return;
+      }
+    }
     window.__sync = P => setDoc(ref, { feitas: P.feitas, aprov: P.aprov }).catch(() => {});
     window.__depoisLogin();
   });
