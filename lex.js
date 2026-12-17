@@ -101,8 +101,38 @@ function analyze(raw){
     for(const v of peruVars(k)){ const b = analyze0(v); if(!b.known) continue; if(b.src !== "deduz"){ best = b; break; } if(!best && !a.known) best = b; }
     if(best) a = Object.assign({}, best, {alt:k});
   }
+  if((!a.known || a.src === "deduz") && window.DICTCN){
+    const d = dicLook(k);
+    if(d) a = d;
+    else if(!a.known){ const s2 = dicSeg(k); if(s2) a = s2; }
+  }
   ACACHE.set(k, a);
   return a;
+}
+// Dicionário Ticuna–Castelhano (SIL 2016, grafia do Peru): a chave tira x, sublinhado, apóstrofo e lê tch como ch.
+const dkey = s => s.toLowerCase().normalize("NFD").replace(/\u0331/g, "").replace(/['ꞌ’ʼ]/g, "").normalize("NFC").replace(/tch/g, "ch").replace(/x/g, "");
+function dicGet(s){ const e = window.DICTCN[dkey(s)]; return e ? {w:e[0], m:e[3] || "es: " + e[1], es:!e[3]} : null; }
+function dicLook(k){
+  if(glen(k) < 3) return null;
+  const e = dicGet(k); if(!e) return null;
+  return {k, pt:e.m, parts:[[k, "raiz", e.m]], src:"dic", es:e.es, known:true};
+}
+function dicSeg(k){
+  let best = null;
+  const chains = [[]]; PRE.forEach(p => { if(k.startsWith(p[0])) chains.push([p]); });
+  for(const ch of chains){
+    const rest = k.slice(ch.reduce((n, p) => n + p[0].length, 0));
+    (function peel(s, sufs, depth){
+      if(glen(s) >= 3 && (ch.length || sufs.length)){
+        const e = dicGet(s);
+        if(e){ const sc = 3 * glen(s) - 2 * (ch.length + sufs.length) - 2 * sufs.filter(x => RISKY.has(x[0])).length;
+          if(!best || sc > best.sc) best = {sc, parts:[...ch.map(p => [p[0], "pre", p[1]]), [s, "raiz", e.m], ...sufs.map(x => [x[0], "suf", x[1]])], es:e.es}; }
+      }
+      if(depth >= 2) return;
+      for(const x of SUF) if(s.length > x[0].length && s.endsWith(x[0])) peel(s.slice(0, -x[0].length), [x, ...sufs], depth + 1);
+    })(rest, [], 0);
+  }
+  return best ? {k, pt:null, parts:best.parts, src:"dic", es:best.es, known:true} : null;
 }
 // sentido que faltou na análise: usa a tabela de prefixos e sufixos
 function fillM(parts){
