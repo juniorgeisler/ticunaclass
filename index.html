@@ -105,9 +105,11 @@ const icoPlay = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentCo
 const icoNext = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const FIG = { idoso: "M7 21v-5a5 5 0 0 1 10 0v5M17 13l2 8", idosa: "M6 21l2-8a4 4 0 0 1 8 0l2 8", menino: "M9 21v-6a3 3 0 0 1 6 0v6", menina: "M8 21l1.5-6a2.5 2.5 0 0 1 5 0L16 21" };
 const fig = (f, s = 26) => f ? `<span class="fig" aria-hidden="true"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="${f.startsWith("menin") ? 2.5 : 3}"/><path d="${FIG[f]}"/></svg></span>` : "";
-const selo = f => f === "confirmar" ? '<span class="badge b-warn">confirmar</span>' : `<span class="badge b-ok">✓ ${esc({biblia:"Bíblia",livro:"livro",pdf:"seu PDF",video:"vídeo",ouvido:"você ouviu"}[f] || f)}</span>`;
+const selo = f => f === "confirmar" ? '<span class="badge b-warn">confirmar</span>' : `<span class="badge b-ok">✓ ${esc({biblia:"Bíblia",livro:"livro",pdf:"seu PDF",video:"vídeo",ouvido:"você ouviu",aula4:"Aula 4",aula5:"Aula 5"}[f] || f)}</span>`;
 const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
-const top = (eyebrow, titulo, extra = "") => `<div class="top"><button class="back" data-go="home" aria-label="Voltar para o início">${icoBack}</button><div style="flex:1"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(titulo)}</h2></div>${extra}</div>`;
+const lic = id => [...C.etapa1, ...C.gram].find(l => l.id === id);
+const shuf = a => a.slice().sort(() => Math.random() - .5);
+const top = (eyebrow, titulo, extra = "") => `<div class="top"><button class="back" data-act="voltar" aria-label="Voltar para o início">${icoBack}</button><div style="flex:1"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(titulo)}</h2></div>${extra}</div>`;
 // fala aprovada/corrigida pelo Junior
 const falaTxt = (u, i) => { const a = P.aprov[u + ":" + i]; return a && a.tcn ? a.tcn : C.unidades[u].falas[i].tcn; };
 const falaFonte = (u, i) => P.aprov[u + ":" + i] ? "aprovado" : C.unidades[u].falas[i].fonte;
@@ -159,7 +161,8 @@ function home() {
   let corpo = "";
   if (aba === "v") {
     const pend = C.unidades.governo.falas.filter((f, i) => f.fonte === "confirmar" && !P.aprov["governo:" + i]).length;
-    const e1 = C.etapa1.map(l => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-l="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">Etapa 1 · ${P.feitas[l.id] ? "feita" : "frases do seu PDF"}</span></span>${icoNext}</button>`).join("");
+    const cardL = (l, eb) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-${l.dialogo ? "dl" : "l"}="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${eb} · ${P.feitas[l.id] ? "feita" : l.fonte === "pdf" ? "frases do seu PDF" : l.fonte === "aula5" ? "Aula 5" : "Aula 4"}</span></span>${icoNext}</button>`;
+    const e1 = C.etapa1.map(l => cardL(l, "Etapa 1")).join("");
     const temas = C.temas.map((t, i) => {
       const feito = P.feitas["u:" + t.id];
       if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}"><span class="n">${i + 1}</span><span style="flex:1"><span style="display:block;font-weight:700">${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}</span></span>${icoNext}</button>`;
@@ -170,7 +173,8 @@ function home() {
     <div class="eyebrow" style="margin-top:4px">ETAPA 2 · AS 10 CONVERSAS</div>${temas}
     <button class="card" data-go="revisao" style="border:2px dashed var(--line2);text-align:left;font-weight:600">Revisão com jogo · palavras dos vídeos</button>`;
   } else if (aba === "g") {
-    corpo = `<div class="card"><div class="big">Gramática</div><p class="sub" style="font-size:15px">Pronomes e prefixos, verbos, sufixos e construção de palavras, em lições curtas. Cada ponto vai mostrar em quais vídeos aparece.</p><span class="badge b-warn">vem depois do bloco de vídeos</span></div>`;
+    corpo = `<div class="eyebrow" style="margin-top:4px">GRAMÁTICA · LIÇÕES CURTAS</div>${C.gram.map(l => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-l="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${P.feitas[l.id] ? "feita" : "Aula 4"}</span></span>${icoNext}</button>`).join("")}
+    <div class="card"><p class="sub" style="font-size:14px;margin:0">Depois vêm pronomes e prefixos, verbos, sufixos e construção de palavras.</p></div>`;
   } else {
     corpo = `<div class="card"><div class="big">Arquivo</div><p class="sub" style="font-size:15px">A Trilha antiga continua aqui, com o seu progresso salvo neste aparelho.</p><a class="btn blue" href="trilha/" style="display:inline-flex;align-items:center;text-decoration:none">Abrir a Trilha antiga</a></div>`;
   }
@@ -179,22 +183,51 @@ function home() {
 }
 
 function licao1() {
-  const L = C.etapa1.find(l => l.id === V.l); const passo = V.passo || 0;
+  const L = lic(V.l), passo = V.passo || 0, gram = C.gram.includes(L);
   const total = 1 + L.quiz.length;
   let corpo;
   if (passo === 0) {
-    corpo = `<p class="sub" style="font-size:15px;margin:0">${L.id === "e1-1" ? "Na porta, o cumprimento muda conforme quem atende." : "Perguntas do dia a dia para começar a conversa."} Toque para ver o português.</p>` +
-      L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1"><div class="big">${esc(it.tcn)}</div><button class="reveal${V["r" + i] ? " shown" : ""}" data-rev="r${i}">${V["r" + i] ? esc(it.pt) : "toque para ver"}</button></div></div>`).join("") +
-      `<div>${selo("pdf")} <span class="sub">"Frases para iniciar conversas"</span></div>`;
+    const intro = L.intro || (L.id === "e1-1" ? "Na porta, o cumprimento muda conforme quem atende. Toque para ver o português." : "Perguntas do dia a dia para começar a conversa. Toque para ver o português.");
+    const chaves = L.chaves ? `<div class="card" style="display:grid;gap:8px"><div class="lbl">PALAVRAS DE PERGUNTA</div><div class="tiles">${L.chaves.map((c, i) => `<button data-rev="c${i}" style="${V["c" + i] ? "background:#DBEAFE" : ""}">${esc(c.tcn)}${V["c" + i] ? " · " + esc(c.pt) : ""}</button>`).join("")}</div></div>` : "";
+    corpo = `<p class="sub" style="font-size:15px;margin:0">${esc(intro)}</p>${chaves}` +
+      L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}<div class="big">${esc(it.tcn)}</div><button class="reveal${V["r" + i] ? " shown" : ""}" data-rev="r${i}">${V["r" + i] ? esc(it.pt) : "toque para ver"}</button>${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}</div></div>`).join("") +
+      `<div>${selo(L.fonte)} <span class="sub">${L.fonte === "pdf" ? '"Frases para iniciar conversas"' : L.fonte === "aula5" ? "Pronomes interrogativos" : "O rü e o verbo SER"}</span></div>`;
   } else {
-    const q = L.quiz[passo - 1], esc1 = V.esc;
-    corpo = `<div class="player" style="padding:22px 18px;text-align:center;display:grid;gap:8px;justify-items:center">${q.fig ? fig(q.fig, 40) : ""}<div style="font-size:17px;font-weight:600">${esc(q.cena)}</div><div style="font-size:13px;color:#A9B6D3">O que você diz?</div></div>` +
-      L.itens.map((it, i) => `<button class="opt${esc1 === i ? (i === q.certo ? " ok" : " no") : ""}" data-opt="${i}">${esc(it.tcn)}</button>`).join("") +
-      `<div class="msg ${esc1 === q.certo ? "ok" : "no"}" aria-live="polite">${esc1 == null ? "" : esc1 === q.certo ? "Isso! Agora diga em voz alta." : "Quase. Leia a situação de novo."}</div>`;
+    const q = L.quiz[passo - 1];
+    if (!V.ops || V.opsK !== passo) {
+      V.opsK = passo; V.esc = null;
+      if (q.ops) V.ops = q.ops.map((t, i) => ({ t, ok: i === q.certo }));
+      else { const outros = shuf(L.itens.map((_, i) => i).filter(i => i !== q.certo)).slice(0, 3); V.ops = shuf([q.certo, ...outros]).map(i => ({ t: L.itens[i].tcn, ok: i === q.certo })); }
+      if (q.ops) V.ops = shuf(V.ops);
+    }
+    const e = V.esc, acertou = e != null && V.ops[e].ok;
+    corpo = `<div class="player" style="padding:22px 18px;text-align:center;display:grid;gap:8px;justify-items:center">${q.fig ? fig(q.fig, 40) : ""}${q.frase ? `<div class="tcn" style="color:#fff;font-size:19px">${esc(q.frase)}</div>` : ""}<div style="font-size:${q.frase ? 14 : 17}px;font-weight:600${q.frase ? ";color:#A9B6D3" : ""}">${esc(q.cena)}</div>${q.frase ? "" : '<div style="font-size:13px;color:#A9B6D3">O que você diz?</div>'}</div>` +
+      V.ops.map((o, i) => `<button class="opt${e === i ? (o.ok ? " ok" : " no") : ""}" data-opt="${i}">${esc(o.t)}</button>`).join("") +
+      `<div class="msg ${acertou ? "ok" : "no"}" aria-live="polite">${e == null ? "" : acertou ? (gram ? "Isso! Leia a frase em voz alta." : "Isso! Agora diga em voz alta.") : "Quase. Leia de novo."}</div>`;
   }
-  const ult = passo >= total - 1;
-  return top("ETAPA 1", L.titulo, `<span class="eyebrow">${passo + 1}/${total}</span>`) +
-    `<div class="main">${corpo}</div><div class="foot"><button class="btn sun" data-act="${ult ? "fim1" : "prox1"}" ${passo > 0 && V.esc !== L.quiz[passo - 1].certo ? "disabled style='opacity:.5'" : ""}>${passo === 0 ? "Praticar" : ult ? "Terminar lição" : "Próxima"}</button></div>`;
+  const ult = passo >= total - 1, travado = passo > 0 && !(V.esc != null && V.ops[V.esc].ok);
+  const jogo = ult && L.jogo && !travado ? `<button class="btn blue" data-act="jogoL">Jogo de ligar</button>` : "";
+  return top(gram ? "GRAMÁTICA" : "ETAPA 1", L.titulo, `<span class="eyebrow">${passo + 1}/${total}</span>`) +
+    `<div class="main">${corpo}</div><div class="foot">${jogo}<button class="btn sun" data-act="${ult ? "fim1" : "prox1"}" ${travado ? "disabled style='opacity:.5'" : ""}>${passo === 0 ? "Praticar" : ult ? "Terminar lição" : "Próxima"}</button></div>`;
+}
+
+function dialogo() {
+  const L = lic(V.l), D = L.dialogo, k = V.k || 0;
+  const hist = D.slice(0, k).map((d, i) => `<div class="bubble ${d.quem === "P" ? "p" : "m"}"><div style="font-size:12px;opacity:.8">${d.quem === "P" ? "Você" : "Morador"}</div><div class="tcn">${esc(d.tcn)}</div><button class="reveal${V["d" + i] ? " shown" : ""}" data-rev="d${i}" style="${d.quem === "P" ? "color:#A9B6D3" : ""}">${V["d" + i] ? esc(d.pt) : "ver em português"}</button></div>`).join("");
+  let agora = "", pode = true;
+  if (k < D.length) {
+    const d = D[k];
+    if (d.quem === "M") agora = `<div class="bubble m"><div class="sub">Morador</div><div class="tcn">${esc(d.tcn)}</div><button class="reveal${V["d" + k] ? " shown" : ""}" data-rev="d${k}">${V["d" + k] ? esc(d.pt) : "ver em português"}</button></div>`;
+    else {
+      if (!V.ops || V.opsK !== k) { V.opsK = k; V.esc = null; const outros = shuf(D.map((_, i) => i).filter(i => i !== k && D[i].quem === "P")).slice(0, 2); V.ops = shuf([k, ...outros]).map(i => ({ t: D[i].tcn, ok: i === k })); }
+      const e = V.esc, ok = e != null && V.ops[e].ok; pode = ok;
+      agora = `<div class="eyebrow" style="color:var(--blue)">SUA VEZ: o que você diz agora?</div>` +
+        V.ops.map((o, i) => `<button class="opt${e === i ? (o.ok ? " ok" : " no") : ""}" data-opt="${i}">${esc(o.t)}</button>`).join("") +
+        `<div class="msg ${ok ? "ok" : "no"}" aria-live="polite">${e == null ? "" : ok ? "Isso! Diga em voz alta." : "Essa vem em outro momento da conversa."}</div>`;
+    }
+  } else agora = `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Conversa completa!</div><p class="sub" style="margin:0">Faça de novo com alguém, um fazendo o publicador e o outro o morador.</p></div>`;
+  return top("ETAPA 1 · AULA 5", "Você é o publicador") + `<div class="main"><p class="sub" style="margin:0">Leia em voz alta. Na sua vez, escolha a fala certa.</p><div style="display:flex;flex-direction:column;gap:10px">${hist}${agora}</div></div>
+  <div class="foot"><button class="btn sun" data-act="${k >= D.length ? "fim1" : "proxD"}" ${pode ? "" : "disabled style='opacity:.5'"}>${k >= D.length ? "Concluir" : "Continuar"}</button></div>`;
 }
 
 function unidade() {
@@ -207,7 +240,7 @@ function unidade() {
       U.vocab.map((v, i) => `<div class="card row" style="gap:12px"><div style="flex:1;display:grid;gap:4px"><div class="big">${esc(v.tcn)}</div><button class="reveal${V["v" + i] ? " shown" : ""}" data-rev="v${i}">${V["v" + i] ? esc(v.pt) : "toque para ver"}</button><div>${selo(v.fonte)}</div></div><button class="btn ghost small" data-t="${v.a},${v.b}" style="color:var(--blue)">${fmt(v.a)}</button></div>`).join("");
   } else if (parte === 2) {
     corpo = `<p class="sub" style="margin:0">Ouça, repita em voz alta e tente entender sem o português. Use 0,75x ou 0,5x se precisar.</p>` +
-      U.falas.map((f, i) => `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="sub">${{P:"Publicador",M:"Morador",B:"Bíblia"}[f.quem]} · ${fmt(f.a)}–${fmt(f.b)}</span>${seloF(u, i)}</div><div class="tcn">${esc(falaTxt(u, i))}</div><button class="reveal${V["f" + i] ? " shown" : ""}" data-rev="f${i}">${V["f" + i] ? esc(f.pt) : "ver em português (só se precisar)"}</button><div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div></div>`).join("");
+      U.falas.map((f, i) => `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="sub">${{P:"Publicador",M:"Morador",B:"Bíblia"}[f.quem]} · ${fmt(f.a)}–${fmt(f.b)}</span>${seloF(u, i)}</div><div class="tcn">${esc(falaTxt(u, i))}</div><button class="reveal${V["f" + i] ? " shown" : ""}" data-rev="f${i}">${V["f" + i] ? esc(f.pt) : "ver em português (só se precisar)"}</button><div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>${f.gram ? `<div class="row" style="flex-wrap:wrap;gap:6px">${f.gram.map(g => `<button class="btn ghost small" style="min-height:36px;font-size:12px;color:var(--blue)" data-l="${g}">ver na Gramática: ${esc(lic(g).titulo)}</button>`).join("")}</div>` : ""}</div>`).join("");
   } else if (parte === 3) {
     const k = V.mk || 0, idx = U.montar[k], f = U.falas[idx];
     const certo = falaTxt(u, idx).split(/\s+/);
@@ -257,11 +290,11 @@ function encenacao() {
 }
 
 function revisao() {
-  const U = C.unidades.governo; const pares = U.vocab.slice(0, 6).map(v => [v.tcn, v.pt]);
+  const pares = V.src ? lic(V.src).itens.map(it => [it.tcn, it.nota]) : C.unidades.governo.vocab.slice(0, 6).map(v => [v.tcn, v.pt]);
   if (!V.dir) { V.dir = pares.map((_, i) => i).sort(() => Math.random() - .5); V.feitos = []; V.pts = 0; V.sel = null; V.err = null; V.ini = Date.now(); }
   const tudo = V.feitos.length === pares.length;
-  return top("REVISÃO", "Jogo dos pares", `<div style="text-align:right"><div class="big" style="color:var(--blue)">${V.pts}</div><div class="sub">pontos</div></div>`) +
-  `<div class="main"><p class="sub" style="margin:0">Toque numa palavra em Ticuna e depois no significado. Acerto vale 10, erro tira 2.</p>
+  return top(V.src ? "GRAMÁTICA" : "REVISÃO", V.src ? "Jogo de ligar · " + lic(V.src).titulo : "Jogo dos pares", `<div style="text-align:right"><div class="big" style="color:var(--blue)">${V.pts}</div><div class="sub">pontos</div></div>`) +
+  `<div class="main"><p class="sub" style="margin:0">Toque numa palavra em Ticuna e depois no ${V.src ? "que ela quer dizer" : "significado"}. Acerto vale 10, erro tira 2.</p>
   <div class="grid2"><div style="display:grid;gap:10px">${pares.map(([t], i) => `<button class="${V.feitos.includes(i) ? "done" : V.sel === i ? "sel" : ""}" data-pe="${i}" ${V.feitos.includes(i) ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
   <div style="display:grid;gap:10px">${V.dir.map(i => `<button class="${V.feitos.includes(i) ? "done" : V.err === i ? "err" : ""}" data-pd="${i}" style="font-weight:600;font-size:14px" ${V.feitos.includes(i) ? "disabled" : ""}>${esc(pares[i][1])}</button>`).join("")}</div></div>
   <div class="msg ${tudo ? "ok" : "no"}" style="text-align:center" aria-live="polite">${tudo ? `Todos os pares em ${Math.round((Date.now() - V.ini) / 1000)} s!` : V.err != null ? "Não é esse. Tente outro." : ""}</div></div>
@@ -285,7 +318,7 @@ function conferir() {
 }
 
 function desenhar() {
-  const T = { home, licao1, unidade, encenacao, revisao, conferir }[V.tela] || home;
+  const T = { home, licao1, dialogo, unidade, encenacao, revisao, conferir }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
   $app.innerHTML = T();
   if (["unidade", "encenacao", "conferir"].includes(V.tela)) montarVideo(V.u || "governo");
@@ -301,7 +334,8 @@ $app.addEventListener("click", e => {
   const b = e.target.closest("button,[data-go]"); if (!b) return; const d = b.dataset;
   if (d.go) { abrir({ tela: d.go, aba: "v", u: V.u || "governo" }); return; }
   if (d.aba) { V.aba = d.aba; desenhar(); return; }
-  if (d.l) { abrir({ tela: "licao1", l: d.l, passo: 0 }); return; }
+  if (d.l) { abrir({ tela: "licao1", l: d.l, passo: 0, volta: V.tela === "unidade" ? { tela: "unidade", u: V.u, parte: V.parte } : { tela: "home", aba: V.aba || "v" } }); return; }
+  if (d.dl) { abrir({ tela: "dialogo", l: d.dl, k: 0, volta: { tela: "home", aba: "v" } }); return; }
   if (d.u) { abrir({ tela: "unidade", u: d.u, parte: 1 }); return; }
   if (d.parte) { pararTrecho(); V.parte = +d.parte; desenhar(); scrollTo(0, 0); return; }
   if (d.rev) { V[d.rev] = !V[d.rev]; desenhar(); return; }
@@ -317,8 +351,11 @@ $app.addEventListener("click", e => {
   if (d.ed) { const i = +d.ed; if (V.ed === i) { const t = document.getElementById("edtxt").value.trim(); if (t) P.aprov["governo:" + i] = { tcn: t }; V.ed = null; save(); } else V.ed = i; desenhar(); return; }
   const act = d.act;
   if (act === "replay") { if (V.trecho) tocar(V.trecho[0], V.trecho[1]); return; }
-  if (act === "prox1") { V.passo++; V.esc = null; desenhar(); return; }
-  if (act === "fim1") { P.feitas[V.l] = 1; save(); ir({ tela: "home", aba: "v" }); return; }
+  if (act === "voltar") { ir(V.volta || { tela: "home", aba: "v" }); return; }
+  if (act === "prox1") { V.passo++; V.esc = null; V.ops = null; desenhar(); scrollTo(0, 0); return; }
+  if (act === "fim1") { P.feitas[V.l] = 1; save(); ir(V.volta || { tela: "home", aba: "v" }); return; }
+  if (act === "proxD") { V.k = (V.k || 0) + 1; V.ops = null; V.esc = null; desenhar(); return; }
+  if (act === "jogoL") { P.feitas[V.l] = 1; save(); ir({ tela: "revisao", src: V.l, volta: { tela: "home", aba: "g" } }); return; }
   if (act === "apagar") { V.resp.pop(); V.ok = null; desenhar(); return; }
   if (act === "conferirM") { const n = V.ordem.length; V.ok = V.resp.length === n && V.resp.every((j, i) => j === i); desenhar(); return; }
   if (act === "proxM") { const U = C.unidades[V.u]; V.mk = ((V.mk || 0) + 1) % U.montar.length; V.ordem = null; desenhar(); const f = U.falas[U.montar[V.mk]]; tocar(f.a, f.b); return; }
