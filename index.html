@@ -936,7 +936,7 @@ if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("COLE")) {
       if (e && e.code === "permission-denied") {
         window.__auth.user = null; await signOut(auth);
         document.getElementById("gate").hidden = false;
-        document.getElementById("gateMsg").textContent = "A conta " + (user.email || "") + " ainda não tem acesso ao curso. Peça para o Junior liberar.";
+        document.getElementById("gateMsg").textContent = "A conta " + (user.email || "") + " não conseguiu salvar o progresso. Tente entrar de novo daqui a pouco.";
         return;
       }
     }
