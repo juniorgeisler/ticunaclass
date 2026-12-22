@@ -241,6 +241,7 @@ body.jwr{background:var(--jw-bg)}
 <script src="reunioes.js"></script>
 <script src="livros.js"></script>
 <script src="segs.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 <script>
 {
 const C = window.CURSO, $app = document.getElementById("app"), vid = document.getElementById("vid");
@@ -404,6 +405,7 @@ function abaInicio() {
     <button class="btn ghost" data-aba="p">Pelos vídeos de pregação</button>
     <button class="btn ghost" data-cart="frases">Vou pregar amanhã: frases prontas</button>
     <button class="btn ghost" data-go2="b0lista">Só vocabulário com imagens</button>
+    <button class="btn ghost" data-go2="assunto">Pelo assunto</button>
     <button class="btn ghost" data-lvb="lfb">Pelos livros: Histórias da Bíblia</button>
     <button class="btn ghost" data-lvb="lff">Pelos livros: Seja Feliz para Sempre</button></div></details>
   </div>`;
@@ -1087,6 +1089,24 @@ function cliqueLivro(d) {
   scrollTo(0, 0); return true;
 }
 
+function assunto() {
+  const temas = ["Jeová", "Jesus", "oração", "Bíblia", "Reino", "família", "futuro", "morte", "sofrimento", "anjo", "amor", "reunião"];
+  return top("PELO ASSUNTO", "Escolha um assunto") + `<div class="main">
+    <label class="sr-only" for="busca2">Buscar assunto</label><input id="busca2" type="search" placeholder="Ex.: oração, família, Jesus…" value="${esc(V.q2 || "")}" style="min-height:48px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font-size:16px">
+    <div class="tiles">${temas.map(t => `<button data-q2="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div id="ares" style="display:grid;gap:10px"></div></div>`;
+}
+function buscaAssunto(q) {
+  const box = document.getElementById("ares"); if (!box) return; V.q2 = q;
+  const n = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  if (q.trim().length < 3) { box.innerHTML = ""; return; }
+  const r = [];
+  ["lff", "lfb"].forEach(bk => (LV[bk] || []).forEach(u => {
+    const fr = u.fr.filter(([t, p]) => n(p + " " + t).includes(n(q)));
+    if (fr.length || n(u.pt + " " + u.tcn).includes(n(q))) r.push({ bk, u, fr: fr.slice(0, 2) });
+  }));
+  box.innerHTML = r.length ? `<div class="eyebrow">${r.length} LIÇÕES</div>` + r.slice(0, 30).map(({ bk, u, fr }) => `<div class="card" style="display:grid;gap:6px"><div class="lbl">${esc(LVNOME[bk][1])} · ${u.n}</div><div lang="tca" style="font-weight:700">${esc(u.tcn)}</div>${fr.map(([t, p]) => `<div><div lang="tca">${esc(t)}</div><div class="sub">${esc(p)}</div></div>`).join("")}<button class="btn ghost small" style="justify-self:start" data-lvgo="${bk}:${u.n}">Abrir a lição</button></div>`).join("") : `<p class="sub">Nada encontrado.</p>`;
+}
 function revdia() {
   const S = V.S || (V.S = {});
   if (!S.q) S.q = devidas().slice(0, 15).map(([k]) => k);
@@ -1155,10 +1175,11 @@ function caderno() {
 }
 
 function desenhar() {
-  const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor, carteira, caderno, revdia, b0lista, bloco0: b0licao, livlista, livro }[V.tela] || home;
+  const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor, carteira, caderno, revdia, b0lista, bloco0: b0licao, livlista, livro, assunto }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
   for (const k in REG) delete REG[k];
   $app.innerHTML = T();
+  const b2 = document.getElementById("busca2"); if (b2) { b2.oninput = () => buscaAssunto(b2.value); if (V.q2) buscaAssunto(V.q2); }
   const bu = document.getElementById("busca"); if (bu) { bu.oninput = () => buscaCarteira(bu.value); if (V.busca) buscaCarteira(V.busca); }
   document.body.classList.toggle("jwr", V.tela === "leitor");
   
@@ -1182,6 +1203,8 @@ $app.addEventListener("click", e => {
   if (V.tela === "bloco0") { const r = cliqueB0(d); if (r === true) { desenhar(); return; } if (r) return; }
   if (V.tela === "revdia" && cliqueRev(d)) { desenhar(); return; }
   if (V.tela === "livro" || V.tela === "livlista") { const r = cliqueLivro(d); if (r === true) { desenhar(); return; } if (r) return; }
+  if (d.q2) { V.q2 = d.q2; desenhar(); return; }
+  if (d.lvgo) { const [bk, n] = d.lvgo.split(":"); ir({ tela: "livro", bk, n: +n, volta: V }); return; }
   if (d.lvb) { ir({ tela: "livlista", bk: d.lvb, volta: V }); return; }
   if (d.cart !== undefined) { if (V.tela === "carteira") { V.g = d.cart; V.sit = 0; desenhar(); scrollTo(0, 0); } else ir({ tela: "carteira", g: d.cart, volta: V }); return; }
   if (d.go2) { ir({ tela: d.go2, volta: V }); return; }
