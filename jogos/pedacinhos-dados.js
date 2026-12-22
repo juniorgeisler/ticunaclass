@@ -4,13 +4,14 @@
 // fonte: LIV = livros jw · MAN = Manual de sobrevivência · A5 = Aula 5 · REU = apostilas das reuniões
 // Nas frases, {xx} marca o pedacinho que o aluno encaixa.
 window.PEDACINHOS = {
-  ordem: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga", "-tchaü̃", "-gu", "-wena", "-gagu", "-cüã'", "-rüü̃", "-ruü̃", "-ãcü", "-mare", "-icatama", "-tama", "-etcha", "-yane"],
+  ordem: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga", "-tchaü̃", "-gu", "-wena", "-gagu", "-cüã'", "-rüü̃", "-ruü̃", "-ãcü", "-mare", "-icatama", "-tama", "-etcha", "-yane", "-tchi", "-ẽẽ"],
   // Grupos pelo que cada pedacinho ajuda a dizer; dentro de cada grupo, os mais usados nos livros primeiro.
   grupos: [
     { nome: "O básico", desc: "Onde, com quem, de quem, para quem, sobre o quê e vários", pecas: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga"] },
     { nome: "Querer, quando e por quê", desc: "Pedir e oferecer, marcar o dia, contar o que veio depois e a causa", pecas: ["-tchaü̃", "-gu", "-wena", "-gagu"] },
     { nome: "Gente e palavras novas", desc: "De onde a pessoa é, igual a quem, quem faz e o filhote", pecas: ["-cüã'", "-rüü̃", "-ruü̃", "-ãcü"] },
-    { nome: "Só, mesmo, sempre e durante", desc: "Para ser exato: só isso, ele mesmo, sem parar, por quanto tempo", pecas: ["-mare", "-icatama", "-tama", "-etcha", "-yane"] }
+    { nome: "Só, mesmo, sempre e durante", desc: "Para ser exato: só isso, ele mesmo, sem parar, por quanto tempo", pecas: ["-mare", "-icatama", "-tama", "-etcha", "-yane"] },
+    { nome: "Muito e fazer ficar", desc: "Deixar a palavra mais forte e fazer alguém ficar de um jeito", pecas: ["-tchi", "-ẽẽ"] }
   ],
   pecas: {
     "-gü": {
@@ -323,6 +324,38 @@ window.PEDACINHOS = {
       frases: [
         { tcn: "Muũtchi taunecügü{yane} Iraétanüü̃ nioeẽgü.", pt: "Por muitos anos, os israelitas só se deram mal.", onde: "História da Bíblia", fonte: "LIV" },
         { tcn: "Rü yeguma namagu naĩ{yane}, rü naca' nitaanetanü.", pt: "No caminho (enquanto iam), eles ficaram curados.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-tchi": {
+      nome: "muito", cor: "#6A1B9A", fundo: "#F1E4F8", efeito: "badge", fx: "💪", icone: "💪",
+      sentido: "muito, de verdade (deixa mais forte)",
+      dica: "Vai no fim e aumenta: napora (é forte) vira naporaütchi (é muito forte). Repare que um ü entra antes do pedacinho: napora → naporaütchi, nangetchaü̃ → nangetchaü̃ü̃tchi (ama muito).",
+      encaixe: [
+        { base: "napora", emoji: "💪", pt0: "é forte", forma: "naporaütchi", pt: "é muito forte", fonte: "LIV" },
+        { base: "nangetchaü̃", emoji: "❤️", pt0: "ama", forma: "nangetchaü̃ü̃tchi", pt: "ama muito", fonte: "LIV" },
+        { base: "aicumaü̃", emoji: "✔️", pt0: "verdade, honesto", forma: "aicumaü̃tchi", pt: "verdadeiro de verdade", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Tü'cüü̃ Tchantchóü̃ naporaü{tchi}?", pt: "Por que Sansão era tão forte?", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Yeuwa duü̃ü̃güü̃ nangetchaü̃ü̃{tchi}.", pt: "Jeová ama (muito) as pessoas.", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Ta'acü i puracü i aicumaü̃{tchi} õgütanüü̃gü naügüü̃?", pt: "Que obra os cristãos verdadeiros fazem?", onde: "Estudo", fonte: "LIV" }
+      ]
+    },
+    "-ẽẽ": {
+      nome: "fazer ficar", cor: "#AD1457", fundo: "#FBE3EE", efeito: "badge", fx: "👉", icone: "👉",
+      sentido: "fazer alguém ficar assim, fazer acontecer",
+      dica: "Pega um verbo de estado e faz alguém causar: nataãẽ (fica feliz) vira nataãẽẽẽ (deixa feliz). nacua' (sabe) vira nacua'ẽẽ (faz saber, ensina).",
+      encaixe: [
+        { base: "nataãẽ", emoji: "😊", pt0: "fica feliz", forma: "nataãẽẽẽ", pt: "deixa feliz, anima", fonte: "LIV" },
+        { base: "nacua'", emoji: "💡", pt0: "sabe", forma: "nacua'ẽẽ", pt: "faz saber, ensina", fonte: "LIV" },
+        { base: "napora", emoji: "💪", pt0: "é forte", forma: "naporaẽẽ", pt: "dá força, anima a lutar", fonte: "LIV" },
+        { base: "nagutcha", emoji: "🧱", pt0: "é difícil", forma: "nagutchaẽẽ", pt: "atrapalha, estraga", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Ngẽma puracü tchoü̃ nataãẽ{ẽẽ}", pt: "Estou feliz na carreira que escolhi (esse trabalho me deixa feliz).", onde: "Experiência", fonte: "LIV" },
+        { tcn: "Ta'acü nawa tüü̃ nacua'{ẽẽ}?", pt: "O que podemos aprender disso?", onde: "Estudo", fonte: "LIV" },
+        { tcn: "E'na ya Yeuwa rü tá ta cuü̃ napora{ẽẽ}?", pt: "Será que Jeová pode ajudar você a ser corajoso também?", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Rü nügümaã naname{ẽẽ}.", pt: "E ficaram de bem.", onde: "História da Bíblia", fonte: "LIV" }
       ]
     }
   },
