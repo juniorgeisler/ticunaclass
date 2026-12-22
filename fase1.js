@@ -6,81 +6,81 @@
 window.FASE1 = {
   bloco0: [
     { id: "b0-1", titulo: "Primeiras palavras", icone: "👋", itens: [
-      { id: "numae", tcn: "Numaẽ", pt: "oi (para uma pessoa)", img: "👋", fonte: "FRA" },
-      { id: "numangue", tcn: "Numangüe", pt: "oi (para várias pessoas)", img: "👨‍👩‍👧", fonte: "FRA" },
-      { id: "ngu", tcn: "ngu", pt: "sim", img: "✅", fonte: "L100" },
-      { id: "tama", tcn: "tama", pt: "não", img: "❌", fonte: "L100" },
-      { id: "moetchi", tcn: "moẽtchi", pt: "obrigado", img: "🙏", fonte: "L100" },
-      { id: "paatchica", tcn: "paãtchica", pt: "por favor", img: "🤲", fonte: "L100" },
-      { id: "wenaguaru", tcn: "Wenaguarü", pt: "até a próxima", img: "🚶", fonte: "FRA" }
+      { id: "numae", tcn: "Numaẽ", foto: "img/b0/numae.jpg", pt: "oi (para uma pessoa)", img: "👋", fonte: "FRA" },
+      { id: "numangue", tcn: "Numangüe", foto: "img/b0/numangue.jpg", pt: "oi (para várias pessoas)", img: "👨‍👩‍👧", fonte: "FRA" },
+      { id: "ngu", tcn: "ngu", foto: "img/b0/ngu.jpg", pt: "sim", img: "✅", fonte: "L100" },
+      { id: "tama", tcn: "tama", foto: "img/b0/tama.jpg", pt: "não", img: "❌", fonte: "L100" },
+      { id: "moetchi", tcn: "moẽtchi", foto: "img/b0/moetchi.jpg", pt: "obrigado", img: "🙏", fonte: "L100" },
+      { id: "paatchica", tcn: "paãtchica", foto: "img/b0/paatchica.jpg", pt: "por favor", img: "🤲", fonte: "L100" },
+      { id: "wenaguaru", tcn: "Wenaguarü", foto: "img/b0/wenaguaru.jpg", pt: "até a próxima", img: "🚶", fonte: "FRA" }
     ] },
     { id: "b0-2", titulo: "Pessoas e casa", icone: "🏠", itens: [
-      { id: "yatu", tcn: "yatü", pt: "homem", img: "👨", fonte: "L100" },
-      { id: "nge", tcn: "nge", pt: "mulher", img: "👩", fonte: "L100" },
-      { id: "buu", tcn: "buü̃", pt: "criança", img: "🧒", fonte: "L100" },
-      { id: "amucu", tcn: "amücü", pt: "amigo", img: "🤝", fonte: "L100" },
-      { id: "natanuu", tcn: "natanüü̃", pt: "família", img: "👨‍👩‍👧‍👦", fonte: "L100" },
-      { id: "ipata", tcn: "ĩpata", pt: "casa", img: "🏠", fonte: "L100" },
-      { id: "ngutaque", tcn: "ngutaque'e", pt: "reunião", img: "🧑‍🤝‍🧑", fonte: "L100" },
-      { id: "tupanaaruore", tcn: "Tupanaarü Ore", pt: "a Bíblia (Palavra de Deus)", img: "📖", fonte: "FRA" }
+      { id: "yatu", tcn: "yatü", foto: "img/b0/yatu.jpg", pt: "homem; também macho (animal)", img: "👨", fonte: "L100" },
+      { id: "nge", tcn: "nge", foto: "img/b0/nge.jpg", pt: "mulher", img: "👩", fonte: "L100" },
+      { id: "buu", tcn: "buü̃", foto: "img/b0/buu.jpg", pt: "criança", img: "🧒", fonte: "L100" },
+      { id: "amucu", tcn: "amücü", foto: "img/b0/amucu.jpg", pt: "amigo", img: "🤝", fonte: "L100" },
+      { id: "natanuu", tcn: "natanüü̃", foto: "img/b0/natanuu.jpg", pt: "família", img: "👨‍👩‍👧‍👦", fonte: "L100" },
+      { id: "ipata", tcn: "ĩpata", foto: "img/b0/ipata.jpg", pt: "casa", img: "🏠", fonte: "L100" },
+      { id: "ngutaque", tcn: "ngutaque'e", foto: "img/b0/ngutaque.jpg", pt: "reunião", img: "🧑‍🤝‍🧑", fonte: "L100" },
+      { id: "tupanaaruore", tcn: "Tupanaarü Ore", foto: "img/b0/tupanaaruore.jpg", pt: "a Bíblia (Palavra de Deus)", img: "📖", fonte: "FRA" }
     ] },
     { id: "b0-3", titulo: "Natureza", icone: "🌳", itens: [
       { id: "dau", tcn: "daũ", foto: "img/b0/dau.jpg", pt: "céu", img: "☁️", fonte: "DIC" },
       { id: "uacu", tcn: "üacü", foto: "img/b0/uacu.jpg", pt: "sol", img: "☀️", fonte: "L100" },
       { id: "eta", tcn: "ẽta", foto: "img/b0/eta.jpg", pt: "estrela", img: "⭐", fonte: "L100" },
       { id: "napuu", tcn: "napuü", foto: "img/b0/napuu.jpg", pt: "chuva", img: "🌧️", fonte: "L100" },
-      { id: "buanecu", tcn: "buanecü", foto: "img/b0/buanecu.jpg", pt: "vento", img: "🌬️", fonte: "L100" },
+      { id: "buanecu", tcn: "buanecü", foto: "img/b0/buanecu.jpg", pt: "vento, ar", img: "🌬️", fonte: "L100" },
       { id: "natu", tcn: "natü", foto: "img/b0/natu.jpg", pt: "rio", img: "🏞️", fonte: "L100" },
       { id: "dea", tcn: "deá", foto: "img/b0/dea.jpg", pt: "água", img: "💧", fonte: "L100" },
-      { id: "naiwa", tcn: "naĩwa", foto: "img/b0/naiwa.jpg", pt: "floresta", img: "🌳", fonte: "L100" },
-      { id: "naane", tcn: "naane", foto: "img/b0/naane.jpg", pt: "terra, mundo", img: "🌎", fonte: "L100" },
-      { id: "uu", tcn: "üü", foto: "img/b0/uu.jpg", pt: "fogo", img: "🔥", fonte: "L100" }
+      { id: "naiwa", tcn: "naĩwa", foto: "img/b0/naiwa.jpg", pt: "floresta, mata", img: "🌳", fonte: "L100" },
+      { id: "naane", tcn: "naane", foto: "img/b0/naane.jpg", pt: "terra, mundo, chão; também roça, horta", img: "🌎", fonte: "L100" },
+      { id: "uu", tcn: "üü", foto: "img/b0/uu.jpg", pt: "fogo, brasa, fogueira, lenha", img: "🔥", fonte: "L100" }
     ] },
     { id: "b0-4", titulo: "Animais", icone: "🐕", itens: [
-      { id: "airu", tcn: "airu", pt: "cachorro", img: "🐕", fonte: "MAN" },
-      { id: "tchoni", tcn: "tchoni", pt: "peixe", img: "🐟", fonte: "L100" },
-      { id: "weri", tcn: "weri", pt: "pássaro", img: "🐦", fonte: "MAN" },
-      { id: "weriacu", tcn: "weriãcü", pt: "passarinho, filhote de pássaro", img: "🐣", fonte: "MAN" },
-      { id: "ota", tcn: "ota", pt: "galinha", img: "🐔", fonte: "MAN" },
-      { id: "woca", tcn: "woca", pt: "vaca, boi", img: "🐄", fonte: "MAN" },
-      { id: "carneru", tcn: "carneru", pt: "ovelha", img: "🐑", fonte: "MAN" },
-      { id: "carneruacu", tcn: "carneruãcü", pt: "cordeiro, filhote da ovelha", img: "🐏", fonte: "MAN" },
-      { id: "atape", tcn: "ãtape", pt: "cobra", img: "🐍", fonte: "MAN" },
-      { id: "yoca", tcn: "yoca", pt: "jacaré", img: "🐊", fonte: "MAN" },
-      { id: "maicu", tcn: "maicu", pt: "macaco", img: "🐒", fonte: "MAN" },
-      { id: "tori", tcn: "tori", pt: "tartaruga, tracajá", img: "🐢", fonte: "MAN" }
+      { id: "airu", tcn: "airu", foto: "img/b0/airu.jpg", pt: "cachorro", img: "🐕", fonte: "MAN" },
+      { id: "tchoni", tcn: "tchoni", foto: "img/b0/tchoni.jpg", pt: "peixe", img: "🐟", fonte: "L100" },
+      { id: "weri", tcn: "weri", foto: "img/b0/weri.jpg", pt: "pássaro, ave", img: "🐦", fonte: "MAN" },
+      { id: "weriacu", tcn: "weriãcü", foto: "img/b0/weriacu.jpg", pt: "passarinho, filhote de pássaro", img: "🐣", fonte: "MAN" },
+      { id: "ota", tcn: "ota", foto: "img/b0/ota.jpg", pt: "galinha, galo", img: "🐔", fonte: "MAN" },
+      { id: "woca", tcn: "woca", foto: "img/b0/woca.jpg", pt: "gado: vaca, boi", img: "🐄", fonte: "MAN" },
+      { id: "carneru", tcn: "carneru", foto: "img/b0/carneru.jpg", pt: "ovelha", img: "🐑", fonte: "MAN" },
+      { id: "carneruacu", tcn: "carneruãcü", foto: "img/b0/carneruacu.jpg", pt: "cordeiro, filhote da ovelha", img: "🐏", fonte: "MAN" },
+      { id: "atape", tcn: "ãtape", foto: "img/b0/atape.jpg", pt: "cobra", img: "🐍", fonte: "MAN" },
+      { id: "yoca", tcn: "yoca", foto: "img/b0/yoca.jpg", pt: "jacaré", img: "🐊", fonte: "MAN" },
+      { id: "maicu", tcn: "maicu", foto: "img/b0/maicu.jpg", pt: "macaco", img: "🐒", fonte: "MAN" },
+      { id: "tori", tcn: "tori", foto: "img/b0/tori.jpg", pt: "tartaruga, tracajá", img: "🐢", fonte: "MAN" }
     ] },
     { id: "b0-5", titulo: "O corpo", icone: "👁️", nota: "O na- do começo quer dizer \"dele\": naeru = a cabeça dele. É assim que as partes do corpo aparecem no dicionário.", itens: [
-      { id: "naeru", tcn: "naeru", pt: "cabeça (dele)", img: "🙂", fonte: "L100" },
-      { id: "naetu", tcn: "naetü", pt: "olho (dele)", img: "👁️", fonte: "L100" },
-      { id: "naa", tcn: "naã", pt: "boca (dele)", img: "👄", fonte: "L100" },
-      { id: "natchie", tcn: "natchiẽ", pt: "ouvido (dele)", img: "👂", fonte: "L100" },
-      { id: "narau", tcn: "naraü̃", pt: "nariz (dele)", img: "👃", fonte: "L100" },
-      { id: "nacutu", tcn: "nacutü", pt: "pé (dele)", img: "🦶", fonte: "L100" }
+      { id: "naeru", tcn: "naeru", foto: "img/b0/naeru.jpg", pt: "cabeça (dele); também chefe, líder", img: "🙂", fonte: "L100" },
+      { id: "naetu", tcn: "naetü", foto: "img/b0/naetu.jpg", pt: "olho (dele)", img: "👁️", fonte: "L100" },
+      { id: "naa", tcn: "naã", foto: "img/b0/naa.jpg", pt: "boca (dele)", img: "👄", fonte: "L100" },
+      { id: "natchie", tcn: "natchiẽ", foto: "img/b0/natchie.jpg", pt: "ouvido (dele)", img: "👂", fonte: "L100" },
+      { id: "narau", tcn: "naraü̃", foto: "img/b0/narau.jpg", pt: "nariz (dele)", img: "👃", fonte: "L100" },
+      { id: "nacutu", tcn: "nacutü", foto: "img/b0/nacutu.jpg", pt: "pé (dele)", img: "🦶", fonte: "L100" }
     ] },
     { id: "b0-6", titulo: "Dia e noite", icone: "🌙", itens: [
-      { id: "nguneu", tcn: "nguneü̃", pt: "dia", img: "📅", fonte: "L100" },
-      { id: "pamama", tcn: "pa'mama", pt: "manhã", img: "🌅", fonte: "MAN" },
-      { id: "yauanecu", tcn: "yauanecü", pt: "tarde", img: "🌇", fonte: "MAN" },
-      { id: "tchutacu", tcn: "tchutacü", pt: "noite", img: "🌙", fonte: "L100" },
-      { id: "nhuma", tcn: "nhu'ma", pt: "hoje, agora", img: "👇", fonte: "MAN" },
-      { id: "ine", tcn: "ĩné", pt: "ontem", img: "⬅️", fonte: "L100" }
+      { id: "nguneu", tcn: "nguneü̃", foto: "img/b0/nguneu.jpg", pt: "dia", img: "📅", fonte: "L100" },
+      { id: "pamama", tcn: "pa'mama", foto: "img/b0/pamama.jpg", pt: "manhã, cedo (ao amanhecer)", img: "🌅", fonte: "MAN" },
+      { id: "yauanecu", tcn: "yauanecü", foto: "img/b0/yauanecu.jpg", pt: "tarde, de tarde", img: "🌇", fonte: "MAN" },
+      { id: "tchutacu", tcn: "tchutacü", foto: "img/b0/tchutacu.jpg", pt: "noite", img: "🌙", fonte: "L100" },
+      { id: "nhuma", tcn: "nhu'ma", foto: "img/b0/nhuma.jpg", pt: "hoje, agora", img: "👇", fonte: "MAN" },
+      { id: "ine", tcn: "ĩné", foto: "img/b0/ine.jpg", pt: "ontem", img: "⬅️", fonte: "L100" }
     ] },
     { id: "b0-7", titulo: "Como é?", icone: "👍", itens: [
-      { id: "meu", tcn: "meü̃", pt: "bom", img: "👍", fonte: "L100" },
-      { id: "tchieu", tcn: "tchieü̃", pt: "ruim, mau", img: "👎", fonte: "L100" },
-      { id: "au", tcn: "aü̃", pt: "grande", img: "🐘", fonte: "L100" },
-      { id: "iruira", tcn: "íruíra", pt: "pequeno", img: "🐜", fonte: "L100" },
-      { id: "muutchi", tcn: "muũtchi", pt: "muito", img: "🍎🍎🍎", fonte: "L100" },
-      { id: "gaune", tcn: "gaũné", pt: "frio", img: "🥶", fonte: "L100" },
-      { id: "naiane", tcn: "naiané", pt: "quente", img: "🥵", fonte: "L100" }
+      { id: "meu", tcn: "meü̃", foto: "img/b0/meu.jpg", pt: "bom, bonito", img: "👍", fonte: "L100" },
+      { id: "tchieu", tcn: "tchieü̃", foto: "img/b0/tchieu.jpg", pt: "ruim, mau; também maldade, pecado", img: "👎", fonte: "L100" },
+      { id: "au", tcn: "aü̃", foto: "img/b0/au.jpg", pt: "grande", img: "🐘", fonte: "L100" },
+      { id: "iruira", tcn: "íruíra", foto: "img/b0/iruira.jpg", pt: "pequeno", img: "🐜", fonte: "L100" },
+      { id: "muutchi", tcn: "muũtchi", foto: "img/b0/muutchi.jpg", pt: "muito", img: "🍎🍎🍎", fonte: "L100" },
+      { id: "gaune", tcn: "gaũné", foto: "img/b0/gaune.jpg", pt: "frio", img: "🥶", fonte: "L100" },
+      { id: "naiane", tcn: "naiané", foto: "img/b0/naiane.jpg", pt: "quente, calor", img: "🥵", fonte: "L100" }
     ] },
     { id: "b0-8", titulo: "Contar até 5", icone: "✋", nota: "O Ticuna conta com as mãos: cinco é wüimepü, \"uma mão\".", itens: [
-      { id: "wui", tcn: "wüi", pt: "um (1)", img: "☝️", fonte: "A5" },
-      { id: "tare", tcn: "tare", pt: "dois (2)", img: "✌️", fonte: "A5" },
-      { id: "tamaepu", tcn: "tamaepü", pt: "três (3)", img: "3️⃣", fonte: "A5" },
-      { id: "agumucu", tcn: "agümücü", pt: "quatro (4)", img: "4️⃣", fonte: "A5" },
-      { id: "wuimepu", tcn: "wüimepü", pt: "cinco (5), \"uma mão\"", img: "🖐️", fonte: "A5" }
+      { id: "wui", tcn: "wüi", foto: "img/b0/wui.jpg", pt: "um, uma (1)", img: "☝️", fonte: "A5" },
+      { id: "tare", tcn: "tare", foto: "img/b0/tare.jpg", pt: "dois (2)", img: "✌️", fonte: "A5" },
+      { id: "tamaepu", tcn: "tamaepü", foto: "img/b0/tamaepu.jpg", pt: "três (3)", img: "3️⃣", fonte: "A5" },
+      { id: "agumucu", tcn: "agümücü", foto: "img/b0/agumucu.jpg", pt: "quatro (4)", img: "4️⃣", fonte: "A5" },
+      { id: "wuimepu", tcn: "wüimepü", foto: "img/b0/wuimepu.jpg", pt: "cinco (5), \"uma mão\"", img: "🖐️", fonte: "A5" }
     ] }
   ],
 
