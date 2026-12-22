@@ -1255,6 +1255,23 @@ const NVP = {
     return { ok: k >= F.length, html: `<div class="card" style="display:grid;gap:4px"><span class="eyebrow">A CENA</span><b>${esc(p.cena || "Na porta, oferecendo uma publicação.")}</b>${p.obj ? `<span class="sub" style="color:var(--ink)">Seu objetivo: ${esc(p.obj)}</span>` : ""}<span class="sub" style="color:var(--ink)">${esc(abre)}</span><span class="sub">Leia cada fala em voz alta. Na sua vez, escolha o que dizer.</span></div><div style="display:flex;flex-direction:column;gap:10px">${F.slice(0, k).map(bolha).join("")}${agora}</div>`,
       foot: k < F.length ? `<button class="btn sun" data-nvk="1" ${travado(pode)}>Continuar</button>` : null };
   },
+  trecho: (U, L, p, S) => { // trecho curto de uma conversa em vídeo (ou só o áudio): ouvir e reconhecer
+    const VU = C.unidades[p.v], f = VU && VU.falas[p.i];
+    if (!f) return { html: `<div class="card">Trecho não encontrado.</div>` };
+    if (window.__auth && !window.__auth.user) return { html: `<div class="card" style="display:grid;gap:8px;text-align:center"><b>Trecho de vídeo do jw.org</b><span class="sub">Os vídeos abrem para quem entra com a conta Google.</span><button class="btn blue" data-nvlogin="1">Entrar com Google</button></div>`, foot: `<button class="btn ghost" data-nva="prox">Pular o trecho</button>` };
+    V.u = p.v;
+    const a = Math.max(0, f.a - 0.2), b = f.b + 0.3;
+    if (!S.ops) { const outros = shuf(VU.falas.map((x, i) => i).filter(i => i !== p.i && VU.falas[i].tcn.split(" ").length >= 2 && VU.falas[i].fonte !== "biblia" && !VU.falas[i].tcn.toLowerCase().includes(f.tcn.toLowerCase().replace(/[¿?¡!.]/g, "")) && !f.tcn.toLowerCase().includes(VU.falas[i].tcn.toLowerCase().replace(/[¿?¡!.]/g, "")))).slice(0, 2); S.ops = shuf([p.i, ...outros]); }
+    const okk = S.esc != null && S.ops[S.esc] === p.i;
+    const tarefa = p.audio ? "Ouça a pessoa falando (só o áudio)." : "Assista a este pedacinho da conversa.";
+    return { ok: okk, html: `<div class="card" style="background:#EEF4FF;border:none;display:grid;gap:2px"><span class="eyebrow" style="color:var(--blue)">${p.audio ? "OUVIR UMA CONVERSA DE VERDADE" : "VÍDEO DE UMA CONVERSA DE VERDADE"}</span><b>${tarefa} ${esc(p.cena || "")}</b><span class="sub">Toque em ▶ quantas vezes quiser. Depois escolha o que você ouviu.</span></div>
+      ${player(p.v, !!p.audio)}
+      <button class="btn blue" data-t="${a},${b}">▶ Tocar o trecho</button>
+      <div class="eyebrow">Qual frase você ouviu?</div>
+      ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === p.i ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca">${esc(VU.falas[o].tcn)}</button>`).join("")}
+      ${msg(S.esc == null ? null : okk, "Isso! " + esc(f.pt), "Não é essa. Toque ▶ e ouça de novo.")}
+      ${okk ? `<div class="card" style="display:grid;gap:6px">${cores(f.tcn, f.pt, "tr" + p.i)}${barra({ tcn: f.tcn, pt: f.pt, fonte: "vídeo" })}<span class="sub">Texto tirado do vídeo e conferido com as palavras dos livros. Ouviu diferente? Toque em Erro?</span></div>` : S.esc != null ? `<button class="btn ghost" data-nvresp="1">Ver a resposta</button>` : ""}` };
+  },
   levar: (U, L, p) => ({ html: `<div class="card" style="display:grid;gap:6px;background:var(--warnbg);border:none"><b>Leve para a vida</b><span class="sub" style="color:var(--ink)">Esta semana, use estas frases com alguém que fala Ticuna. O app prepara; a conversa de verdade é com gente.</span></div>
     ${p.frs.map(k => { const fr = nvFr(U, k); return `<div class="card" style="display:grid;gap:6px">${cores(fr.tcn, fr.pt, "lv" + k)}${barra({ tcn: fr.tcn, pt: fr.pt, fonte: fr.fonte || "LIV" })}</div>`; }).join("")}` })
 };
@@ -1268,11 +1285,13 @@ function cliqueNu(d) {
   if (d.nvt !== undefined) { S["v" + d.nvt] = !S["v" + d.nvt]; return true; }
   if (d.nvm !== undefined) { S.ord.push(+d.nvm); const res = S.ord.map(i => S.tl[i]); if (res.length >= p.tiles.length) { const ok = res.join(" ") === p.tiles.join(" "); (ok ? acertou : errou)(U.fr[p.fr].tcn); save(); } return true; }
   if (d.nvlimpa) { S.ord = []; return true; }
+  if (d.nvlogin) { window.__auth.pedir({ tela: "nu", nu: V.nu, li: V.li, st: V.st || 0, volta: V.volta }); return "done"; }
   if (d.nvdica) { S.dica = (S.dica || 0) + 1; return true; }
   if (d.nvresp) {
     if (p.k === "montar") { const usados = []; S.ord = p.tiles.map(t => { const i = S.tl.findIndex((x, j) => x === t && !usados.includes(j)); usados.push(i); return i; }); S.viu = 1; errou(U.fr[p.fr].tcn); save(); if (!S.deNovo) { V.rep = V.rep || []; if (!V.rep.includes(V.st || 0)) V.rep.push(V.st || 0); } }
     else if (p.k === "conversa") { S.esc = S.ops.indexOf(S.k || 0); }
     else if (p.k === "achar") { S.esc = "resp"; }
+    else if (p.k === "trecho") { S.esc = S.ops.indexOf(p.i); }
     return true;
   }
   if (d.nvk) { S.k = (S.k || 0) + 1; S.ops = null; return true; }
@@ -1285,9 +1304,9 @@ function cliqueNu(d) {
   const a = d.nva; if (!a) return false;
   if (a === "sub") { S.i++; S.esc = null; S.ops = null; return true; }
   if (a === "subw") { S.i = (S.i || 0) + 1; S.r = false; return true; }
-  if (a === "prox") { const fila = V.rep || []; if ((V.emRep || (V.st || 0) === L.passos.length - 1) && fila.length) { V.emRep = 1; V.st = fila.shift(); V.S = { deNovo: 1 }; } else V.st = (V.st || 0) + 1, V.S = {}; AU.pause(); scrollTo(0, 0); return true; }
+  if (a === "prox") { const fila = V.rep || []; if ((V.emRep || (V.st || 0) === L.passos.length - 1) && fila.length) { V.emRep = 1; V.st = fila.shift(); V.S = { deNovo: 1 }; } else V.st = (V.st || 0) + 1, V.S = {}; AU.pause(); pararTrecho(); scrollTo(0, 0); return true; }
   if (a === "fim") {
-    AU.pause(); P.feitas["nu:" + V.nu + ":" + V.li] = 1;
+    AU.pause(); pararTrecho(); P.feitas["nu:" + V.nu + ":" + V.li] = 1;
     Object.values(U.fr).forEach(fr => { if (L.passos.some(x => x.fr === Object.keys(U.fr).find(k => U.fr[k] === fr))) ensinar({ tcn: fr.tcn, pt: fr.pt, fonte: fr.fonte || "LIV" }); });
     L.passos.forEach(x => [x.w, ...(x.ws || [])].filter(Boolean).forEach(w => { const it = nvPal(U, w); ensinar({ tcn: it.tcn, pt: it.pt, foto: it.foto, fonte: it.fonte || "LIV" }); }));
     save(); ir(V.volta || { tela: "home", aba: "i" }); return "done";

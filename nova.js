@@ -220,6 +220,7 @@ window.NOVAS.conversa = {
       { k: "padrao" },
       { k: "quem", n: 4 },
       { k: "forma", n: 4 }
+      ,{ k: "trecho", v: "jesus", i: 0, cena: "Uma irmã puxa conversa na rua." }
     ] },
     { t: "Pedacinho -maã e palavras parecidas", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
       { k: "sufixo", suf: "-maã", cor: "#E2701A", regra: "-maã = com (com alguém, ou usando algo)", exReg: "na → na<b>maã</b> nidea: fala com ele · Yeuwa → Yeuwa<b>maã</b> tideagü: falamos com Jeová · duü̃ü̃gü → duü̃ü̃gü<b>maã</b> tchidea: falo com o povo",
@@ -304,6 +305,7 @@ window.NOVAS.conhecer = {
       { k: "frases", frs: ["naosei", "prazer"] },
       { k: "quem", n: 4 },
       { k: "forma", n: 4 }
+      ,{ k: "trecho", v: "biblia1", i: 2, audio: 1, cena: "Uma moradora fala da Bíblia." }
     ] },
     { t: "Pedacinho -cüã' e palavras parecidas", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
       { k: "sufixo", suf: "-cüã'", cor: "#0E7490", regra: "-cüã' = de lá, quem é de um lugar", exReg: "Tchamáriaane → Tchamáriaane<b>cüã'</b>: de Samaria · Canaá → Canaáü̃ane<b>cüã'</b>gü: os de Canaã · Ngetá <b>cüã'</b> quiĩ? = De onde você é?",
@@ -377,6 +379,7 @@ window.NOVAS.biblia = {
       { k: "ouvir", fr: "ensina" },
       { k: "frases", frs: ["m_hoje", "m_como", "m_acredita"] },
       { k: "ouvirimg", frs: ["vamosver", "ensina"] }
+      ,{ k: "trecho", v: "jesus", i: 1, cena: "Na porta, falando de Jesus." }
     ] },
     { t: "O verbo dizer, contar", tipo: "UM VERBO", min: 7, passos: [
       { k: "achar", fr: "ele" },
@@ -395,6 +398,7 @@ window.NOVAS.biblia = {
       { k: "pedacinho", suf: "-arü", palavras: ["Tupana", "Yeuwa", "naane"] },
       { k: "ouvir", fr: "viva" },
       { k: "gemeas", frs: ["ele", "voce", "nos"] }
+      ,{ k: "trecho", v: "oracao", i: 2, audio: 1, cena: "Conversa sobre a oração." }
     ] },
     { t: "Pedacinho -tchiga: sobre o quê", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
       { k: "sufixo", suf: "-tchiga", cor: "#B7860B", regra: "-tchiga = sobre (o assunto da conversa)", exReg: "ngẽma → ngẽma<b>tchiga</b>: sobre isso · ore → ore<b>tchiga</b>: sobre a mensagem · ta'acü → Ta'acü<b>tchiga</b>?: sobre o quê?",
@@ -488,6 +492,7 @@ window.NOVAS.despedir = {
       { k: "montar", ideia: [["?"], ["voce"], ["foto", "img/b0/nguneu.jpg"]], fr: "m_qualdia", tarefa: "Pergunte qual dia é bom para a pessoa.", tiles: ["Cuca'", "rü", "ngeü̃rüüü̃", "nguneü̃gu", "nameü̃?"], extra: ["Nhugu", "tá"] },
       { k: "montar", ideia: [["eu"], ["txt", "♥"], ["voce"]], fr: "m_gostei", tarefa: "Diga que gostou de conversar com a pessoa.", tiles: ["Tchoü̃", "nameü̃", "cumaã", "tchidea!"], extra: ["quidea", "Cunamaã!"] },
       { k: "montar", ideia: [["eu"], ["seta"], ["voce"]], fr: "m_tchau", tarefa: "Dê tchau para uma pessoa.", tiles: ["Cunamaã!"], extra: ["Penamaã!", "Numaẽ!"] },
+      { k: "trecho", v: "biblia1", i: 8, cena: "Fim de uma visita de verdade." },
       { k: "conversa", quem: "Morador", cena: "Fim da conversa na porta.", obj: "agradecer, combinar a volta e se despedir.", abre: "agradeça pela conversa.", falas: [
         ["P", "Moẽ i curü dea.", "Obrigado pela conversa."],
         ["P", "Tchoü̃ nameü̃ cumaã tchidea!", "Gostei de conversar com você!"],
