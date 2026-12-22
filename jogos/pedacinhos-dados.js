@@ -4,7 +4,13 @@
 // fonte: LIV = livros jw · MAN = Manual de sobrevivência · A5 = Aula 5 · REU = apostilas das reuniões
 // Nas frases, {xx} marca o pedacinho que o aluno encaixa.
 window.PEDACINHOS = {
-  ordem: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga"],
+  ordem: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga", "-tchaü̃", "-gu", "-wena", "-gagu", "-cüã'", "-rüü̃", "-ruü̃", "-ãcü"],
+  // Grupos pelo que cada pedacinho ajuda a dizer; dentro de cada grupo, os mais usados nos livros primeiro.
+  grupos: [
+    { nome: "O básico", desc: "Onde, com quem, de quem, para quem, sobre o quê e vários", pecas: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga"] },
+    { nome: "Querer, quando e por quê", desc: "Pedir e oferecer, marcar o dia, contar o que veio depois e a causa", pecas: ["-tchaü̃", "-gu", "-wena", "-gagu"] },
+    { nome: "Gente e palavras novas", desc: "De onde a pessoa é, igual a quem, quem faz e o filhote", pecas: ["-cüã'", "-rüü̃", "-ruü̃", "-ãcü"] }
+  ],
   pecas: {
     "-gü": {
       nome: "vários", cor: "#1F9D6B", fundo: "#E3F6EE", efeito: "varios", icone: "👥",
@@ -114,6 +120,135 @@ window.PEDACINHOS = {
         { tcn: "Cuma rü nüü̃ cucua'tchaü̃ yeera i ngẽma{tchiga}?", pt: "Você gostaria de aprender mais sobre isso?", onde: "Na porta", fonte: "MAN" },
         { tcn: "Cuü̃ name rü ta nüü̃ icua' i Yeuwa{tchiga}?", pt: "Você também gosta de aprender sobre Jeová?", onde: "Estudo", fonte: "LIV" }
       ]
+    },
+    "-cüã'": {
+      nome: "de onde", cor: "#0E7490", fundo: "#DDF1F6", efeito: "badge", fx: "🏡", icone: "🏡",
+      sentido: "de (lugar de onde a pessoa é), morador de",
+      dica: "Junte com o nome do lugar e o verbo ser: Tchamáriaanecüã' tchiĩü̃ = eu sou de Samaria. Na porta: Ngetá cüã' quiĩ? = De onde você é?",
+      encaixe: [
+        { base: "naane", foto: "img/b0/naane.jpg", pt0: "terra, mundo", forma: "naanecüã'", pt: "do mundo", fonte: "LIV" },
+        { base: "Tchamáriaane", emoji: "🗺️", pt0: "Samaria", forma: "Tchamáriaanecüã'", pt: "samaritano (de Samaria)", fonte: "LIV" },
+        { base: "Gariréaane", emoji: "🗺️", pt0: "Galileia", forma: "Gariréaanecüã'", pt: "da Galileia", fonte: "LIV" },
+        { base: "Iraéane", emoji: "🗺️", pt0: "Israel", forma: "Iraéanecüã'", pt: "israelita", fonte: "LIV" },
+        { base: "Betánia", emoji: "🏘️", pt0: "Betânia", forma: "Betániacüã'", pt: "de Betânia", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Ngetá {cüã'} quiĩ?", pt: "De onde você é?", onde: "Na porta", fonte: "MAN" },
+        { tcn: "Tchamáriaane{cüã'} tchiĩü̃.", pt: "Eu sou samaritana.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Ngẽgumarüü̃ ga Ngetchutchu muũtchi ga norü ngúeü̃gü rü Gariréaane{cüã'} niĩgü.", pt: "Assim como Jesus, muitos apóstolos eram da Galileia.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-rüü̃": {
+      nome: "igual a", cor: "#6D4C41", fundo: "#EFE7E3", efeito: "badge", fx: "🪞", icone: "🪞",
+      sentido: "como, igual a, do jeito de",
+      dica: "Para dizer imite, seja como: Ngetchutchurüü̃ = como Jesus. ngẽgumarüü̃ = assim também, do mesmo jeito.",
+      encaixe: [
+        { base: "Ngetchutchu", nome: true, pt0: "Jesus", forma: "Ngetchutchurüü̃", pt: "como Jesus", fonte: "LIV" },
+        { base: "Dawí", nome: true, pt0: "Davi", forma: "Dawírüü̃", pt: "como Davi", fonte: "LIV" },
+        { base: "Yeremía", nome: true, pt0: "Jeremias", forma: "Yeremíarüü̃", pt: "como Jeremias", fonte: "LIV" },
+        { base: "ngẽguma", emoji: "🔁", pt0: "quando, assim", forma: "ngẽgumarüü̃", pt: "assim também, do mesmo jeito", fonte: "LIV" },
+        { base: "naeü̃gü", emoji: "🐾", pt0: "animais", forma: "naeü̃gürüü̃", pt: "como os animais", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Rü Ngetchutchu{rüü̃} naü", pt: "Imite a Jesus (faça como Jesus)", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Rü cuma? Yeremía{rüü̃} quiĩtchaü̃?", pt: "E você? Quer ser como Jeremias?", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Ngẽguma{rüü̃} ta nagu curüĩnü?", pt: "Você também pensa assim?", onde: "Revisita", fonte: "LIV" }
+      ]
+    },
+    "-ruü̃": {
+      nome: "quem faz", cor: "#C2185B", fundo: "#FBE4EE", efeito: "badge", fx: "🧑‍🔧", icone: "🧑‍🔧",
+      sentido: "quem faz a ação, ou a coisa que serve para ela",
+      dica: "Transforma ação em gente ou coisa: dau (cuidar) vira dauruü̃ (quem cuida, guarda). we' (mostrar) vira we'ruü̃ (demonstração).",
+      encaixe: [
+        { base: "dau", emoji: "👀", pt0: "cuidar, vigiar", forma: "dauruü̃", pt: "quem cuida, guarda", fonte: "LIV" },
+        { base: "ngü̃ẽẽ", emoji: "🤝", pt0: "ajudar", forma: "ngü̃ẽẽruü̃", pt: "ajudante", fonte: "LIV" },
+        { base: "we'", emoji: "🎭", pt0: "mostrar", forma: "we'ruü̃", pt: "demonstração", fonte: "MAN" },
+        { base: "taãẽẽẽ", emoji: "😄", pt0: "alegrar", forma: "taãẽẽẽruü̃", pt: "diversão", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Tüü̃ nameẽtchi perü we'{ruü̃}.", pt: "Gostamos muito da demonstração de vocês.", onde: "Na reunião", fonte: "MAN" },
+        { tcn: "Abé rü carnéruarü dau{ruü̃} niĩ.", pt: "Abel cuidava de ovelhas (lit. das ovelhas o cuidador).", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Meã nüü̃ cuuneta i curü taãẽẽẽ{ruü̃}", pt: "Escolha sua diversão com cuidado", onde: "Estudo", fonte: "LIV" }
+      ]
+    },
+    "-ãcü": {
+      nome: "filhote", cor: "#E0457B", fundo: "#FDE6EE", efeito: "pequeno", icone: "🐣",
+      sentido: "filhote, pequeno",
+      dica: "O filhote do bicho: weri (pássaro) vira weriãcü (passarinho, filhote). Nos livros aparece também escrito -acü: Tupanaarü Carnéruacü = o Cordeiro de Deus.",
+      encaixe: [
+        { base: "weri", foto: "img/b0/weri.jpg", foto2: "img/b0/weriacu.jpg", pt0: "pássaro", forma: "weriãcü", pt: "passarinho, filhote de pássaro", fonte: "MAN" },
+        { base: "carneru", foto: "img/b0/carneru.jpg", foto2: "img/b0/carneruacu.jpg", pt0: "ovelha", forma: "carneruãcü", pt: "cordeiro, filhote de ovelha", fonte: "MAN" }
+      ],
+      frases: [
+        { tcn: "Tupanaarü Carnéru{acü}", pt: "O Cordeiro de Deus", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-tchaü̃": {
+      nome: "querer", cor: "#3949AB", fundo: "#E6E9F8", efeito: "badge", fx: "💭", icone: "💭",
+      sentido: "querer fazer (vai no fim do verbo)",
+      dica: "O jeito mais fácil de pedir e oferecer: tchidea (eu falo) vira tchideatchaü̃ (eu quero falar). Serve para qualquer verbo.",
+      encaixe: [
+        { base: "tchidea", emoji: "🗣️", pt0: "eu falo", forma: "tchideatchaü̃", pt: "eu quero falar", fonte: "MAN" },
+        { base: "tchanaã", emoji: "🎁", pt0: "eu dou", forma: "tchanaãtchaü̃", pt: "eu quero dar", fonte: "MAN" },
+        { base: "tchanawe'", emoji: "📱", pt0: "eu mostro", forma: "tchanawe'tchaü̃", pt: "eu quero mostrar", fonte: "MAN" },
+        { base: "cucua'", emoji: "🤔", pt0: "você sabe", forma: "cucua'tchaü̃", pt: "você quer saber", fonte: "MAN" }
+      ],
+      frases: [
+        { tcn: "Cuü̃ tchanawe'{tchaü̃} wüi vídeo.", pt: "Eu quero mostrar um vídeo para você.", onde: "Na porta", fonte: "MAN" },
+        { tcn: "Cuna tchanaã{tchaü̃} wüi popera.", pt: "Quero dar uma publicação a você.", onde: "Na porta", fonte: "MAN" },
+        { tcn: "Paatchica cumaã tchidea{tchaü̃}!", pt: "Gostaria de falar com você rapidamente!", onde: "Na porta", fonte: "MAN" },
+        { tcn: "Rü cuma? Yeremíarüü̃ quiĩ{tchaü̃}?", pt: "E você? Quer ser como Jeremias?", onde: "Estudo", fonte: "LIV" }
+      ]
+    },
+    "-wena": {
+      nome: "depois", cor: "#546E7A", fundo: "#E7EDF0", efeito: "badge", fx: "⏭️", icone: "⏭️",
+      sentido: "depois de",
+      dica: "Para contar histórias e o que vem depois: ngẽmawena (depois disso), yemawena (depois daquilo, aí).",
+      encaixe: [
+        { base: "ngẽma", emoji: "👆", pt0: "isso", forma: "ngẽmawena", pt: "depois disso", fonte: "LIV" },
+        { base: "yema", emoji: "👉", pt0: "aquilo", forma: "yemawena", pt: "depois daquilo, aí", fonte: "LIV" },
+        { base: "ngutaque'e", foto: "img/b0/ngutaque.jpg", pt0: "reunião", forma: "ngutaque'ewena", pt: "depois da reunião", fonte: "LIV" },
+        { base: "yumüẽ", emoji: "🙏", pt0: "orar, oração", forma: "yumüẽwena", pt: "depois da oração", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Ngutaque'eü̃pa rü ngutaque'e{wena}", pt: "Antes e depois de uma reunião", onde: "Na reunião", fonte: "LIV" },
+        { tcn: "Rü ngẽma{wena} ta'acü nangupetüü̃?", pt: "E depois, o que aconteceu?", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Yema{wena} ínatchibüeü̃.", pt: "Então, ele e os discípulos começaram a comer.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-gu": {
+      nome: "em (tempo, crer)", cor: "#00796B", fundo: "#DFF2EF", efeito: "badge", fx: "📅", icone: "📅",
+      sentido: "em: no dia, na semana; crer em, confiar em",
+      dica: "Tempo: nguneü̃gu (no dia), yüügu (na semana). Crer: Yeuwagu nayaõ (confia em Jeová). Atenção: depois de tchi, ega, ngẽguma e yeguma o -gu vai no verbo e é outra coisa (regra T.E.N.Y).",
+      encaixe: [
+        { base: "nguneü̃", foto: "img/b0/nguneu.jpg", pt0: "dia", forma: "nguneü̃gu", pt: "no dia", fonte: "LIV" },
+        { base: "yüü", emoji: "🗓️", pt0: "semana", forma: "yüügu", pt: "na semana", fonte: "A5" },
+        { base: "daũ", foto: "img/b0/dau.jpg", pt0: "céu", forma: "daũgu", pt: "no céu, para o céu", fonte: "LIV" },
+        { base: "Yeuwa", nome: true, pt0: "Jeová", forma: "Yeuwagu", pt: "em Jeová (confiar em)", fonte: "LIV" },
+        { base: "Bíblia", foto: "img/b0/tupanaaruore.jpg", pt0: "Bíblia", forma: "Bíbliagu", pt: "na Bíblia (crer em)", fonte: "MAN" }
+      ],
+      frases: [
+        { tcn: "To nguneü̃{gu} tchataegu tá.", pt: "Eu volto outro dia.", onde: "Despedida", fonte: "MAN" },
+        { tcn: "Bíblia{gu} cuyaõ?", pt: "Você acredita na Bíblia?", onde: "Na porta", fonte: "MAN" },
+        { tcn: "Naĩ yüü{gu}.", pt: "Na próxima semana.", onde: "Revisita", fonte: "A5" },
+        { tcn: "Erü poraãcü Yeuwa{gu} nayaõ.", pt: "Porque ele confiava muito em Jeová.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-gagu": {
+      nome: "por causa", cor: "#8A8A12", fundo: "#F3F3DA", efeito: "badge", fx: "👈", icone: "👈",
+      sentido: "por causa de, por culpa de",
+      dica: "ngẽmagagu = por isso. Boa para a pregação: E'na Tupanagagu...? = Será que a culpa é de Deus...?",
+      encaixe: [
+        { base: "ngẽma", emoji: "👆", pt0: "isso", forma: "ngẽmagagu", pt: "por isso", fonte: "LIV" },
+        { base: "ãtape", foto: "img/b0/atape.jpg", pt0: "cobra", forma: "ãtapegagu", pt: "por culpa da cobra", fonte: "LIV" },
+        { base: "tchau", emoji: "🙋", pt0: "eu, meu", forma: "tchaugagu", pt: "por minha culpa", fonte: "LIV" },
+        { base: "Tupana", nome: true, pt0: "Deus", forma: "Tupanagagu", pt: "por causa de Deus", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "E'na Tupana{gagu} yiĩü̃ nangẽmaü̃ i tchieü̃gü rü oẽgü?", pt: "Será que Deus é culpado pela maldade e o sofrimento?", onde: "Na porta", fonte: "LIV" },
+        { tcn: "Tchau{gagu} niĩ i ngẽma.", pt: "A culpa é minha.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Ewa rü inangãü̃ ga ãtape{gagu} na yiĩü̃.", pt: "Eva jogou a culpa na cobra.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
     }
   },
   // Raio-X: palavras longas dos livros para desmontar. partes = pedaços na ordem; o 1º é a raiz.
@@ -149,5 +284,5 @@ window.PEDACINHOS = {
   ],
   // A frase-chefe: 4 pedacinhos numa frase real que se usa na porta.
   chefe: { tcn: "Nhu'ma rü duü̃ü̃gümaã tideagü i Tupanaarü Oretchiga.", pt: "Hoje estamos falando com as pessoas sobre a Bíblia.", fonte: "MAN" },
-  pedacoPt: { "gü": "vários", "wa": "em, no, na", "maã": "com", "arü": "de", "tchiga": "sobre", "ca'": "para", "pata": "casa", "cu": "seu (você)" }
+  pedacoPt: { "tchaü̃": "querer", "gu": "em", "wena": "depois", "gagu": "por causa", "cüã'": "de onde", "rüü̃": "igual a", "ruü̃": "quem faz", "ãcü": "filhote", "dea": "falar", "dau": "ver", "gü": "vários", "wa": "em, no, na", "maã": "com", "arü": "de", "tchiga": "sobre", "ca'": "para", "pata": "casa", "cu": "seu (você)" }
 };

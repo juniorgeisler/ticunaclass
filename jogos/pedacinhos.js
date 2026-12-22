@@ -58,6 +58,12 @@
   .pd-fig.dono .pd-fx.dono{opacity:1;transform:rotate(-8deg) scale(1)}.pd-fx.dono{right:-6px;top:6px;transform:scale(0)}
   .pd-fig.para .pd-fx.para{opacity:1;transform:translateX(0)}.pd-fx.para{left:-18px;top:62px;transform:translateX(-160px)}
   .pd-fig.sobre .pd-fx.sobre{opacity:1;transform:scale(1)}.pd-fx.sobre{inset:-8px;display:grid;place-items:center;font-size:200px;line-height:1;transform:scale(.3);z-index:1;filter:saturate(.6) opacity(.5)}
+  .pd-fig.badge .pd-fx.badge{opacity:1;transform:scale(1) rotate(-6deg)}.pd-fx.badge{right:-10px;top:-6px;font-size:54px;transform:scale(0);background:#fff;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+  .pd-fig.pequeno .pd-img{animation:pdNasce .6s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pdNasce{from{transform:scale(.3)}to{transform:scale(1)}}
+  .pd [lang=tca],.pd .pd-bloco,.pd .pd-opt,.pd .pd-palavra,.pd .pd-letras,.pd .pd-parte b{font-family:"Noto Sans",system-ui,sans-serif!important}
+  .pd-grupo{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .pd-grupo-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .pd-palavra{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center}
   .pd-palavra .s{color:var(--pd);display:inline-block;animation:pdEntra .45s cubic-bezier(.3,1.6,.5,1)}
   @keyframes pdEntra{from{transform:translateX(60px) scale(.4);opacity:0}to{transform:none;opacity:1}}
@@ -105,10 +111,10 @@
   // bloco interativo = <button>; bloco só de enfeite (attrs "disabled" ou "tabindex=-1") = <span>, para não pôr botão dentro de botão
   const bloco = (s, extra = "", attrs = "") => { const p = peca(s), est = /disabled|tabindex=-1/.test(attrs), tag = est ? "span" : "button"; return `<${tag} class="pd-bloco ${extra}" style="background:${p.cor}" ${est ? 'aria-hidden="true"' : attrs}>${esc(sem(s))}</${tag}>`; };
   const estrelas = n => `<span class="pd-estrelas" aria-label="${n} de 3 estrelas">${[1, 2, 3].map(i => i <= n ? "★" : '<span class="off">★</span>').join("")}</span>`;
-  function figura(e, efeito, on) {
-    const src = e.foto ? BASE + e.foto : null;
+  function figura(e, p, on) {
+    const efeito = p.efeito, foto = on && e.foto2 ? e.foto2 : e.foto, src = foto ? BASE + foto : null;
     const img = cls => src ? `<img class="${cls}" src="${src}" alt="">` : `<div class="${cls}">${e.nome ? `<span class="pd-nome">${esc(e.base)}</span>` : esc(e.emoji || "•")}</div>`;
-    const fx = { lugar: "📍", com: "🧍", dono: "🏷️", para: "🎯", sobre: "💬" }[efeito] || "";
+    const fx = efeito === "badge" ? p.fx : ({ lugar: "📍", com: "🧍", dono: "🏷️", para: "🎯", sobre: "💬" }[efeito] || "");
     return `<div class="pd-fig ${on ? efeito : ""}" id="pdFig">${efeito === "varios" ? img("pd-clone a") + img("pd-clone b") : ""}${img("pd-img")}${fx ? `<span class="pd-fx ${efeito}">${fx}</span>` : ""}</div>`;
   }
   // divide a forma em raiz + pedacinho (o pedacinho fica colorido)
@@ -183,7 +189,7 @@
           <button class="pd-btn" data-a="regra">O que o “${esc(sem(s))}” faz?</button>`;
         } else {
           const e = enc[S.i], [r, k] = partir(e.forma, s);
-          h += `<div class="pd-palco">${figura(e, p.efeito, S.on)}
+          h += `<div class="pd-palco">${figura(e, p, S.on)}
             <div class="pd-palavra" lang="tca">${S.on ? `<span>${esc(r)}</span><span class="s">${esc(k)}</span>` : `<span>${esc(e.base.replace(/-$/, ""))}</span>`}</div>
             <div class="pd-pt">${S.on ? `<b>${esc(e.pt)}</b>` : esc(e.pt0)}</div>
             ${S.on ? (e.junto ? `<div class="pd-onde">${esc(e.junto)}</div>` : "") : `<div class="pd-blocos">${bloco(s, "pd-pulsa", 'data-a="encaixa" aria-label="Encaixar ' + esc(sem(s)) + '"')}</div><div class="pd-sub">toque no pedacinho para encaixar</div>`}
@@ -192,7 +198,7 @@
         }
       } else if (S.passo === 1) {
         const R = escolhas[S.i];
-        h += `<div class="pd-palco">${figura(R.e, p.efeito, true)}<div class="pd-sub" style="font-weight:700">COMO SE DIZ</div><h2 style="text-align:center">${esc(R.e.pt)}</h2></div>
+        h += `<div class="pd-palco">${figura(R.e, p, true)}<div class="pd-sub" style="font-weight:700">COMO SE DIZ</div><h2 style="text-align:center">${esc(R.e.pt)}</h2></div>
           ${R.ops.map(f => `<button class="pd-opt${S.esc === f ? (f === R.e.forma ? " ok" : " no") : ""}" lang="tca" data-op="${esc(f)}">${esc(f)}</button>`).join("")}
           <div class="pd-msg ${S.esc == null ? "" : S.esc === R.e.forma ? "ok" : "no"}">${S.esc == null ? "" : S.esc === R.e.forma ? "Isso!" : "Quase. Olhe o fim da palavra."}</div>
           <button class="pd-btn" data-a="proxEsc" ${S.esc === R.e.forma ? "" : "disabled"}>Continuar</button>`;
@@ -336,7 +342,7 @@
       const w = (el.querySelector("#pdTempo") || {}).style;
       el.innerHTML = `<div class="pd-top"><button class="pd-x" data-a="sair" aria-label="Sair">✕</button><div class="pd-tempo" style="flex:1"><i id="pdTempo" style="width:${w ? w.width : "100%"}"></i></div></div>
         <div class="pd-placar"><span>${pts} pts</span><span>${combo > 1 ? `🔥 x${combo}` : ""}</span></div>
-        <div class="pd-palco">${figura(e, p.efeito, true)}<h2 style="text-align:center">${esc(e.pt)}</h2><div class="pd-palavra" lang="tca"><span>${esc(partir(e.forma, s)[0])}</span><span class="gap" style="border-bottom:3px dashed var(--pd);min-width:50px">&nbsp;</span></div></div>
+        <div class="pd-palco">${figura(e, p, true)}<h2 style="text-align:center">${esc(e.pt)}</h2><div class="pd-palavra" lang="tca"><span>${esc(partir(e.forma, s)[0])}</span><span class="gap" style="border-bottom:3px dashed var(--pd);min-width:50px">&nbsp;</span></div></div>
         <div class="pd-blocos">${shuf(ops).map(x => bloco(x, "", `data-r="${esc(x)}"`)).join("")}</div>
         <div class="pd-msg ${esc_ ? "no" : ""}">${esc_ ? "Esse não!" : ""}</div>`;
     }
@@ -443,12 +449,15 @@
       <p class="pd-sub" style="margin:4px 0 0">Em Ticuna, um pedacinho no fim da palavra muda o sentido: <b lang="tca">ĩpata</b> casa, <b lang="tca">ĩpata<span style="color:${peca("-wa").cor}">wa</span></b> em casa. Aprenda um por vez e use em frases de verdade da pregação.</p></div>
       ${hoje.length ? `<button class="pd-card" data-x="revisao" style="background:#FFF7E6;border-color:#F2A900"><span class="pd-sub" style="font-weight:700">REVISÃO DE HOJE · 30 SEGUNDOS</span><span style="display:flex;gap:8px;flex-wrap:wrap">${hoje.map(s => bloco(s, "pd-peq", "tabindex=-1")).join("")}</span><span class="pd-sub">Revisar no dia certo é o que faz o pedacinho ficar na memória.</span></button>` : ""}
       ${prox ? `<button class="pd-card" data-s="${esc(prox)}" style="background:${peca(prox).fundo};border-color:${peca(prox).cor}"><span class="pd-sub" style="font-weight:700">CONTINUAR</span><span style="display:flex;gap:12px;align-items:center">${bloco(prox, "", "tabindex=-1")}<span><b>${esc(peca(prox).sentido)}</b><br><span class="pd-sub">4 jogos curtos · uns 3 minutos</span></span></span></button>` : ""}
-      <div class="pd-grade">${D.ordem.map(s => { const p = peca(s); return `<button class="pd-card pd-peca" style="--c:${p.cor}" data-s="${esc(s)}"><span style="font-family:'Space Grotesk';font-weight:800;font-size:24px;color:${p.cor}" lang="tca">${esc(sem(s))}</span><span style="font-weight:600;font-size:14px">${esc(p.sentido)}</span>${estrelas(P.est[s] || 0)}</button>`; }).join("")}</div>
+      ${(D.grupos || [{ nome: "Pedacinhos", desc: "", pecas: D.ordem }]).map((g, gi) => { const feitosG = g.pecas.filter(s => P.est[s]).length; return `<section class="pd-grupo" aria-label="${esc(g.nome)}">
+        <div class="pd-grupo-top"><h3 style="font-size:18px">${gi + 1}. ${esc(g.nome)}</h3><span class="pd-sub" style="font-weight:700">${feitosG}/${g.pecas.length}</span></div>
+        <div class="pd-sub" style="margin-top:-8px">${esc(g.desc)}</div>
+        <div class="pd-grade">${g.pecas.map(s => { const p = peca(s); return `<button class="pd-card pd-peca" style="--c:${p.cor}" data-s="${esc(s)}"><span style="font-weight:800;font-size:24px;color:${p.cor}" lang="tca">${esc(sem(s))}</span><span style="font-weight:600;font-size:14px">${esc(p.sentido)}</span>${estrelas(P.est[s] || 0)}</button>`; }).join("")}</div></section>`; }).join("")}
       <div class="pd-sub" style="font-weight:700;margin-top:4px">DESAFIOS</div>
       <button class="pd-card" data-x="raiox"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">🔍</span><span><b>Raio-X</b><br><span class="pd-sub">Desmonte palavras compridas dos livros: ngutaque'egüwa = reunião + vários + em</span></span></span>${estrelas(P.est.raiox || 0)}</button>
       <button class="pd-card" data-x="verbo"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">🎯</span><span><b>Ache o verbo</b><br><span class="pd-sub">Frases da porta: ache a ação no meio dos pedacinhos, desmonte e veja a ordem do Ticuna</span></span></span>${estrelas(P.est.verbo || 0)}</button>
       <button class="pd-card" data-x="gemeas"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">👯</span><span><b>Gêmeas</b><br><span class="pd-sub">Palavras parecidas que confundem: cuma, cumaã, cuca', cuü̃, curü...</span></span></span>${estrelas(P.est.gemeas || 0)}</button>
-      <button class="pd-card" data-x="corrida"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">⏱️</span><span><b>Corrida de 60 segundos</b><br><span class="pd-sub">Todas as peças misturadas, com combo. Recorde: ${P.recorde}</span></span></span></button>
+      <button class="pd-card" data-x="corrida"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">⏱️</span><span><b>Corrida de 60 segundos</b><br><span class="pd-sub">Os pedacinhos que você já sabe, misturados, com combo. Recorde: ${P.recorde}</span></span></span></button>
       <div class="pd-card" style="background:${chefeOk ? "#FFF7E6" : "#fff"}"><span class="pd-sub" style="font-weight:700">${chefeOk ? "FRASE-CHEFE LIBERADA" : `FRASE-CHEFE · faltam ${Math.max(0, 4 - feitas)} pedacinhos`}</span>
         <div lang="tca" style="font-size:18px;font-weight:700">${chefeOk ? colorir(D.chefe.tcn) : esc(D.chefe.tcn).replace(/[^\s]/g, "•")}</div>
         <div class="pd-sub">${chefeOk ? esc(D.chefe.pt) + " Quatro pedacinhos numa frase que você usa na porta." : "Uma frase real da porta com 4 pedacinhos. Ela aparece aqui quando você souber 4."}</div></div>
@@ -464,7 +473,7 @@
       else if (b.dataset.x === "verbo") verbo(el, { voltar: volta });
       else if (b.dataset.x === "gemeas") gemeas(el, { voltar: volta });
       else if (b.dataset.x === "revisao") corrida(el, { voltar: volta, pecas: hoje.concat(D.ordem.filter(s => P.est[s] && !hoje.includes(s))).slice(0, 4), revisao: hoje, dur: 30000 });
-      else corrida(el, { voltar: volta });
+      else { const sabe = D.ordem.filter(s => P.est[s]); corrida(el, { voltar: volta, pecas: sabe.length >= 3 ? sabe : D.ordem.slice(0, 6) }); }
     };
   }
 
