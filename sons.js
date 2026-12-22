@@ -18,4 +18,11 @@ window.SONS = {"Yeuwa nanawa'e na namücü quiĩü̃.":["https://cfp2.jw-cdn.org
 "Toma rü perüü̃ duü̃ü̃gümare tiĩgü.":["https://cfp2.jw-cdn.org/a/f3a4c24/1/o/lfb_TCN_113.mp3",110.77,113.52],
 "Pema rü tchamücügü piĩgü.":["https://cfp2.jw-cdn.org/a/5024094/1/o/lfb_TCN_101.mp3",153.92,155.92],
 "Adáü̃ rü Ewa niĩ ga nüíraü̃ü̃ ga natanüü̃.":["https://cfp2.jw-cdn.org/a/2ffea48/3/o/lfb_TCN_004.mp3",82.11,85.95],
-"Yema yatügü rü ãĩyugü niĩgü.":["https://cfp2.jw-cdn.org/a/5bf07fb/2/o/lfb_TCN_013.mp3",88.01,90.93]};
+"Yema yatügü rü ãĩyugü niĩgü.":["https://cfp2.jw-cdn.org/a/5bf07fb/2/o/lfb_TCN_013.mp3",88.01,90.93],
+"Ngetchutchu rü ta namaã nacuá ga buanecü rü pucü.":["https://cfp2.jw-cdn.org/a/e97006d/1/o/lfb_TCN_097.mp3",12.55,16.62],
+"Pa Cori, tchona naã i ngẽma deá.":["https://cfp2.jw-cdn.org/a/d92b2c/1/o/lfb_TCN_090.mp3",75.34,77.75],
+"Ãtape rü taucürüwama namaã nidea.":["https://cfp2.jw-cdn.org/a/5850dc4/2/o/lfb_TCN_006.mp3",134.09,137.28],
+"Tama nüü̃ tchacua' na duü̃ü̃gümaã tchidea, nhanagürü.":["https://cfp2.jw-cdn.org/a/d79679/1/o/lfb_TCN_068.mp3",25.49,29.23],
+"Rü nüma ga ãẽ'gacü rü namaã nidea.":["https://cfp2.jw-cdn.org/a/85a27d/1/o/lfb_TCN_070.mp3",148.65,150.97],
+"Ngẽguma tayumüẽgügu rü Yeuwamaã tideagü.":["https://cfp2.jw-cdn.org/a/78739fc/1/o/lff_TCN_10.mp3",819.86,823.85],
+"Yudéugü tama Tchamáriaanecüã'gümaã nideagü.":["https://cfp2.jw-cdn.org/a/d92b2c/1/o/lfb_TCN_090.mp3",38.04,41.99]};

@@ -163,3 +163,85 @@ window.NOVAS.cumprimentar = {
     ] }
   ]
 };
+
+window.NOVAS.conversa = {
+  n: "Puxar conversa",
+  fr: {
+    memare: { tcn: "Mémaré?", pt: "Tudo bem? (ao pé da letra: só coisa boa?)", fonte: "pdf" },
+    guumeu: { tcn: "Guü̃ meü̃?", pt: "Tudo bem?", fonte: "pdf", foto: "img/b0/meu.jpg" },
+    meucupe: { tcn: "Meü̃ cupé?", pt: "Dormiu bem?", fonte: "pdf", foto: "img/b0/tchutacu.jpg" },
+    cudue: { tcn: "Marü cudue?", pt: "Já comeu? (de manhã)", fonte: "pdf", foto: "img/b0/pamama.jpg" },
+    ngeta: { tcn: "Ngetá cuũ?", pt: "Onde você está indo?", fonte: "pdf" },
+    ianewa: { tcn: "Ĩanewa cuũ?", pt: "Está indo para a cidade?", fonte: "pdf" },
+    chover: { tcn: "Naputchaü̃!", pt: "Está querendo chover!", fonte: "pdf", foto: "img/b0/napuu.jpg" },
+    chegou: { tcn: "Pucü inangu!", pt: "A chuva chegou!", fonte: "pdf", foto: "img/b0/napuu.jpg" },
+    vento: { tcn: "Ngetchutchu rü ta namaã nacuá ga buanecü rü pucü.", pt: "Jesus também mandava no vento e na chuva.", s: "lfb:84", foto: "img/b0/buanecu.jpg" },
+    agua: { tcn: "Pa Cori, tchona naã i ngẽma deá.", pt: "Senhor, me dê dessa água.", s: "lfb:77", foto: "img/b0/dea.jpg" },
+    cobra: { tcn: "Ãtape rü taucürüwama namaã nidea.", pt: "(Mas) cobra não fala com ninguém!", s: "lfb:3", foto: "img/b0/atape.jpg" },
+    eufalo: { tcn: "Tama nüü̃ tchacua' na duü̃ü̃gümaã tchidea, nhanagürü.", pt: "Não sei como falar com o povo, ele disse.", s: "lfb:57" },
+    rei: { tcn: "Rü nüma ga ãẽ'gacü rü namaã nidea.", pt: "E o rei conversou com eles.", s: "lfb:59" },
+    nos: { tcn: "Ngẽguma tayumüẽgügu rü Yeuwamaã tideagü.", pt: "Quando oramos, nós falamos com Jeová.", s: "lff:8" },
+    eles: { tcn: "Yudéugü tama Tchamáriaanecüã'gümaã nideagü.", pt: "Os judeus não falam com os samaritanos.", s: "lfb:77" },
+    m_quidea: { tcn: "Namaã quidea na nuã tchaũü̃.", pt: "Fala com ele que eu vim aqui.", fonte: "MAN" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "dea", nome: "falar", ordemCurta: "Lembre: com quem (-maã) vem antes do verbo.",
+    dica: `Os começos são os mesmos do verbo ser: <b>tchi</b> eu · <b>qui</b> você · <b>ni</b> ele · <b>ti</b> nós. E <b>com quem</b> se fala vem <b>antes</b> do verbo, com o pedacinho -maã: <span lang="tca">Yeuwa<b>maã</b> tideagü</span> = com Jeová nós falamos.`,
+    formas: [
+      { f: "tchidea", pre: "tchi", quem: "eu", pt: "eu falo", fr: "eufalo" },
+      { f: "quidea", pre: "qui", quem: "voce", pt: "você fala", fr: "m_quidea" },
+      { f: "nidea", pre: "ni", quem: "ele", pt: "ele fala", fr: "rei" },
+      { f: "tideagü", pre: "ti", quem: "nos", pt: "nós falamos", fr: "nos" }
+    ] },
+  licoes: [
+    { t: "Como vai? Dia e noite", tipo: "FRASES E PALAVRAS", min: 6, passos: [
+      { k: "intro", txt: "Depois do oi, uma pergunta curta puxa a conversa. Leia em voz alta e toque nas palavras para ver o que querem dizer." },
+      { k: "frases", frs: ["memare", "guumeu", "meucupe", "cudue"] },
+      { k: "palavras", ws: ["meü̃", "nguneü̃", "pa'mama", "yauanecü", "tchütacü", "nhu'ma"] },
+      { k: "qualimg", n: 5, ws: ["meü̃", "nguneü̃", "pa'mama", "yauanecü", "tchütacü", "nhu'ma", "Numaẽ", "amücü"] }
+    ] },
+    { t: "O tempo e a natureza", tipo: "OUVIR E PALAVRAS", min: 6, passos: [
+      { k: "ouvir", fr: "vento" },
+      { k: "ouvir", fr: "agua" },
+      { k: "palavras", ws: ["üacü", "pucü", "buanecü", "deá", "natü", "ãtape"] },
+      { k: "frases", frs: ["chover", "chegou", "ngeta", "ianewa"] },
+      { k: "qualimg", n: 6, ws: ["üacü", "pucü", "buanecü", "deá", "natü", "ãtape", "tchütacü", "ĩpata"] },
+      { k: "ouvirimg", frs: ["vento", "agua", "cobra"] }
+    ] },
+    { t: "O verbo falar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "rei" },
+      { k: "achar", fr: "cobra" },
+      { k: "achar", fr: "eufalo" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "eles" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -maã e palavras parecidas", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-maã", cor: "#E2701A", regra: "-maã = com (com alguém, ou usando algo)", exReg: "na → na<b>maã</b> nidea: fala com ele · Yeuwa → Yeuwa<b>maã</b> tideagü: falamos com Jeová · duü̃ü̃gü → duü̃ü̃gü<b>maã</b> tchidea: falo com o povo",
+        ex: [["rei", "namaã"], ["nos", "Yeuwamaã"], ["eufalo", "duü̃ü̃gümaã"]] },
+      { k: "pedacinho", suf: "-maã", palavras: ["Yeuwa", "duü̃ü̃gü"] },
+      { k: "gemeas", frs: ["rei", "eufalo", "cobra"] }
+    ] },
+    { t: "Puxar conversa", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["foto", "img/b0/meu.jpg"]], fr: "guumeu", tiles: ["Guü̃", "meü̃?"], extra: ["tama", "Ngetá"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["seta"]], fr: "ngeta", tiles: ["Ngetá", "cuũ?"], extra: ["Guü̃", "meü̃?"] },
+      { k: "montar", ideia: [["foto", "img/b0/napuu.jpg"], ["txt", "!"]], fr: "chegou", tiles: ["Pucü", "inangu!"], extra: ["deá", "Naputchaü̃!"] },
+      { k: "montar", ideia: [["ele"], ["seta"], ["foto", "img/b0/natanuu.jpg"]], fr: "rei", tiles: ["Rü", "nüma", "ga", "ãẽ'gacü", "rü", "namaã", "nidea."], extra: ["tchidea", "Yeuwamaã"], dica: "Com quem (namaã) vem antes do verbo." },
+      { k: "conversa", quem: "Vizinho", cena: "Encontrando um vizinho no caminho.", falas: [
+        ["P", "Numaẽ!", "Oi!"],
+        ["M", "Numaẽ.", "Oi."],
+        ["P", "Guü̃ meü̃?", "Tudo bem?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Ĩanewa cuũ?", "Está indo para a cidade?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Naputchaü̃!", "Está querendo chover!"],
+        ["M", "Ngü̃. Wenaguarü!", "É. Até a próxima!"],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["guumeu", "ngeta", "chover"] }
+    ] }
+  ]
+};

@@ -401,7 +401,7 @@ const lvF = bk => ((window.LIVROS || {})[bk] || []).filter(u => P.feitas[bk + ":
 /* ---------- o caminho: uma sequência só, organizada por situação ---------- */
 const CAMINHO = [
   { n: "Cumprimentar", novo: 1, p: () => (window.NOVAS && NOVAS.cumprimentar ? NOVAS.cumprimentar.licoes.map((_, i) => ["nu", "cumprimentar:" + i]) : [["b0", "b0-1"], ["l", "e1-1"], ["b0", "b0-2"]]) },
-  { n: "Puxar conversa", p: [["l", "e1-2"], ["b0", "b0-6"], ["b0", "b0-3"], ["b0", "b0-4"]] },
+  { n: "Puxar conversa", novo: 1, p: () => (window.NOVAS && NOVAS.conversa ? NOVAS.conversa.licoes.map((_, i) => ["nu", "conversa:" + i]) : [["l", "e1-2"], ["b0", "b0-6"], ["b0", "b0-3"], ["b0", "b0-4"]]) },
   { n: "Oferecer e convidar", novo: 1, p: () => (window.NOVAS && NOVAS.querer ? NOVAS.querer.licoes.map((_, i) => ["nu", "querer:" + i]) : []) },
   { n: "Conhecer a pessoa", p: [["l", "e1-5"], ["l", "g-ser"], ["b0", "b0-7"], ["b0", "b0-5"], ["b0", "b0-8"]] },
   { n: "Falar da Bíblia", p: [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]] },
@@ -1191,12 +1191,13 @@ const NVP = {
       ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === certo ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca" style="font-size:20px">${esc(o)}</button>`).join("")}
       ${msg(S.esc == null ? null : okk, "Isso!", "Ouça de novo, devagar.")}${okk ? `<div class="card"><div lang="tca" style="font-weight:600">${fraseComVerbo(fr.tcn, raiz)}</div><div class="sub">${esc(fr.pt)}</div></div>` : ""}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
   },
+  frases: (U, L, p, S) => ({ html: p.frs.map(k => { const fr = nvFr(U, k); return `<div class="card" style="display:flex;gap:12px;align-items:center">${fr.foto ? nvFoto(fr.foto, 64) : ""}<div style="flex:1;display:grid;gap:6px">${cores(fr.tcn, fr.pt, "fr" + k)}${SOM(fr.tcn) ? `<button class="bb" data-nvs="${k}" style="justify-self:start">▶ Ouvir</button>` : ""}${barra({ tcn: fr.tcn, pt: fr.pt, fonte: fr.fonte || "LIV" })}</div></div>`; }).join("") + `<p class="sub" style="margin:0">Leia cada frase em voz alta. Toque nas palavras para ver o que querem dizer.</p>` }),
   qualimg: (U, L, p, S) => { // vê a imagem, escolhe a palavra (reconhecer)
     const pool = p.ws ? p.ws.map(w => nvPal(U, w)).filter(x => x.foto) : nvPool(U);
     if (!S.q) { S.q = shuf(pool).slice(0, p.n); S.i = 0; S.pts = 0; }
     if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">${S.pts} de ${S.q.length} de primeira</div><p class="sub" style="margin:0">Palavras novas e palavras das unidades anteriores, misturadas.</p></div>` };
     const it = S.q[S.i];
-    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; S.ops = shuf([it, ...shuf(pool.filter(x => x !== it)).slice(0, 2)]); }
+    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; S.ops = shuf([it, ...shuf(pool.filter(x => x.tcn !== it.tcn)).slice(0, 2)]); }
     const okk = S.esc != null && S.ops[S.esc] === it;
     return { ok: okk, btn: "Próxima", html: `<div class="sub">Qual é a palavra? (${S.i + 1} de ${S.q.length})</div><div class="card vcard">${nvFoto(it.foto, 170)}</div>
       ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === it ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca">${esc(o.tcn)}</button>`).join("")}${msg(S.esc == null ? null : okk, "Isso!", "Não é essa. Tente outra.")}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
