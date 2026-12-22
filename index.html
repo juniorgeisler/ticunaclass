@@ -399,41 +399,42 @@ const NOMEDOC = { apostila: "APOSTILA · VIDA E MINISTÉRIO", sentinela: "A SENT
 
 const lvF = bk => ((window.LIVROS || {})[bk] || []).filter(u => P.feitas[bk + ":" + u.n]).length;
 /* ---------- o caminho: uma sequência só, organizada por situação ---------- */
+/* Unidades na ordem do curso. Cada conversa em vídeo (C.temas) entra no fim da unidade que combina com ela, como desafio. */
+function camNu(u, v) { const L = window.NOVAS && NOVAS[u] ? NOVAS[u].licoes.map((_, i) => ["nu", u + ":" + i]) : []; const t = v && C.temas.find(x => x.id === v && x.pronto); return t ? [...L, ["u", v]] : L; }
 const CAMINHO = [
-  { n: "Cumprimentar", novo: 1, p: () => (window.NOVAS && NOVAS.cumprimentar ? NOVAS.cumprimentar.licoes.map((_, i) => ["nu", "cumprimentar:" + i]) : [["b0", "b0-1"], ["l", "e1-1"], ["b0", "b0-2"]]) },
-  { n: "Puxar conversa", novo: 1, p: () => (window.NOVAS && NOVAS.conversa ? NOVAS.conversa.licoes.map((_, i) => ["nu", "conversa:" + i]) : [["l", "e1-2"], ["b0", "b0-6"], ["b0", "b0-3"], ["b0", "b0-4"]]) },
-  { n: "Oferecer e convidar", novo: 1, p: () => (window.NOVAS && NOVAS.querer ? NOVAS.querer.licoes.map((_, i) => ["nu", "querer:" + i]) : []) },
-  { n: "Conhecer a pessoa", novo: 1, p: () => (window.NOVAS && NOVAS.conhecer ? NOVAS.conhecer.licoes.map((_, i) => ["nu", "conhecer:" + i]) : [["l", "e1-5"], ["l", "g-ser"], ["b0", "b0-7"], ["b0", "b0-5"], ["b0", "b0-8"]]) },
-  { n: "Falar da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.biblia ? NOVAS.biblia.licoes.map((_, i) => ["nu", "biblia:" + i]) : [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]]) },
-  { n: "Despedir e voltar", novo: 1, p: () => (window.NOVAS && NOVAS.despedir ? NOVAS.despedir.licoes.map((_, i) => ["nu", "despedir:" + i]) : [["l", "e1-7"], ["l", "e1-4"]]) },
-  { n: "Ir e vir", novo: 1, p: () => (window.NOVAS && NOVAS.ir ? NOVAS.ir.licoes.map((_, i) => ["nu", "ir:" + i]) : []) },
-  { n: "Família", novo: 1, p: () => (window.NOVAS && NOVAS.familia ? NOVAS.familia.licoes.map((_, i) => ["nu", "familia:" + i]) : []) },
-  { n: "O dia e o trabalho", novo: 1, p: () => (window.NOVAS && NOVAS.trabalho ? NOVAS.trabalho.licoes.map((_, i) => ["nu", "trabalho:" + i]) : []) },
-  { n: "Pensar e dar opinião", novo: 1, p: () => (window.NOVAS && NOVAS.pensar ? NOVAS.pensar.licoes.map((_, i) => ["nu", "pensar:" + i]) : []) },
-  { n: "Alegria, tristeza e medo", novo: 1, p: () => (window.NOVAS && NOVAS.sentir ? NOVAS.sentir.licoes.map((_, i) => ["nu", "sentir:" + i]) : []) },
-  { n: "Orar", novo: 1, p: () => (window.NOVAS && NOVAS.orar ? NOVAS.orar.licoes.map((_, i) => ["nu", "orar:" + i]) : []) },
-  { n: "Ouvir e obedecer", novo: 1, p: () => (window.NOVAS && NOVAS.ouvir ? NOVAS.ouvir.licoes.map((_, i) => ["nu", "ouvir:" + i]) : []) },
-  { n: "Ajudar", novo: 1, p: () => (window.NOVAS && NOVAS.ajudar ? NOVAS.ajudar.licoes.map((_, i) => ["nu", "ajudar:" + i]) : []) },
-  { n: "Ler e estudar", novo: 1, p: () => (window.NOVAS && NOVAS.ler ? NOVAS.ler.licoes.map((_, i) => ["nu", "ler:" + i]) : []) },
-  { n: "Contar uma história da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.historia ? NOVAS.historia.licoes.map((_, i) => ["nu", "historia:" + i]) : []) },
-  { n: "A criação e a natureza", novo: 1, p: () => (window.NOVAS && NOVAS.criacao ? NOVAS.criacao.licoes.map((_, i) => ["nu", "criacao:" + i]) : []) },
-  { n: "Nomes e o nome de Deus", novo: 1, p: () => (window.NOVAS && NOVAS.nomedeus ? NOVAS.nomedeus.licoes.map((_, i) => ["nu", "nomedeus:" + i]) : []) },
-  { n: "A morte e a esperança", novo: 1, p: () => (window.NOVAS && NOVAS.esperanca ? NOVAS.esperanca.licoes.map((_, i) => ["nu", "esperanca:" + i]) : []) },
-  { n: "Amigos", novo: 1, p: () => (window.NOVAS && NOVAS.amigos ? NOVAS.amigos.licoes.map((_, i) => ["nu", "amigos:" + i]) : []) },
-  { n: "Comer e beber", novo: 1, p: () => (window.NOVAS && NOVAS.comer ? NOVAS.comer.licoes.map((_, i) => ["nu", "comer:" + i]) : []) },
-  { n: "O tempo: chuva, sol e vento", novo: 1, p: () => (window.NOVAS && NOVAS.tempo ? NOVAS.tempo.licoes.map((_, i) => ["nu", "tempo:" + i]) : []) },
-  { n: "Estudar a Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.estudar ? NOVAS.estudar.licoes.map((_, i) => ["nu", "estudar:" + i]) : []) },
-  { n: "Contar o que aconteceu", novo: 1, p: () => (window.NOVAS && NOVAS.contar ? NOVAS.contar.licoes.map((_, i) => ["nu", "contar:" + i]) : []) },
-  { n: "A vida de Jesus", novo: 1, p: () => (window.NOVAS && NOVAS.jesusvida ? NOVAS.jesusvida.licoes.map((_, i) => ["nu", "jesusvida:" + i]) : []) },
-  { n: "Noé e a arca", novo: 1, p: () => (window.NOVAS && NOVAS.noe ? NOVAS.noe.licoes.map((_, i) => ["nu", "noe:" + i]) : []) },
-  { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
+  { n: "Cumprimentar", novo: 1, parte: "Primeiras conversas na porta", video: null, p: () => camNu("cumprimentar", null) },
+  { n: "Puxar conversa", novo: 1, video: null, p: () => camNu("conversa", null) },
+  { n: "Oferecer e convidar", novo: 1, video: null, p: () => camNu("querer", null) },
+  { n: "Conhecer a pessoa", novo: 1, video: null, p: () => camNu("conhecer", null) },
+  { n: "Falar da Bíblia", novo: 1, video: "jesus", p: () => camNu("biblia", "jesus") },
+  { n: "Despedir e voltar", novo: 1, video: "biblia1", p: () => camNu("despedir", "biblia1") },
+  { n: "O tempo: chuva, sol e vento", novo: 1, parte: "O dia a dia", video: null, p: () => camNu("tempo", null) },
+  { n: "Ir e vir", novo: 1, video: null, p: () => camNu("ir", null) },
+  { n: "Família", novo: 1, video: null, p: () => camNu("familia", null) },
+  { n: "Comer e beber", novo: 1, video: null, p: () => camNu("comer", null) },
+  { n: "O dia e o trabalho", novo: 1, video: null, p: () => camNu("trabalho", null) },
+  { n: "Amigos", novo: 1, video: "biblia2", p: () => camNu("amigos", "biblia2") },
+  { n: "Alegria, tristeza e medo", novo: 1, video: "mundo", p: () => camNu("sentir", "mundo") },
+  { n: "Pensar e dar opinião", novo: 1, video: "governo", p: () => camNu("pensar", "governo") },
+  { n: "Contar o que aconteceu", novo: 1, video: null, p: () => camNu("contar", null) },
+  { n: "Nomes e o nome de Deus", novo: 1, parte: "Conversas sobre a Bíblia", video: null, p: () => camNu("nomedeus", null) },
+  { n: "A criação e a natureza", novo: 1, video: "querdeus", p: () => camNu("criacao", "querdeus") },
+  { n: "Orar", novo: 1, video: "oracao", p: () => camNu("orar", "oracao") },
+  { n: "Estudar a Bíblia", novo: 1, video: "estudo", p: () => camNu("estudar", "estudo") },
+  { n: "Ouvir e obedecer", novo: 1, video: null, p: () => camNu("ouvir", null) },
+  { n: "Ajudar", novo: 1, video: "preocupa", p: () => camNu("ajudar", "preocupa") },
+  { n: "A morte e a esperança", novo: 1, video: "sofrimento", p: () => camNu("esperanca", "sofrimento") },
+  { n: "A vida de Jesus", novo: 1, video: null, p: () => camNu("jesusvida", null) },
+  { n: "Ler e estudar", novo: 1, parte: "Ler e contar histórias", video: null, p: () => camNu("ler", null) },
+  { n: "Contar uma história da Bíblia", novo: 1, video: null, p: () => camNu("historia", null) },
+  { n: "Noé e a arca", novo: 1, video: null, p: () => camNu("noe", null) }
 ];
 const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);
 function camInfo([k, id]) {
   if (k === "b0") { const L = b0(id) || {}; const n = (L.itens || []).length; return { t: L.titulo, tipo: "PALAVRAS COM IMAGEM", o: n + " palavras e um jogo", min: 5, ok: !!P.feitas[id] }; }
   if (k === "nu") { const [u, i] = id.split(":"), L = NOVAS[u].licoes[+i]; return { t: L.t, tipo: L.tipo, o: L.passos.length + " passos curtos, com som dos livros", min: L.min, ok: !!P.feitas["nu:" + id] }; }
   if (k === "l") { const L = lic(id) || {}; const g = C.gram.includes(L); return { t: L.titulo, tipo: L.dialogo ? "CONVERSA" : g ? "COMO A LÍNGUA FUNCIONA" : "FRASES PARA USAR", o: L.dialogo ? "Você faz a sua parte na conversa" : (L.itens || []).length + " frases e um exercício", min: L.dialogo ? 6 : 8, ok: !!P.feitas[id] }; }
-  const t = C.temas.find(x => x.id === id) || {}; return { t: t.nome, tipo: "CONVERSA COM VÍDEO", o: "Vídeo em Ticuna em 6 passos", min: 25, ok: !!P.feitas["u:" + id], img: t.img };
+  const t = C.temas.find(x => x.id === id) || {}; return { t: t.nome, tipo: "DESAFIO: CONVERSA COM VÍDEO", o: "Vídeo em Ticuna em 6 passos", min: 25, ok: !!P.feitas["u:" + id], img: t.img };
 }
 function camTodos() { const r = []; CAMINHO.forEach((U, ui) => camPassos(U).forEach((p, pi) => r.push({ ui, pi, p, ...camInfo(p) }))); return r; }
 const camAttr = (p, ui, pi) => `data-cam="${ui}:${pi}"`;
@@ -448,7 +449,8 @@ function b0eb(L, x) { const ui = V.cam ? CAMINHO.findIndex(U => camPassos(U).som
 function abaInicio() {
   const nome = (window.__auth && window.__auth.user && (window.__auth.user.displayName || "").split(" ")[0]) || "";
   const todos = camTodos(), feitos = todos.filter(x => x.ok).length, pc = Math.round(100 * feitos / todos.length);
-  const ag = todos.find(x => !x.ok), nRev = Object.values(P.srs || {}).filter(r => r.d <= hoje()).length;
+  const pulaVid = x => x.p[0] === "u" && window.__auth && !window.__auth.user; // sem conta, o vídeo não trava o "Continuar"
+  const ag = todos.find(x => !x.ok && !pulaVid(x)), nRev = Object.values(P.srs || {}).filter(r => r.d <= hoje()).length;
   const nPal = Object.keys(P.srs || {}).length, nLem = Object.values(P.srs || {}).filter(r => r.b >= 2).length;
   const nMin = Object.values(P.dias || {}).reduce((a, b) => a + b, 0);
   const agora = ag ? `<div class="agora"><div class="tipo">AGORA · UNIDADE ${ag.ui + 1}: ${esc(CAMINHO[ag.ui].n.toUpperCase())}</div>
@@ -458,7 +460,7 @@ function abaInicio() {
     : `<div class="agora"><div class="tipo">CAMINHO COMPLETO</div><div style="font-size:18px;font-weight:700">Você terminou todas as lições que existem hoje.</div><div class="sub">Agora vale revisar e ler na Biblioteca. Novas unidades aparecem aqui.</div></div>`;
   const uni = CAMINHO.map((U, ui) => {
     const ps = todos.filter(x => x.ui === ui), ok = ps.filter(x => x.ok).length, on = ag && ag.ui === ui, tudo = ok === ps.length;
-    return `<details class="uni${on ? " on" : tudo ? " ok" : ""}" ${on ? "open" : ""}><summary><span class="un">${tudo ? "✓" : ui + 1}</span><span style="flex:1;display:grid;gap:2px"><b style="font-size:16px">${esc(U.n)}${U.novo ? ` <span class="badge b-ok" style="font-size:10px;vertical-align:middle">NOVA</span>` : ""}</b><span class="sub">${ok} de ${ps.length} lições${on ? " · você está aqui" : ""}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    return (U.parte ? `<div class="eyebrow" style="margin:10px 0 2px">${esc(U.parte.toUpperCase())}</div>` : "") + `<details class="uni${on ? " on" : tudo ? " ok" : ""}" ${on ? "open" : ""}><summary><span class="un">${tudo ? "✓" : ui + 1}</span><span style="flex:1;display:grid;gap:2px"><b style="font-size:16px">${esc(U.n)}${U.novo ? ` <span class="badge b-ok" style="font-size:10px;vertical-align:middle">NOVA</span>` : ""}</b><span class="sub">${ok} de ${ps.length} lições${on ? " · você está aqui" : ""}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       ${ps.map(x => `<button class="passo${x.ok ? " ok" : ag === x ? " ag" : ""}" ${camAttr(x.p, ui, x.pi)}><span class="pi">${x.ok ? "✓" : ""}</span><span style="flex:1;display:grid"><span>${esc(x.t)}</span><span class="sub" style="font-weight:400">${esc(x.tipo.charAt(0) + x.tipo.slice(1).toLowerCase())} · ${x.min} min</span></span></button>`).join("")}</details>`;
   }).join("");
   return `<div class="hero"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div style="font-size:14px;opacity:.85">Numae${nome ? ", " + esc(nome) : ""}!</div><h1 style="font-size:24px">Curso de Ticuna</h1></div><div class="streak"><b style="font-family:'Space Grotesk';font-size:20px;display:block">${seguidos()}</b><span style="font-size:10px;font-weight:700">DIAS</span></div></div>
@@ -467,6 +469,7 @@ function abaInicio() {
     ${agora}</div>
   <div class="main">${window.__loginInfo || ""}
   ${nRev ? `<button class="card lk" data-go2="revdia" style="border:2px solid var(--sun)"><span class="ic" style="background:var(--warnbg)">↻</span><span style="flex:1;display:grid;gap:2px"><b>Revisão do dia</b><span class="sub">${nRev} ${nRev === 1 ? "palavra ou frase" : "palavras e frases"} para lembrar · 3 min</span></span>${icoNext}</button>` : nPal ? `<div class="sub" style="text-align:center">Revisão em dia: ${nPal} palavras e frases guardadas para revisar nos próximos dias.</div>` : ""}
+  <button class="card lk" data-go2="pregar"><span class="ic" style="background:#DDEFFF">▶</span><span style="flex:1;display:grid;gap:2px"><b>Conversas sobre a Bíblia em vídeo</b><span class="sub">As ${C.temas.length} conversas da pregação · ${C.temas.filter(t => P.feitas["u:" + t.id]).length} feitas · também aparecem no caminho</span></span><span class="sub">›</span></button>
   <div class="row" style="justify-content:space-between;margin-top:4px"><div class="eyebrow">O CAMINHO</div><span class="sub">${CAMINHO.length} unidades</span></div>
   <p class="sub" style="margin:-4px 0 0">Siga na ordem. Se você já sabe um pouco de Ticuna, pode abrir qualquer lição.</p>
   <div class="cam">${uni}</div>
@@ -486,7 +489,7 @@ function abaBiblioteca() {
   <div class="eyebrow" style="margin-top:4px">OUVIR E LER</div>
   ${it('data-lvb="lff"', "♪", "#E3F5EA", "Seja Feliz para Sempre", `${lvF("lff")} de ${L.lff.length} lições · com áudio`)}
   ${it('data-lvb="lfb"', "♪", "#E3F5EA", "Histórias da Bíblia", `${lvF("lfb")} de ${L.lfb.length} histórias · com áudio`)}
-  ${it('data-go2="pregar"', "▶", "#DDEFFF", "Vídeos de pregação", `${C.temas.filter(t => P.feitas["u:" + t.id]).length} de ${C.temas.length} conversas · e frases para conferir`)}
+  ${it('data-go2="pregar"', "▶", "#DDEFFF", "Conversas sobre a Bíblia em vídeo", `${C.temas.filter(t => P.feitas["u:" + t.id]).length} de ${C.temas.length} conversas · e frases para conferir`)}
   <div class="eyebrow" style="margin-top:4px">PALAVRAS</div>
   ${it('data-go2="b0lista"', "◐", "#FFF0D9", "Vocabulário com imagens", `${B0.reduce((n, l) => n + (l.itens || []).length, 0)} palavras em ${B0.length} temas`)}
   ${it('data-go2="caderno"', "★", "#FFF0D9", "Meu caderno", `${Object.keys(P.fav).length} favoritas · ${P.rep.length} erros reportados`)}
@@ -504,10 +507,11 @@ function abaPregar() {
     if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}">${foto}<span style="flex:1"><span style="display:block;font-weight:700">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}${pendentes(t.id) ? " · " + pendentes(t.id) + " para conferir" : ""}</span></span>${icoNext}</button>`;
     return `<div class="card tema" style="opacity:.75">${foto}<span style="flex:1"><span style="display:block;font-weight:600">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · em preparação</span></span></div>`;
   }).join("");
-  return top("BIBLIOTECA", "Vídeos de pregação") + `<div class="main">
+  return top("BIBLIOTECA", "Conversas sobre a Bíblia em vídeo") + `<div class="main">
     ${pend ? `<button class="banner" data-go="conferir" data-cu="${primeiroPend()}" style="border:none;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center">${pend} frases para você conferir ouvindo ${icoNext}</button>` : ""}
-    <div class="eyebrow">ETAPA 1 · CHEGAR E PUXAR CONVERSA</div>${C.etapa1.map(l => cardL(l, "Etapa 1")).join("")}
-    <div class="eyebrow" style="margin-top:4px">ETAPA 2 · AS 10 CONVERSAS</div>${temas}
+    <p class="sub" style="margin:0">As 10 conversas da pregação, com o vídeo em Ticuna. Cada uma também aparece no caminho do curso, no fim da unidade que combina com ela.</p>
+    <div class="eyebrow">AS 10 CONVERSAS EM VÍDEO</div>${temas}
+    <div class="eyebrow" style="margin-top:4px">FRASES PARA CHEGAR E PUXAR CONVERSA</div>${C.etapa1.map(l => cardL(l, "Etapa 1")).join("")}
     <div class="eyebrow" style="margin-top:4px">GRAMÁTICA</div>${C.gram.map(l => cardL(l, "Gramática")).join("")}
     <button class="card" data-go="revisao" style="border:2px dashed var(--line2);text-align:left;font-weight:600">Revisão com jogo · palavras dos vídeos</button></div>`;
 }
