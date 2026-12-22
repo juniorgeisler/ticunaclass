@@ -408,6 +408,14 @@ const CAMINHO = [
   { n: "Despedir e voltar", novo: 1, p: () => (window.NOVAS && NOVAS.despedir ? NOVAS.despedir.licoes.map((_, i) => ["nu", "despedir:" + i]) : [["l", "e1-7"], ["l", "e1-4"]]) },
   { n: "Ir e vir", novo: 1, p: () => (window.NOVAS && NOVAS.ir ? NOVAS.ir.licoes.map((_, i) => ["nu", "ir:" + i]) : []) },
   { n: "Família", novo: 1, p: () => (window.NOVAS && NOVAS.familia ? NOVAS.familia.licoes.map((_, i) => ["nu", "familia:" + i]) : []) },
+  { n: "O dia e o trabalho", novo: 1, p: () => (window.NOVAS && NOVAS.trabalho ? NOVAS.trabalho.licoes.map((_, i) => ["nu", "trabalho:" + i]) : []) },
+  { n: "Pensar e dar opinião", novo: 1, p: () => (window.NOVAS && NOVAS.pensar ? NOVAS.pensar.licoes.map((_, i) => ["nu", "pensar:" + i]) : []) },
+  { n: "Alegria, tristeza e medo", novo: 1, p: () => (window.NOVAS && NOVAS.sentir ? NOVAS.sentir.licoes.map((_, i) => ["nu", "sentir:" + i]) : []) },
+  { n: "Orar", novo: 1, p: () => (window.NOVAS && NOVAS.orar ? NOVAS.orar.licoes.map((_, i) => ["nu", "orar:" + i]) : []) },
+  { n: "Ouvir e obedecer", novo: 1, p: () => (window.NOVAS && NOVAS.ouvir ? NOVAS.ouvir.licoes.map((_, i) => ["nu", "ouvir:" + i]) : []) },
+  { n: "Ajudar", novo: 1, p: () => (window.NOVAS && NOVAS.ajudar ? NOVAS.ajudar.licoes.map((_, i) => ["nu", "ajudar:" + i]) : []) },
+  { n: "Ler e estudar", novo: 1, p: () => (window.NOVAS && NOVAS.ler ? NOVAS.ler.licoes.map((_, i) => ["nu", "ler:" + i]) : []) },
+  { n: "Contar uma história da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.historia ? NOVAS.historia.licoes.map((_, i) => ["nu", "historia:" + i]) : []) },
   { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
 ];
 const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);
