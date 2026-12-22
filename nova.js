@@ -330,3 +330,173 @@ window.NOVAS.conhecer = {
     ] }
   ]
 };
+
+window.NOVAS.biblia = {
+  n: "Falar da Bíblia",
+  fr: {
+    m_jesus: { tcn: "Teé niĩ ya Ngetchutchu?", pt: "Quem é Jesus?", fonte: "A5" },
+    m_oque: { tcn: "Ta'acü niĩ yumüẽ?", pt: "O que é a oração?", fonte: "A4" },
+    m_acha: { tcn: "Ta'acü nagu curüĩnü?", pt: "O que você acha?", fonte: "A5" },
+    m_sera: { tcn: "E'na ngẽma aicuma niĩ?", pt: "Será que isso é verdade?", fonte: "A5" },
+    m_hoje: { tcn: "Nhu'ma rü duü̃ü̃gümaã tideagü i Tupanaarü Oretchiga!", pt: "Hoje estamos falando com as pessoas sobre a Palavra de Deus!", fonte: "A5" },
+    m_como: { tcn: "Ta'acü nagu curüĩnü, nhuãcü Tupana tamaã nidea?", pt: "O que você acha, como Deus fala com a gente?", fonte: "A5" },
+    m_diz: { tcn: "Ta'acü Tupanaarü Ore nüü̃ niu ngẽmatchiga?", pt: "O que a Bíblia diz sobre isso?", fonte: "A5" },
+    m_resp: { tcn: "Tupana tchamaã nidea norü orewa.", pt: "Deus fala comigo pela palavra dele.", fonte: "A5" },
+    m_acredita: { tcn: "Bíbliagu cuyaõ?", pt: "Você acredita na Bíblia?", fonte: "A5" },
+    vamosver: { tcn: "Ngĩã nüü̃ tadaugü!", pt: "Vamos ver!", s: "lfb:1", foto: "img/b0/tupanaaruore.jpg" },
+    porque: { tcn: "Tü'cüü̃? Ngĩã nüü̃ tadaugü.", pt: "Por quê? Vamos descobrir.", s: "lfb:2" },
+    ensina: { tcn: "Nüü̃ tadau i ta'acü i Tupanaarü Ore tüü̃ nangu'ẽẽ.", pt: "Vamos ver o que a Bíblia ensina.", s: "lff:14", foto: "img/b0/tupanaaruore.jpg" },
+    viva: { tcn: "Erü Tupanaarü Ore rü namaü̃ rü naporaü̃tchi.", pt: "A palavra de Deus é viva e tem poder.", s: "lff:12" },
+    tesouro: { tcn: "Rü Tupanaarü Ore i meü̃gü uiruruü̃ iĩü̃.", pt: "As verdades da Bíblia são como um tesouro.", s: "lff:12" },
+    eu: { tcn: "Tchama tá namaã nüü̃ tchiu i ngẽma nanegü, nhanagürü.", pt: "Eu vou contar a ele o sonho, ele disse.", s: "lfb:60" },
+    voce: { tcn: "Ta'acü nüü̃ quiu i ngẽmatchiga?", pt: "O que você diria sobre isso?", s: "lff:9" },
+    ele: { tcn: "Ta'acü Yeuwa Eríamaã nüü̃ niu?", pt: "O que Jeová disse para Elias?", s: "lfb:47" },
+    nos: { tcn: "Tü'cüü̃ togümaã nüü̃ tiugü i meü̃ i oretchiga?", pt: "Por que contamos a outros as boas notícias?", s: "lff:22" },
+    eles: { tcn: "Nümagü nüü̃ niugü i aicuma i Tupanaarü Oretchiga", pt: "Eles contam a verdade da Bíblia.", s: "lff:18" },
+    fogo: { tcn: "— Rü Yeuwaarü ore rü wüi üürüü̃ niĩ i tchawa ngẽmaü̃.", pt: "A mensagem de Jeová é como um fogo dentro de mim.", s: "lfb:57" },
+    pregar: { tcn: "Yeremía nideaama Yeuwaarü oretchiga.", pt: "Jeremias continuou falando a mensagem de Jeová.", s: "lfb:57" },
+    oracoes: { tcn: "Ta'acütchiga quiu i curü yumüẽgüwa?", pt: "Sobre que coisas você fala nas suas orações?", s: "lfb:82" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "iu", nome: "dizer, contar", ordemCurta: "Lembre: a palavra de pergunta vem primeiro, e nüü̃ vem antes do verbo.",
+    dica: `Os começos são os do verbo ser: <b>tch</b> eu · <b>qu</b> você · <b>n</b> ele · <b>t</b> nós, e -gü quando são vários. Antes do verbo vem <b>nüü̃</b> (o que se conta): <span lang="tca">Ta'acü nüü̃ <b>quiu</b>?</span> = O que você diz? <span lang="tca">Tupanaarü Ore nüü̃ <b>niu</b></span> = a Bíblia diz.`,
+    formas: [
+      { f: "tchiu", pre: "tch", quem: "eu", pt: "eu digo, eu conto", fr: "eu" },
+      { f: "quiu", pre: "qu", quem: "voce", pt: "você diz", fr: "voce" },
+      { f: "niu", pre: "n", quem: "ele", pt: "ele diz", fr: "ele" },
+      { f: "tiugü", pre: "t", quem: "nos", pt: "nós contamos", fr: "nos" },
+      { f: "niugü", pre: "n", quem: "eles", pt: "eles contam", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "Perguntas sobre a Bíblia", tipo: "FRASES E OUVIR", min: 7, passos: [
+      { k: "intro", txt: "A pergunta começa com a palavra de pergunta: Teé (quem), Ta'acü (o quê), Nhuãcü (como), Tü'cüü̃ (por quê). Depois de perguntar, abra a Bíblia: Ngĩã nüü̃ tadaugü! (Vamos ver!)" },
+      { k: "frases", frs: ["m_jesus", "m_oque", "m_acha", "m_sera"] },
+      { k: "ouvir", fr: "vamosver" },
+      { k: "ouvir", fr: "porque" },
+      { k: "ouvir", fr: "ensina" },
+      { k: "frases", frs: ["m_hoje", "m_como", "m_acredita"] },
+      { k: "ouvirimg", frs: ["vamosver", "ensina"] }
+    ] },
+    { t: "O verbo dizer, contar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "ele" },
+      { k: "achar", fr: "voce" },
+      { k: "achar", fr: "eu" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "eles" },
+      { k: "padrao" },
+      { k: "frases", frs: ["m_diz", "m_resp"] },
+      { k: "quem", n: 5 },
+      { k: "forma", n: 5 }
+    ] },
+    { t: "Pedacinho -arü: de quem é", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-arü", cor: "#8A4FD8", regra: "-arü = de (o dono vem primeiro)", exReg: "Tupana → Tupana<b>arü</b> Ore: a palavra de Deus · Yeuwa → Yeuwa<b>arü</b> ore: a mensagem de Jeová. Em português o dono vem no fim; em Ticuna, no começo.",
+        ex: [["viva", "Tupanaarü"], ["fogo", "Yeuwaarü"], ["tesouro", "Tupanaarü"]] },
+      { k: "pedacinho", suf: "-arü", palavras: ["Tupana", "Yeuwa", "naane"] },
+      { k: "ouvir", fr: "viva" },
+      { k: "gemeas", frs: ["ele", "voce", "nos"] }
+    ] },
+    { t: "Pedacinho -tchiga: sobre o quê", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-tchiga", cor: "#B7860B", regra: "-tchiga = sobre (o assunto da conversa)", exReg: "ngẽma → ngẽma<b>tchiga</b>: sobre isso · ore → ore<b>tchiga</b>: sobre a mensagem · ta'acü → Ta'acü<b>tchiga</b>?: sobre o quê?",
+        ex: [["voce", "ngẽmatchiga"], ["pregar", "oretchiga"], ["oracoes", "Ta'acütchiga"]] },
+      { k: "pedacinho", suf: "-tchiga", palavras: ["ngẽma", "Yeuwa", "ta'acü"] },
+      { k: "ouvir", fr: "eles" },
+      { k: "ouvirimg", frs: ["vamosver", "ensina", "viva"] }
+    ] },
+    { t: "Falar da Bíblia", tipo: "MONTAR E CONVERSAR", min: 7, passos: [
+      { k: "montar", ideia: [["?"], ["txt", "Jesus"]], fr: "m_jesus", tarefa: "Pergunte quem é Jesus.", tiles: ["Teé", "niĩ", "ya", "Ngetchutchu?"], extra: ["Ta'acü", "quiu"] },
+      { k: "montar", ideia: [["?"], ["voce"]], fr: "m_acha", tarefa: "Pergunte o que a pessoa acha.", tiles: ["Ta'acü", "nagu", "curüĩnü?"], extra: ["niĩ", "tadaugü"] },
+      { k: "montar", ideia: [["?"], ["foto", "img/b0/tupanaaruore.jpg"], ["seta"]], fr: "m_diz", tarefa: "Pergunte o que a Bíblia diz sobre isso.", tiles: ["Ta'acü", "Tupanaarü", "Ore", "nüü̃", "niu", "ngẽmatchiga?"], extra: ["quiu", "Yeuwaarü"], dica: "Pergunta primeiro (Ta'acü), depois quem diz (Tupanaarü Ore), nüü̃ e o verbo; o assunto com -tchiga no fim." },
+      { k: "montar", ideia: [["nos"], ["foto", "img/b0/tupanaaruore.jpg"]], fr: "vamosver", tarefa: "Convide a pessoa: vamos ver na Bíblia!", tiles: ["Ngĩã", "nüü̃", "tadaugü!"], extra: ["niu", "Teé"] },
+      { k: "conversa", quem: "Morador", cena: "Na porta, com a Bíblia na mão.", obj: "fazer uma pergunta e mostrar a resposta na Bíblia.", abre: "cumprimente a pessoa.", falas: [
+        ["P", "Numaẽ! Guü̃ meü̃?", "Oi! Tudo bem?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Nhu'ma rü duü̃ü̃gümaã tideagü i Tupanaarü Oretchiga!", "Hoje estamos falando com as pessoas sobre a Palavra de Deus!"],
+        ["P", "Ta'acü nagu curüĩnü, nhuãcü Tupana tamaã nidea?", "O que você acha, como Deus fala com a gente?"],
+        ["M", "Tama nüü̃ tchacua'.", "Eu não sei."],
+        ["P", "Ta'acü Tupanaarü Ore nüü̃ niu ngẽmatchiga?", "O que a Bíblia diz sobre isso?"],
+        ["P", "Ngĩã nüü̃ tadaugü!", "Vamos ver!"],
+        ["M", "Tupana tchamaã nidea norü orewa.", "Deus fala comigo pela palavra dele."],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["m_jesus", "m_diz", "vamosver"] }
+    ] }
+  ]
+};
+
+window.NOVAS.despedir = {
+  n: "Despedir e voltar",
+  fr: {
+    m_obrigado: { tcn: "Moẽ i curü dea.", pt: "Obrigado pela conversa.", fonte: "A5" },
+    m_gostei: { tcn: "Tchoü̃ nameü̃ cumaã tchidea!", pt: "Gostei de conversar com você!", fonte: "A5" },
+    m_volto: { tcn: "To nguneü̃gu tchataegu tá.", pt: "Eu volto outro dia.", fonte: "MAN", foto: "img/b0/nguneu.jpg" },
+    m_qualdia: { tcn: "Cuca' rü ngeü̃rüüü̃ nguneü̃gu nameü̃?", pt: "Para você, qual dia é bom?", fonte: "A5" },
+    m_quando: { tcn: "Nhugu tá cutaegu i cupatawa?", pt: "Quando você volta para sua casa?", fonte: "MAN" },
+    m_ele: { tcn: "Nhugu tá nataegu?", pt: "Quando ele volta?", fonte: "MAN" },
+    m_mais: { tcn: "To nguneü̃gu tchataegu tá rü yeera ngẽmatchiga cumaã tchidea!", pt: "Outro dia eu volto e falo mais sobre isso com você!", fonte: "MAN" },
+    m_tchau: { tcn: "Cunamaã!", pt: "Tchau! (para uma pessoa; para várias: Penamaã!)", fonte: "A5" },
+    casa: { tcn: "Rü tá tchapataca' tchataegu.", pt: "Vou voltar para casa.", s: "lfb:28", foto: "img/b0/ipata.jpg" },
+    esau: { tcn: "Yemawena Etchaú rü napataca' nataegu.", pt: "Depois disso, Esaú voltou para a casa dele.", s: "lfb:13", foto: "img/b0/ipata.jpg" },
+    joao: { tcn: "Ngẽguma nataegugu Juã́ũtawa naũ.", pt: "Quando voltou, foi falar com João.", s: "lfb:74" },
+    depois: { tcn: "Rü ngẽmawena ta'acü nangupetüü̃?", pt: "E depois, o que aconteceu?", s: "lfb:1" },
+    depois2: { tcn: "Ta'acü nawena nangupetüü̃?", pt: "O que será que aconteceu depois?", s: "lfb:5" },
+    umdia: { tcn: "Wüi ga nguneü̃gu nüica yema nayema ga Ewa.", pt: "Um dia, Eva estava sozinha.", s: "lfb:3", foto: "img/b0/nguneu.jpg" },
+    todo: { tcn: "Cuma rü ta guü̃ i nguneü̃gu Yeuwaca' cuyumüẽü̃?", pt: "E você, também ora a Jeová todo dia?", s: "lfb:64" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "taegu", nome: "voltar", ordemCurta: "Lembre: quando (To nguneü̃gu) vem primeiro, o verbo depois e tá (vai) no fim.",
+    dica: `Começos: <b>tcha</b> eu · <b>cu</b> você · <b>na</b> ele · <b>ta</b> nós. Para dizer que <b>vai</b> acontecer, ponha <b>tá</b>: <span lang="tca">To nguneü̃gu <b>tchataegu</b> tá</span> = eu volto outro dia. Com <b>Ngẽguma</b> (quando), o verbo ganha -gu: <span lang="tca">Ngẽguma nataegu<b>gu</b></span> = quando ele voltou.`,
+    formas: [
+      { f: "tchataegu", pre: "tcha", quem: "eu", pt: "eu volto", fr: "casa" },
+      { f: "cutaegu", pre: "cu", quem: "voce", pt: "você volta", fr: "m_quando" },
+      { f: "nataegu", pre: "na", quem: "ele", pt: "ele volta", fr: "esau" }
+    ] },
+  licoes: [
+    { t: "Despedir e marcar a volta", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "No fim da conversa: agradeça, diga que gostou e combine a volta. Leia em voz alta e toque nas palavras para ver o que querem dizer." },
+      { k: "frases", frs: ["m_obrigado", "m_gostei", "m_volto", "m_qualdia"] },
+      { k: "ouvir", fr: "casa" },
+      { k: "frases", frs: ["m_mais", "m_tchau"] },
+      { k: "qualimg", n: 5, ws: ["nguneü̃", "pa'mama", "tchütacü", "ĩpata", "ngutaque'e", "amücü", "nhu'ma"] }
+    ] },
+    { t: "O verbo voltar", tipo: "UM VERBO", min: 6, passos: [
+      { k: "achar", fr: "casa" },
+      { k: "achar", fr: "esau" },
+      { k: "achar", fr: "joao" },
+      { k: "padrao" },
+      { k: "frases", frs: ["m_quando", "m_ele"] },
+      { k: "quem", n: 3 },
+      { k: "forma", n: 3 }
+    ] },
+    { t: "Pedacinho -gu: no dia, quando", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-gu", cor: "#00796B", regra: "-gu = no, em (no dia, na hora); e no verbo depois de Ngẽguma (quando)", exReg: "nguneü̃ → nguneü̃<b>gu</b>: no dia · To nguneü̃<b>gu</b> = outro dia · Ngẽguma nataegu<b>gu</b> = quando ele voltou",
+        ex: [["umdia", "nguneü̃gu"], ["todo", "nguneü̃gu"], ["joao", "nataegugu"]] },
+      { k: "pedacinho", suf: "-gu", palavras: ["nguneü̃", "yüü", "Yeuwa"] },
+      { k: "ouvir", fr: "umdia" },
+      { k: "gemeas", frs: ["casa", "esau", "m_quando"] }
+    ] },
+    { t: "Pedacinho -wena: depois", tipo: "PEDACINHO E OUVIDO", min: 5, passos: [
+      { k: "sufixo", suf: "-wena", cor: "#546E7A", regra: "-wena = depois (depois disso)", exReg: "ngẽma → ngẽma<b>wena</b>: depois disso · yema → Yema<b>wena</b>: depois daquilo (passado) · na → na<b>wena</b>: depois",
+        ex: [["depois", "ngẽmawena"], ["esau", "Yemawena"], ["depois2", "nawena"]] },
+      { k: "pedacinho", suf: "-wena", palavras: ["ngẽma", "yema", "ngutaque'e"] },
+      { k: "ouvir", fr: "depois" },
+      { k: "ouvirimg", frs: ["casa", "umdia"] }
+    ] },
+    { t: "Despedir e voltar", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["eu"], ["seta"], ["foto", "img/b0/nguneu.jpg"]], fr: "m_volto", tarefa: "Diga que você volta outro dia.", tiles: ["To", "nguneü̃gu", "tchataegu", "tá."], extra: ["cutaegu", "nguneü̃"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["foto", "img/b0/nguneu.jpg"]], fr: "m_qualdia", tarefa: "Pergunte qual dia é bom para a pessoa.", tiles: ["Cuca'", "rü", "ngeü̃rüüü̃", "nguneü̃gu", "nameü̃?"], extra: ["Nhugu", "tá"] },
+      { k: "montar", ideia: [["eu"], ["txt", "♥"], ["voce"]], fr: "m_gostei", tarefa: "Diga que gostou de conversar com a pessoa.", tiles: ["Tchoü̃", "nameü̃", "cumaã", "tchidea!"], extra: ["quidea", "Cunamaã!"] },
+      { k: "montar", ideia: [["eu"], ["seta"], ["voce"]], fr: "m_tchau", tarefa: "Dê tchau para uma pessoa.", tiles: ["Cunamaã!"], extra: ["Penamaã!", "Numaẽ!"] },
+      { k: "conversa", quem: "Morador", cena: "Fim da conversa na porta.", obj: "agradecer, combinar a volta e se despedir.", abre: "agradeça pela conversa.", falas: [
+        ["P", "Moẽ i curü dea.", "Obrigado pela conversa."],
+        ["P", "Tchoü̃ nameü̃ cumaã tchidea!", "Gostei de conversar com você!"],
+        ["P", "To nguneü̃gu tchataegu tá rü yeera ngẽmatchiga cumaã tchidea!", "Outro dia eu volto e falo mais sobre isso com você!"],
+        ["P", "Cuca' rü ngeü̃rüüü̃ nguneü̃gu nameü̃?", "Para você, qual dia é bom?"],
+        ["M", "Moẽtchi. Wenaguarü!", "Obrigado. Até a próxima!"],
+        ["P", "Cunamaã!", "Tchau!"]
+      ] },
+      { k: "levar", frs: ["m_volto", "m_qualdia", "m_gostei"] }
+    ] }
+  ]
+};
