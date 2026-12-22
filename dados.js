@@ -18,23 +18,46 @@ window.CURSO = {
     { id: "e1-2", titulo: "Puxar conversa", fonte: "pdf",
       itens: [
         { tcn: "Mémaré?", pt: "Tudo bem? (ao pé da letra: \"só bom?\")" },
+        { tcn: "Guü̃ meü̃?", pt: "Tudo bem?" },
+        { tcn: "Meü̃ cupé?", pt: "Dormiu bem?" },
         { tcn: "Marü cudue?", pt: "Já comeu? (de manhã)" },
         { tcn: "Ngetá cuũ?", pt: "Onde você está indo?" },
+        { tcn: "Ĩanewa cuũ?", pt: "Está indo para a cidade?" },
+        { tcn: "Quipá?", pt: "Está cansado?" },
         { tcn: "Naputchaü̃!", pt: "Está querendo chover!" },
-        { tcn: "Ta'acü niĩ i cuéga?", pt: "Qual é o seu nome?", fonte: "aula5" },
-        { tcn: "Ngetácü̃ãꞌ quiĩ?", pt: "De onde você é?", fonte: "aula5" },
-        { tcn: "Ngetá cupé?", pt: "Onde você mora?", fonte: "aula5" },
-        { tcn: "Nhure niĩ curü taunecü?", pt: "Quantos anos você tem?", fonte: "aula5" }
+        { tcn: "Pucü inangu!", pt: "A chuva chegou!" }
       ],
       quiz: [
-        { cena: "É de manhã e a pessoa está na porta. Pergunte se já comeu.", certo: 1 },
         { cena: "Você quer perguntar se está tudo bem.", certo: 0 },
-        { cena: "A pessoa está saindo de casa. Pergunte para onde vai.", certo: 2 },
-        { cena: "O céu está escuro. Comente o tempo.", certo: 3 },
-        { cena: "Você ainda não sabe o nome da pessoa.", certo: 4 },
-        { cena: "A pessoa fala diferente. Pergunte de onde ela é.", certo: 5 },
-        { cena: "Você quer voltar outro dia. Pergunte onde ela mora.", certo: 6 },
-        { cena: "Um jovem atende. Pergunte quantos anos ele tem.", certo: 7 }
+        { cena: "É cedo e a pessoa acabou de acordar. Pergunte se dormiu bem.", certo: 2 },
+        { cena: "É de manhã e a pessoa está na porta. Pergunte se já comeu.", certo: 3 },
+        { cena: "A pessoa está saindo de casa. Pergunte para onde vai.", certo: 4 },
+        { cena: "A pessoa está com a sacola, indo para a cidade.", certo: 5 },
+        { cena: "A pessoa voltou da roça suada.", certo: 6 },
+        { cena: "O céu está escuro. Comente o tempo.", certo: 7 },
+        { cena: "Começou a chover enquanto vocês conversam.", certo: 8 }
+      ] },
+    { id: "e1-5", titulo: "Conhecer a pessoa", fonte: "aula5",
+      intro: "Depois do oi: saber o nome, de onde a pessoa é e como está a família. Toque nas palavras para ver a tradução.",
+      itens: [
+        { tcn: "Ta'acü niĩ i cuéga?", pt: "Qual é o seu nome?" },
+        { tcn: "Tchauega rü…", pt: "Meu nome é…" },
+        { tcn: "Nameẽtchi cuü̃ tchacuá'!", pt: "Prazer em conhecer você!", fonte: "MAN" },
+        { tcn: "Ngetácü̃ãꞌ quiĩ?", pt: "De onde você é?" },
+        { tcn: "Ngetá cupé?", pt: "Onde você mora?" },
+        { tcn: "Nhure niĩ curü taunecü?", pt: "Quantos anos você tem?" },
+        { tcn: "Nhunhaü̃ cutanüü̃?", pt: "Como está sua família?", fonte: "MAN" },
+        { tcn: "Nhure cuacügü cuü̃ nangẽma?", pt: "Quantos filhos você tem?", fonte: "MAN" }
+      ],
+      quiz: [
+        { cena: "Você ainda não sabe o nome da pessoa.", certo: 0 },
+        { cena: "A pessoa perguntou o seu nome. Comece a resposta.", certo: 1 },
+        { cena: "Ela acabou de dizer o nome dela.", certo: 2 },
+        { cena: "A pessoa fala diferente. Pergunte de onde ela é.", certo: 3 },
+        { cena: "Você quer voltar outro dia. Pergunte onde ela mora.", certo: 4 },
+        { cena: "Um jovem atende. Pergunte quantos anos ele tem.", certo: 5 },
+        { cena: "Você já conhece a pessoa e quer saber da família dela.", certo: 6 },
+        { cena: "Tem crianças brincando no quintal.", certo: 7 }
       ] },
     { id: "e1-3", titulo: "Fazer perguntas sobre a Bíblia", fonte: "aula5",
       intro: "As palavras de pergunta vêm no começo da frase (por isso não levam rü). Toque nas palavras para ver a tradução.",
@@ -56,6 +79,48 @@ window.CURSO = {
         { cena: "Você quer saber a opinião da pessoa.", certo: 3 },
         { cena: "O assunto é quem governa o mundo.", certo: 2 },
         { cena: "A pessoa conta algo que ouviu. Pergunte se será verdade.", certo: 4 }
+      ] },
+    { id: "e1-6", titulo: "Mostrar a Bíblia", fonte: "MAN",
+      intro: "Frases para levar a conversa até a Bíblia. Toque nas palavras para ver a tradução.",
+      itens: [
+        { tcn: "Paatchica cumaã tchideatchaü̃!", pt: "Gostaria de falar com você rapidinho!" },
+        { tcn: "Nhu'ma rü duü̃ü̃gümaã tideagü i Tupanaarü Oretchiga!", pt: "Hoje estamos falando com as pessoas sobre a Palavra de Deus!" },
+        { tcn: "Cuna tchacatchaü̃:", pt: "Quero perguntar a você:" },
+        { tcn: "Cuü̃ nangẽma wüi Bíblia cupatawa?", pt: "Você tem uma Bíblia na sua casa?" },
+        { tcn: "Bíbliagu cuyaõ?", pt: "Você acredita na Bíblia?" },
+        { tcn: "Tupanaarü Ore nanangãü̃ torü cagü i maü̃tchiga.", pt: "A Bíblia responde nossas perguntas sobre a vida." },
+        { tcn: "Ngĩã nüü̃ tadaumatü…", pt: "Vamos ler o texto…" },
+        { tcn: "Nawa naugütaetchaü̃?", pt: "Você quer ler?" }
+      ],
+      quiz: [
+        { cena: "A pessoa parece ocupada. Peça para falar rapidinho.", certo: 0 },
+        { cena: "Diga o que vocês estão fazendo hoje.", certo: 1 },
+        { cena: "Você vai fazer uma pergunta.", certo: 2 },
+        { cena: "Você quer saber se ela tem Bíblia em casa.", certo: 3 },
+        { cena: "Você quer saber se ela confia na Bíblia.", certo: 4 },
+        { cena: "Conte por que a Bíblia é útil.", certo: 5 },
+        { cena: "Você abriu a Bíblia no texto.", certo: 6 },
+        { cena: "Ofereça para a pessoa ler o texto.", certo: 7 }
+      ] },
+    { id: "e1-7", titulo: "Despedir e marcar a volta", fonte: "MAN",
+      intro: "Para terminar bem e já deixar a volta combinada. Toque nas palavras para ver a tradução.",
+      itens: [
+        { tcn: "Moẽ i curü dea.", pt: "Obrigado pela conversa." },
+        { tcn: "Tchoü̃ nameü̃ cumaã tchidea!", pt: "Gostei de conversar com você!" },
+        { tcn: "To nguneü̃gu tchataegu tá.", pt: "Eu volto outro dia." },
+        { tcn: "Cuca' rü ngeü̃rüüü̃ nguneü̃gu nameü̃?", pt: "Para você, qual dia é bom?" },
+        { tcn: "Cuü̃ nangẽma Whatsapp?", pt: "Você tem WhatsApp?" },
+        { tcn: "Cuna tchau i torü Ngutaque'eca'.", pt: "Convido você para a nossa reunião." },
+        { tcn: "Cunamaã!", pt: "Tchau! (para uma pessoa; para várias: Penamaã!)" }
+      ],
+      quiz: [
+        { cena: "A conversa terminou. Agradeça.", certo: 0 },
+        { cena: "Diga que gostou de conversar.", certo: 1 },
+        { cena: "Diga que vai voltar outro dia.", certo: 2 },
+        { cena: "Pergunte qual dia é bom para ela.", certo: 3 },
+        { cena: "Você quer mandar um vídeo depois.", certo: 4 },
+        { cena: "Convide para a reunião.", certo: 5 },
+        { cena: "Você está indo embora.", certo: 6 }
       ] },
     { id: "e1-4", titulo: "Encenação: conversa na porta", fonte: "aula5", dialogo: [
         { quem: "P", tcn: "Numaẽ! Güü̃ meü̃ pa tchamücü? Ta'acü niĩ i cuéga?", pt: "Olá! Tudo bem, meu amigo? Qual é o seu nome?" },
