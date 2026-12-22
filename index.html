@@ -407,6 +407,7 @@ const CAMINHO = [
   { n: "Falar da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.biblia ? NOVAS.biblia.licoes.map((_, i) => ["nu", "biblia:" + i]) : [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]]) },
   { n: "Despedir e voltar", novo: 1, p: () => (window.NOVAS && NOVAS.despedir ? NOVAS.despedir.licoes.map((_, i) => ["nu", "despedir:" + i]) : [["l", "e1-7"], ["l", "e1-4"]]) },
   { n: "Ir e vir", novo: 1, p: () => (window.NOVAS && NOVAS.ir ? NOVAS.ir.licoes.map((_, i) => ["nu", "ir:" + i]) : []) },
+  { n: "Família", novo: 1, p: () => (window.NOVAS && NOVAS.familia ? NOVAS.familia.licoes.map((_, i) => ["nu", "familia:" + i]) : []) },
   { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
 ];
 const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);
@@ -1179,8 +1180,9 @@ const NVP = {
       ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === x.f ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca" style="font-size:20px">${esc(o)}</button>`).join("")}${msg(S.esc == null ? null : okk, "Isso! " + esc(x.pt), "Quase. Quem está destacado no desenho?")}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
   },
   sufixo: (U, L, p, S) => { // um pedacinho no fim da palavra, visto primeiro em frases reais
-    return { html: `<p class="sub" style="margin:0;font-size:15px">Agora um pedacinho que gruda no <b>fim</b> da palavra. Ouça e repare no final:</p>
-      ${p.ex.map(([k, forma]) => { const fr = nvFr(U, k), suf = p.suf.replace("-", ""); return `<div class="card" style="display:grid;gap:8px"><div lang="tca" style="font-size:17px;font-weight:600">${fr.tcn.split(/(\s+)/).map(t => t.replace(/[?.!,—]/g, "") === forma ? `<span style="white-space:nowrap">${esc(forma.slice(0, -suf.length))}<b style="color:${p.cor};background:${p.cor}22;border-radius:4px;padding:0 2px">${esc(suf)}</b>${esc(t.replace(/^—/, "").slice(forma.length))}</span>` : esc(t)).join("")}</div><div class="sub">${esc(fr.pt)}</div>${SOM(fr.tcn) ? `<button class="bb" data-nvs="${k}" style="justify-self:start">▶ Ouvir</button>` : ""}</div>`; }).join("")}
+    const ehPre = p.suf.endsWith("-"), mk = x => `<b style="color:${p.cor};background:${p.cor}22;border-radius:4px;padding:0 2px">${esc(x)}</b>`;
+    return { html: `<p class="sub" style="margin:0;font-size:15px">Agora um pedacinho que gruda no <b>${ehPre ? "começo" : "fim"}</b> da palavra. Ouça e repare no ${ehPre ? "começo" : "final"}:</p>
+      ${p.ex.map(([k, forma]) => { const fr = nvFr(U, k), suf = p.suf.replace("-", ""); return `<div class="card" style="display:grid;gap:8px"><div lang="tca" style="font-size:17px;font-weight:600">${fr.tcn.split(/(\s+)/).map(t => t.replace(/[?.!,—]/g, "") === forma ? `<span style="white-space:nowrap">${ehPre ? mk(forma.slice(0, suf.length)) + esc(forma.slice(suf.length)) : esc(forma.slice(0, -suf.length)) + mk(suf)}${esc(t.replace(/^—/, "").slice(forma.length))}</span>` : esc(t)).join("")}</div><div class="sub">${esc(fr.pt)}</div>${SOM(fr.tcn) ? `<button class="bb" data-nvs="${k}" style="justify-self:start">▶ Ouvir</button>` : ""}</div>`; }).join("")}
       ${S.reg ? `<div class="card" style="background:${p.cor}1A;border:none;display:grid;gap:4px"><b style="color:${p.cor}">${esc(p.regra)}</b><span class="sub" style="color:var(--ink)">${p.exReg}</span></div>` : `<button class="btn ghost" data-nvr2="1">O que o ${esc(p.suf)} faz?</button>`}`, ok: !!S.reg };
   },
   gemeas: (U, L, p, S) => { // ouvido: formas quase iguais do verbo, dentro da frase

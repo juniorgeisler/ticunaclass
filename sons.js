@@ -60,4 +60,12 @@ window.SONS = {"Yeuwa nanawa'e na namücü quiĩü̃.":["https://cfp2.jw-cdn.org
 "Nhu'ũtchi tama Moáanewa naũ ga Balaáü̃.":["https://cfp2.jw-cdn.org/a/8615e8/1/o/lfb_TCN_034.mp3",47.51,51.29],
 "Yemaca' Equítuanewa naũ ga Yeruboáü̃.":["https://cfp2.jw-cdn.org/a/80fd6c/1/o/lfb_TCN_054.mp3",103.24,106.75],
 "— Peca' nagutcha niĩ na Yerutcharéü̃wa peĩ.":["https://cfp2.jw-cdn.org/a/80fd6c/1/o/lfb_TCN_054.mp3",212.35,215.68],
-"Moü̃gu rü Tupanapatawa peĩ.":["https://cfp2.jw-cdn.org/a/d393e8/1/o/lfb_TCN_033.mp3",47.77,50.17]};
+"Moü̃gu rü Tupanapatawa peĩ.":["https://cfp2.jw-cdn.org/a/d393e8/1/o/lfb_TCN_033.mp3",47.77,50.17],
+"Namaü̃ü̃ ta e'na ya papa?":["https://cfp2.jw-cdn.org/a/7f59b0/2/o/lfb_TCN_020.mp3",208.48,210.6],
+"Pa Tchaune, Yeuwa tá niĩ nanangẽmaẽẽãü̃.":["https://cfp2.jw-cdn.org/a/d4287b5/3/o/lfb_TCN_015.mp3",95.07,99.34],
+"Pa Tchauacü, rü taãẽãcü íiũ!":["https://cfp2.jw-cdn.org/a/3f98b22/1/o/lfb_TCN_092.mp3",177.27,179.59],
+"— Cunatü rü tchamucüütchi niĩ.":["https://cfp2.jw-cdn.org/a/141325/1/o/lfb_TCN_050.mp3",161.62,164.16],
+"Cuene rü wena tá namaü̃.":["https://cfp2.jw-cdn.org/a/b5a8d44/1/o/lfb_TCN_099.mp3",81.08,82.95],
+"Notürü Yeuwa rü nüü̃ nadau ga norü tchieü̃gü.":["https://cfp2.jw-cdn.org/a/f175df/1/o/lfb_TCN_058.mp3",91.29,94.25],
+"Tchi guü̃guma Yeuwaga taĩnüegu, Yeuwa rü tüna nadau.":["https://cfp2.jw-cdn.org/a/689e52/1/o/lfb_TCN_056.mp3",180.01,184.4],
+"Rü tá nüü̃ pedau i ta'acü tá tchanaü, nhanagürü.":["https://cfp2.jw-cdn.org/a/d8642d8/1/o/lfb_TCN_059.mp3",85.87,89.71]};

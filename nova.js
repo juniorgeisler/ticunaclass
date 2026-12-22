@@ -582,3 +582,87 @@ window.NOVAS.ir = {
     ] }
   ]
 };
+
+window.NOVAS.familia = {
+  n: "Família",
+  fr: {
+    m_familia: { tcn: "Nhunhaü̃ cutanüü̃?", pt: "Como está sua família?", fonte: "MAN", foto: "img/b0/natanuu.jpg" },
+    m_mae: { tcn: "Cueca' naca.", pt: "Chama a sua mãe.", fonte: "MAN" },
+    m_pai: { tcn: "Cunatüca' naca.", pt: "Chama o seu pai.", fonte: "MAN" },
+    papa: { tcn: "Namaü̃ü̃ ta e'na ya papa?", pt: "Meu pai ainda está vivo?", s: "lfb:15" },
+    adao: { tcn: "Adáü̃ rü Ewa niĩ ga nüíraü̃ü̃ ga natanüü̃.", pt: "Adão e Eva foram a primeira família.", s: "lfb:2", foto: "img/b0/natanuu.jpg" },
+    tchaune: { tcn: "Pa Tchaune, Yeuwa tá niĩ nanangẽmaẽẽãü̃.", pt: "Meu filho, Jeová vai cuidar disso.", s: "lfb:11" },
+    tchauacu: { tcn: "Pa Tchauacü, rü taãẽãcü íiũ!", pt: "Minha filha, vá em paz!", s: "lfb:79" },
+    cunatu: { tcn: "— Cunatü rü tchamucüütchi niĩ.", pt: "Seu pai foi um grande amigo meu.", s: "lfb:42" },
+    cuene: { tcn: "Cuene rü wena tá namaü̃.", pt: "Seu irmão vai viver de novo.", s: "lfb:86" },
+    ele: { tcn: "Notürü Yeuwa rü nüü̃ nadau ga norü tchieü̃gü.", pt: "Mas Jeová via as maldades deles.", s: "lfb:49" },
+    cuida: { tcn: "Tchi guü̃guma Yeuwaga taĩnüegu, Yeuwa rü tüna nadau.", pt: "Se sempre obedecermos a Jeová, ele cuida de nós.", s: "lfb:47" },
+    voce: { tcn: "Teé cunawa'e wenaarü nüü̃ cudau ínarüdagu?", pt: "Quem você quer ver de novo quando os mortos voltarem à vida?", s: "lff:30" },
+    nos: { tcn: "Ngĩã nüü̃ tadaugü!", pt: "Vamos ver!", s: "lfb:1" },
+    voces: { tcn: "Rü tá nüü̃ pedau i ta'acü tá tchanaü, nhanagürü.", pt: "Vocês vão ver o que eu vou fazer, ele disse.", s: "lfb:50" },
+    convite: { tcn: "Cuna tchau i torü Ngutaque'eca'.", pt: "Convido você para a nossa reunião.", fonte: "MAN", foto: "img/b0/ngutaque.jpg" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "dau", nome: "ver, cuidar", ordemCurta: "Lembre: o que se vê (nüü̃) ou de quem se cuida (tüna, nüna) vem antes do verbo.",
+    dica: `Começos: <b>cu</b> você · <b>na</b> ele · <b>ta</b> nós · <b>pe</b> vocês. O mesmo verbo serve para <b>ver</b> e para <b>cuidar</b>: <span lang="tca"><b>nüü̃</b> nadau</span> = ele vê (isso); <span lang="tca"><b>tüna</b> nadau</span> = ele cuida de nós.`,
+    formas: [
+      { f: "cudau", pre: "cu", quem: "voce", pt: "você vê", fr: "voce" },
+      { f: "nadau", pre: "na", quem: "ele", pt: "ele vê, ele cuida", fr: "ele" },
+      { f: "tadaugü", pre: "ta", quem: "nos", pt: "nós vemos", fr: "nos" },
+      { f: "pedau", pre: "pe", quem: "voces", pt: "vocês veem", fr: "voces" }
+    ] },
+  licoes: [
+    { t: "Minha família", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Perguntar pela família abre muitas conversas. Leia em voz alta e toque nas palavras para ver o que querem dizer." },
+      { k: "frases", frs: ["m_familia", "m_mae", "m_pai"] },
+      { k: "ouvir", fr: "papa" },
+      { k: "ouvir", fr: "adao" },
+      { k: "qualimg", n: 5, ws: ["natanüü̃", "buü̃", "yatü", "nge", "ĩpata", "amücü"] }
+    ] },
+    { t: "Meu, seu, dele", tipo: "PEDACINHOS DO COMEÇO", min: 7, passos: [
+      { k: "sufixo", suf: "tchau-", cor: "#1F9D6B", regra: "tchau- = meu, minha", exReg: "ne (filho) → <b>Tchau</b>ne: meu filho · acü (filha) → <b>Tchau</b>acü: minha filha · natü (pai) → <b>Tchau</b>natü: meu pai",
+        ex: [["tchaune", "Tchaune"], ["tchauacu", "Tchauacü"]] },
+      { k: "sufixo", suf: "cu-", cor: "#1E6FD9", regra: "cu- = seu, sua (de você)", exReg: "natü (pai) → <b>Cu</b>natü: seu pai · ene (irmão) → <b>Cu</b>ene: seu irmão · tanüü̃ (família) → <b>cu</b>tanüü̃: sua família",
+        ex: [["cunatu", "Cunatü"], ["cuene", "Cuene"], ["m_familia", "cutanüü̃"]] },
+      { k: "sufixo", suf: "na-", cor: "#8A4FD8", regra: "na- = dele, dela", exReg: "tanüü̃ → <b>na</b>tanüü̃: a família dele · ne → <b>na</b>ne: o filho dele. Cuidado: natü (rio) parece com -natü (pai): Cunatü = seu pai.",
+        ex: [["adao", "natanüü̃"]] },
+      { k: "frases", frs: ["m_mae", "m_pai"] }
+    ] },
+    { t: "O verbo ver, cuidar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "ele" },
+      { k: "achar", fr: "cuida" },
+      { k: "achar", fr: "voce" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "voces" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Ouvir a família", tipo: "OUVIDO E VÍDEO", min: 6, passos: [
+      { k: "ouvir", fr: "cunatu" },
+      { k: "ouvir", fr: "cuene" },
+      { k: "trecho", v: "preocupa", i: 5, cena: "Na porta, perguntando pela família." },
+      { k: "gemeas", frs: ["ele", "voce", "nos"] },
+      { k: "ouvirimg", frs: ["adao", "m_familia"] }
+    ] },
+    { t: "Família", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["foto", "img/b0/natanuu.jpg"], ["voce"]], fr: "m_familia", tarefa: "Pergunte como está a família da pessoa.", tiles: ["Nhunhaü̃", "cutanüü̃?"], extra: ["natanüü̃", "Cunatü"] },
+      { k: "montar", ideia: [["seta"], ["txt", "👨"], ["voce"]], fr: "m_pai", tarefa: "Peça para a criança chamar o pai dela.", tiles: ["Cunatüca'", "naca."], extra: ["Cueca'", "natü"] },
+      { k: "montar", ideia: [["seta"], ["txt", "👩"], ["voce"]], fr: "m_mae", tarefa: "Peça para a criança chamar a mãe dela.", tiles: ["Cueca'", "naca."], extra: ["Cunatüca'", "nane"] },
+      { k: "montar", ideia: [["nos"], ["txt", "👀"]], fr: "nos", tarefa: "Diga: vamos ver!", tiles: ["Ngĩã", "nüü̃", "tadaugü!"], extra: ["cudau", "nadau"] },
+      { k: "conversa", quem: "Criança", cena: "Uma criança atende a porta.", obj: "pedir para chamar o pai e perguntar pela família.", abre: "cumprimente a criança.", falas: [
+        ["P", "Numaẽ!", "Oi!"],
+        ["M", "Numaẽ.", "Oi."],
+        ["P", "Cunatüca' naca.", "Chama o seu pai."],
+        ["M", "Ngü̃.", "Tá."],
+        ["P", "Numaẽ! Guü̃ meü̃?", "Oi! Tudo bem? (agora com o pai)"],
+        ["P", "Nhunhaü̃ cutanüü̃?", "Como está sua família?"],
+        ["P", "Cuna tchau i torü Ngutaque'eca'.", "Convido você para a nossa reunião."],
+        ["M", "Moẽtchi.", "Obrigado."],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["m_familia", "m_pai", "m_mae"] }
+    ] }
+  ]
+};
