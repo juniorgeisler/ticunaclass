@@ -409,7 +409,7 @@ const pendentes = u => C.unidades[u].falas.filter((f, i) => f.fonte === "confirm
 const primeiroPend = () => Object.keys(C.unidades).find(u => pendentes(u)) || "governo";
 function abaPregar() {
   const pend = Object.keys(C.unidades).reduce((n, u) => n + pendentes(u), 0);
-  const cardL = (l, eb) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-${l.dialogo ? "dl" : "l"}="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${eb} · ${P.feitas[l.id] ? "feita" : l.fonte === "pdf" ? "frases do seu PDF" : l.fonte === "aula5" ? "Aula 5" : "Aula 4"}</span></span>${icoNext}</button>`;
+  const cardL = (l, eb) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-${l.dialogo ? "dl" : "l"}="${l.id}"><span class="n">${P.feitas[l.id] ? "✓" : "•"}</span><span style="flex:1"><span style="display:block;font-weight:600">${esc(l.titulo)}</span><span class="sub">${eb} · ${P.feitas[l.id] ? "feita" : l.fonte === "pdf" ? "frases do seu PDF" : l.fonte === "MAN" ? "Manual de sobrevivência" : l.fonte === "aula5" ? "Aula 5" : "Aula 4"}</span></span>${icoNext}</button>`;
   const temas = C.temas.map((t, i) => {
     const feito = P.feitas["u:" + t.id];
     const foto = t.img ? `<img class="thumb" src="${t.img}" alt="">` : `<span class="n">${i + 1}</span>`;
@@ -638,7 +638,7 @@ function licao1() {
     const chaves = L.chaves ? `<div class="card" style="display:grid;gap:8px"><div class="lbl">PALAVRAS DE PERGUNTA</div><div class="tiles">${L.chaves.map((c, i) => `<button data-rev="c${i}" style="${V["c" + i] ? "background:#DBEAFE" : ""}">${esc(c.tcn)}${V["c" + i] ? " · " + esc(c.pt) : ""}</button>`).join("")}</div></div>` : "";
     corpo = `<p class="sub" style="font-size:15px;margin:0">${esc(intro)}</p>${chaves}` +
       L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}${cores(it.tcn, it.pt, "l" + i, it.gl)}${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}${barra({ tcn: it.tcn, pt: it.pt, fonte: it.fonte || L.fonte })}</div></div>`).join("") +
-      `<div>${selo(L.fonte)} <span class="sub">${L.fonte === "pdf" ? '"Frases para iniciar conversas"' : L.fonte === "aula5" ? "Pronomes interrogativos" : "O rü e o verbo SER"}</span></div>`;
+      `<div>${selo(L.fonte)} <span class="sub">${L.fonte === "pdf" ? '"Frases para iniciar conversas"' : L.fonte === "aula5" ? "Pronomes interrogativos" : L.fonte === "MAN" ? "Manual de sobrevivência" : "O rü e o verbo SER"}</span></div>`;
   } else {
     const q = L.quiz[passo - 1];
     if (!V.ops || V.opsK !== passo) {
