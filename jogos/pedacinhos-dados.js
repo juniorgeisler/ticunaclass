@@ -4,12 +4,13 @@
 // fonte: LIV = livros jw · MAN = Manual de sobrevivência · A5 = Aula 5 · REU = apostilas das reuniões
 // Nas frases, {xx} marca o pedacinho que o aluno encaixa.
 window.PEDACINHOS = {
-  ordem: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga", "-tchaü̃", "-gu", "-wena", "-gagu", "-cüã'", "-rüü̃", "-ruü̃", "-ãcü"],
+  ordem: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga", "-tchaü̃", "-gu", "-wena", "-gagu", "-cüã'", "-rüü̃", "-ruü̃", "-ãcü", "-mare", "-icatama", "-tama", "-etcha", "-yane"],
   // Grupos pelo que cada pedacinho ajuda a dizer; dentro de cada grupo, os mais usados nos livros primeiro.
   grupos: [
     { nome: "O básico", desc: "Onde, com quem, de quem, para quem, sobre o quê e vários", pecas: ["-gü", "-wa", "-maã", "-arü", "-ca'", "-tchiga"] },
     { nome: "Querer, quando e por quê", desc: "Pedir e oferecer, marcar o dia, contar o que veio depois e a causa", pecas: ["-tchaü̃", "-gu", "-wena", "-gagu"] },
-    { nome: "Gente e palavras novas", desc: "De onde a pessoa é, igual a quem, quem faz e o filhote", pecas: ["-cüã'", "-rüü̃", "-ruü̃", "-ãcü"] }
+    { nome: "Gente e palavras novas", desc: "De onde a pessoa é, igual a quem, quem faz e o filhote", pecas: ["-cüã'", "-rüü̃", "-ruü̃", "-ãcü"] },
+    { nome: "Só, mesmo, sempre e durante", desc: "Para ser exato: só isso, ele mesmo, sem parar, por quanto tempo", pecas: ["-mare", "-icatama", "-tama", "-etcha", "-yane"] }
   ],
   pecas: {
     "-gü": {
@@ -249,6 +250,80 @@ window.PEDACINHOS = {
         { tcn: "Tchau{gagu} niĩ i ngẽma.", pt: "A culpa é minha.", onde: "História da Bíblia", fonte: "LIV" },
         { tcn: "Ewa rü inangãü̃ ga ãtape{gagu} na yiĩü̃.", pt: "Eva jogou a culpa na cobra.", onde: "História da Bíblia", fonte: "LIV" }
       ]
+    },
+    "-mare": {
+      nome: "só", cor: "#689F38", fundo: "#EEF5E4", efeito: "badge", fx: "☝️", icone: "☝️",
+      sentido: "só, apenas, nada mais",
+      dica: "Diminui: deá (água) vira deámare (só água). Na pregação: Paatchica (paãtchimare) = rapidinho, só um pouco.",
+      encaixe: [
+        { base: "deá", foto: "img/b0/dea.jpg", pt0: "água", forma: "deámare", pt: "só água", fonte: "LIV" },
+        { base: "tchiĩ", emoji: "🙋", pt0: "eu sou", forma: "tchiĩmare", pt: "eu sou apenas", fonte: "LIV" },
+        { base: "duü̃ü̃gü", emoji: "👥", pt0: "pessoas", forma: "duü̃ü̃gümare", pt: "apenas pessoas (gente comum)", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Ngẽma pacü rü ipe{mare}.", pt: "Ela só está dormindo.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "— Pa Yeuwa, tchama rü wüi ngetü'ücü tchiĩ{mare}.", pt: "Jeová, eu sou apenas um jovem.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Toma rü perüü̃ duü̃ü̃gü{mare} tiĩgü.", pt: "Nós somos apenas homens (como vocês).", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-icatama": {
+      nome: "sozinho", cor: "#5C6BC0", fundo: "#E9EBF8", efeito: "badge", fx: "1️⃣", icone: "1️⃣",
+      sentido: "só, somente, sozinho (ninguém mais)",
+      dica: "Mais forte que -mare: é só esse e nenhum outro. Yeuwaü̃icatama = só a Jeová.",
+      encaixe: [
+        { base: "Yeuwaü̃", nome: true, pt0: "a Jeová", forma: "Yeuwaü̃icatama", pt: "só a Jeová", fonte: "LIV" },
+        { base: "tcha-", emoji: "🙋", pt0: "eu", forma: "tchaicatama", pt: "só eu", fonte: "LIV" },
+        { base: "cu-", emoji: "👉", pt0: "você", forma: "cuicatama", pt: "você sozinho", fonte: "LIV" },
+        { base: "duü̃ü̃gü", emoji: "👥", pt0: "pessoas", forma: "duü̃ü̃güicatama", pt: "só (aquelas) pessoas", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Name Yeuwaü̃{icatama} ticua'üü̃gü.", pt: "Só devemos adorar a Jeová.", onde: "Estudo", fonte: "LIV" },
+        { tcn: "— Rü düca, tama cu{icatama}.", pt: "Não, você não está sozinho.", onde: "Conversa", fonte: "LIV" },
+        { tcn: "Nüma rü Yeuwaü̃{icatama} nicua'üü̃.", pt: "Ele adorava só a Jeová.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-tama": {
+      nome: "mesmo", cor: "#8D6E63", fundo: "#F1EBE8", efeito: "badge", fx: "🎯", icone: "🎯",
+      sentido: "mesmo, próprio (aquele mesmo)",
+      dica: "Aponta exatamente aquele: ngẽmatama = isso mesmo, o mesmo. tchamatama = eu mesmo.",
+      encaixe: [
+        { base: "ngẽma", emoji: "👆", pt0: "isso", forma: "ngẽmatama", pt: "isso mesmo, o mesmo", fonte: "LIV" },
+        { base: "tchama", emoji: "🙋", pt0: "eu", forma: "tchamatama", pt: "eu mesmo", fonte: "LIV" },
+        { base: "Yeuwa", nome: true, pt0: "Jeová", forma: "Yeuwatama", pt: "o próprio Jeová", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Erü ngẽma{tama} niĩ ya Yeuwa nanamuü̃.", pt: "Pois foi isso mesmo o que Jeová tinha mandado.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Rü name togümaã peü i ngẽma{tama} penawa'e na pemaã naüü̃.", pt: "Tratem os outros do mesmo jeito que vocês querem ser tratados.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
+    },
+    "-etcha": {
+      nome: "sempre", cor: "#00897B", fundo: "#DDF2EF", efeito: "badge", fx: "🔁", icone: "🔁",
+      sentido: "sempre, sem parar, continuamente",
+      dica: "A ação que não para: napu (chove) vira napuetcha (chovia sem parar).",
+      encaixe: [
+        { base: "napu", emoji: "🌧️", pt0: "chove", forma: "napuetcha", pt: "chove sem parar", fonte: "LIV" },
+        { base: "naugütaegü", foto: "img/b0/tupanaaruore.jpg", pt0: "eles leem", forma: "naugütaegüetcha", pt: "leem sempre", fonte: "LIV" },
+        { base: "tchangema", emoji: "🧍", pt0: "eu estou", forma: "tchangemaetcha", pt: "eu estou sempre", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Rü guü̃gutáma peü̃tawa tchangema{etcha}.", pt: "Eu prometo que sempre estarei com vocês.", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Rü 40 ga nguneü̃ rü 40 ga tchütaü̃ napu{etcha}, yicama nangupetü.", pt: "Choveu por 40 dias e 40 noites, e depois parou.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Ta'acü ngetü'üü̃güü̃ rü paü̃güü̃ narüngü̃ẽẽ i Tupanaarü Orewa naugütaegü{etcha}?", pt: "O que ajudou esses jovens a não desistir de ler a Bíblia todo dia?", onde: "Estudo", fonte: "LIV" }
+      ]
+    },
+    "-yane": {
+      nome: "durante", cor: "#EF6C00", fundo: "#FDEBDC", efeito: "badge", fx: "⏳", icone: "⏳",
+      sentido: "durante, enquanto",
+      dica: "Dá o tempo que algo durou: taunecügüyane = durante anos. No verbo: naĩyane = enquanto iam.",
+      encaixe: [
+        { base: "taunecügü", emoji: "📆", pt0: "anos", forma: "taunecügüyane", pt: "durante anos", fonte: "LIV" },
+        { base: "nguneü̃gu", foto: "img/b0/nguneu.jpg", pt0: "no dia", forma: "nguneü̃guyane", pt: "durante dias", fonte: "LIV" },
+        { base: "naĩ", emoji: "🚶", pt0: "eles vão", forma: "naĩyane", pt: "enquanto iam", fonte: "LIV" }
+      ],
+      frases: [
+        { tcn: "Muũtchi taunecügü{yane} Iraétanüü̃ nioeẽgü.", pt: "Por muitos anos, os israelitas só se deram mal.", onde: "História da Bíblia", fonte: "LIV" },
+        { tcn: "Rü yeguma namagu naĩ{yane}, rü naca' nitaanetanü.", pt: "No caminho (enquanto iam), eles ficaram curados.", onde: "História da Bíblia", fonte: "LIV" }
+      ]
     }
   },
   // Raio-X: palavras longas dos livros para desmontar. partes = pedaços na ordem; o 1º é a raiz.
@@ -284,5 +359,5 @@ window.PEDACINHOS = {
   ],
   // A frase-chefe: 4 pedacinhos numa frase real que se usa na porta.
   chefe: { tcn: "Nhu'ma rü duü̃ü̃gümaã tideagü i Tupanaarü Oretchiga.", pt: "Hoje estamos falando com as pessoas sobre a Bíblia.", fonte: "MAN" },
-  pedacoPt: { "tchaü̃": "querer", "gu": "em", "wena": "depois", "gagu": "por causa", "cüã'": "de onde", "rüü̃": "igual a", "ruü̃": "quem faz", "ãcü": "filhote", "dea": "falar", "dau": "ver", "gü": "vários", "wa": "em, no, na", "maã": "com", "arü": "de", "tchiga": "sobre", "ca'": "para", "pata": "casa", "cu": "seu (você)" }
+  pedacoPt: { "mare": "só", "icatama": "só, sozinho", "tama": "mesmo", "etcha": "sempre", "yane": "durante", "tchaü̃": "querer", "gu": "em", "wena": "depois", "gagu": "por causa", "cüã'": "de onde", "rüü̃": "igual a", "ruü̃": "quem faz", "ãcü": "filhote", "dea": "falar", "dau": "ver", "gü": "vários", "wa": "em, no, na", "maã": "com", "arü": "de", "tchiga": "sobre", "ca'": "para", "pata": "casa", "cu": "seu (você)" }
 };
