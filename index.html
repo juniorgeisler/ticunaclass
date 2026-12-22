@@ -96,6 +96,23 @@ body.comfab .main{padding-bottom:84px}
 .mapa{display:grid;gap:10px}.mapa .card{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
 .mapa .num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:18px;flex:none}
 details.jeitos summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+/* caminho (tela inicial) */
+.cam{display:grid;gap:10px}
+.uni{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.uni.on{border:2px solid var(--blue);box-shadow:0 4px 14px rgba(0,80,143,.10)}
+.uni summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}
+.uni summary::-webkit-details-marker{display:none}
+.uni .un{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;flex:none;background:#E3E9F0;color:var(--ink)}
+.uni.on .un{background:var(--blue);color:#fff}.uni.ok .un{background:#DCF2E4;color:#047857}
+.passo{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:48px;border:none;background:none;border-top:1px solid var(--line);padding:8px 2px;font-size:15px;color:var(--ink)}
+.passo .pi{width:26px;height:26px;border-radius:13px;border:2px solid var(--line2);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.passo.ok .pi{background:#047857;border-color:#047857;color:#fff}.passo.ag .pi{border-color:var(--blue);background:var(--sky)}
+.passo.ag{font-weight:700}
+.agora{background:#fff;color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:10px}
+.agora .tipo{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--blue)}
+.pct{display:grid;gap:6px}.pct .bar5{background:rgba(255,255,255,.25);height:8px}.pct .bar5 i{background:var(--sun)}
+.lk{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.lk .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
 /* barra de baixo */
 .nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:4px 4px 10px;z-index:5}
 .nav button{flex:1;min-height:56px;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);font-size:11px;font-weight:600}
@@ -358,12 +375,12 @@ function seguidos() { let n = 0; const d = new Date(); for (;;) { const k = d.to
 /* ---------- ícones da barra ---------- */
 const NI = {
   i: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
-  p: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/>',
+  p: '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-.8 2.5 15.6-3.5.8z"/>',
   r: '<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3"/><path d="M20 5v13h-7"/>',
   j: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17.5 13.5h.01"/>',
   e: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
 };
-const nav = aba => `<nav class="nav" aria-label="Seções">${[["i","Início"],["p","Pregar"],["r","Reuniões"],["j","Jogos"],["e","Perfil"]].map(([k, n]) => `<button data-aba="${k}" ${aba === k ? 'aria-current="page"' : ""}><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k]}</svg></span>${n}</button>`).join("")}</nav>`;
+const nav = aba => `<nav class="nav" aria-label="Seções">${[["i","Curso"],["p","Biblioteca"],["r","Reuniões"],["j","Jogos"],["e","Perfil"]].map(([k, n]) => `<button data-aba="${k}" ${aba === k ? 'aria-current="page"' : ""}><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k]}</svg></span>${n}</button>`).join("")}</nav>`;
 
 /* ---------- telas da barra ---------- */
 function semanaAtual() {
@@ -377,37 +394,75 @@ function pctDoc(d) { const n = d.blocks.length; return n ? Math.round(100 * d.bl
 const NOMEDOC = { apostila: "APOSTILA · VIDA E MINISTÉRIO", sentinela: "A SENTINELA · ESTUDO" };
 
 const lvF = bk => ((window.LIVROS || {})[bk] || []).filter(u => P.feitas[bk + ":" + u.n]).length;
+/* ---------- o caminho: uma sequência só, organizada por situação ---------- */
+const CAMINHO = [
+  { n: "Cumprimentar", p: [["b0", "b0-1"], ["l", "e1-1"], ["b0", "b0-2"]] },
+  { n: "Puxar conversa", p: [["l", "e1-2"], ["b0", "b0-6"], ["b0", "b0-3"], ["b0", "b0-4"]] },
+  { n: "Conhecer a pessoa", p: [["l", "e1-5"], ["l", "g-ser"], ["b0", "b0-7"], ["b0", "b0-5"], ["b0", "b0-8"]] },
+  { n: "Falar da Bíblia", p: [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]] },
+  { n: "Despedir e voltar", p: [["l", "e1-7"], ["l", "e1-4"]] },
+  { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
+];
+const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);
+function camInfo([k, id]) {
+  if (k === "b0") { const L = b0(id) || {}; const n = (L.itens || []).length; return { t: L.titulo, tipo: "PALAVRAS COM IMAGEM", o: n + " palavras e um jogo", min: 5, ok: !!P.feitas[id] }; }
+  if (k === "l") { const L = lic(id) || {}; const g = C.gram.includes(L); return { t: L.titulo, tipo: L.dialogo ? "CONVERSA" : g ? "COMO A LÍNGUA FUNCIONA" : "FRASES PARA USAR", o: L.dialogo ? "Você faz a sua parte na conversa" : (L.itens || []).length + " frases e um exercício", min: L.dialogo ? 6 : 8, ok: !!P.feitas[id] }; }
+  const t = C.temas.find(x => x.id === id) || {}; return { t: t.nome, tipo: "CONVERSA COM VÍDEO", o: "Vídeo em Ticuna em 6 passos", min: 25, ok: !!P.feitas["u:" + id], img: t.img };
+}
+function camTodos() { const r = []; CAMINHO.forEach((U, ui) => camPassos(U).forEach((p, pi) => r.push({ ui, pi, p, ...camInfo(p) }))); return r; }
+const camAttr = (p, ui, pi) => `data-cam="${ui}:${pi}"`;
+function abrirCam(ui, pi) {
+  const [k, id] = camPassos(CAMINHO[ui])[pi], volta = { tela: "home", aba: "i" };
+  if (k === "b0") { ir({ tela: "bloco0", b: id, volta, cam: 1 }); return; }
+  if (k === "l") { const L = lic(id); if (L.dialogo) abrir({ tela: "dialogo", l: id, k: 0, volta }); else abrir({ tela: "licao1", l: id, passo: 0, volta }); return; }
+  abrir({ tela: "unidade", u: id, parte: 0, volta });
+}
+function b0eb(L, x) { const ui = V.cam ? CAMINHO.findIndex(U => camPassos(U).some(p => p[1] === L.id)) : -1; return (ui >= 0 ? "UNIDADE " + (ui + 1) + " · " + CAMINHO[ui].n.toUpperCase() : "BLOCO 0 · " + L.titulo.toUpperCase()) + (x ? " · " + x : ""); }
 function abaInicio() {
   const nome = (window.__auth && window.__auth.user && (window.__auth.user.displayName || "").split(" ")[0]) || "";
-  const u = P.ult, sem = semanaAtual(), B0 = (window.FASE1 || {}).bloco0 || [];
-  const e1 = C.etapa1.filter(l => P.feitas[l.id]).length, g = C.gram.filter(l => P.feitas[l.id]).length;
-  const feitos = C.temas.filter(t => P.feitas["u:" + t.id]).length, b0f = B0.filter(l => P.feitas[l.id]).length;
-  const prox0 = B0.find(l => !P.feitas[l.id]);
-  const nRev = Object.values(P.srs || {}).filter(r => r.d <= hoje()).length;
-  const cont = u ? `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">CONTINUAR DE ONDE PAROU</div><div style="font-size:18px;font-weight:700">${esc(u.titulo)}</div><button class="btn sun" style="justify-self:start" data-cont="1">Continuar</button></div>`
-    : `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">COMECE POR AQUI</div><div style="font-size:18px;font-weight:700">Bloco 0 · ${esc(prox0 ? prox0.titulo : "")}</div><button class="btn sun" style="justify-self:start" ${prox0 ? `data-b0="${prox0.id}"` : 'data-l="e1-1"'}>Começar</button></div>`;
-  const blocos = [
-    ["0", "Sons e primeiras palavras", `${b0f} de ${B0.length} lições · com imagens`, B0.length ? b0f / B0.length : 0, 'data-go2="b0lista"', "#FFF0D9", "#8F5601"],
-    ["1", "Puxar conversa na porta", `Etapa 1: ${e1} de ${C.etapa1.length} · gramática: ${g} de ${C.gram.length}`, (e1 + g) / (C.etapa1.length + C.gram.length), 'data-aba="p"', "#DDEFFF", "#00508F"],
-    ["2", "As 10 conversas", `${feitos} de ${C.temas.length} com vídeo`, feitos / C.temas.length, 'data-aba="p"', "#DDEFFF", "#00508F"],
-    ["3", "Seja Feliz para Sempre", `${lvF("lff")} de ${(window.LIVROS || { lff: [] }).lff.length} lições · com áudio`, lvF("lff") / Math.max(1, (window.LIVROS || { lff: [] }).lff.length), 'data-lvb="lff"', "#E3F5EA", "#047857"],
-    ["4", "Histórias da Bíblia", `${lvF("lfb")} de ${(window.LIVROS || { lfb: [] }).lfb.length} histórias · com áudio`, lvF("lfb") / Math.max(1, (window.LIVROS || { lfb: [] }).lfb.length), 'data-lvb="lfb"', "#E3F5EA", "#047857"]];
-  return `<div class="hero"><div class="row" style="justify-content:space-between"><div><div style="font-size:14px;opacity:.85">Numae${nome ? ", " + esc(nome) : ""}!</div><h1 style="font-size:26px">Aprender pregando</h1></div><div class="streak"><b style="font-family:'Space Grotesk';font-size:20px;display:block">${seguidos()}</b><span style="font-size:10px;font-weight:700">DIAS</span></div></div>${cont}</div>
+  const todos = camTodos(), feitos = todos.filter(x => x.ok).length, pc = Math.round(100 * feitos / todos.length);
+  const ag = todos.find(x => !x.ok), nRev = Object.values(P.srs || {}).filter(r => r.d <= hoje()).length;
+  const nPal = Object.keys(P.srs || {}).length, nLem = Object.values(P.srs || {}).filter(r => r.b >= 2).length;
+  const nMin = Object.values(P.dias || {}).reduce((a, b) => a + b, 0);
+  const agora = ag ? `<div class="agora"><div class="tipo">AGORA · UNIDADE ${ag.ui + 1}: ${esc(CAMINHO[ag.ui].n.toUpperCase())}</div>
+      <div style="font-family:'Space Grotesk';font-size:22px;font-weight:700;line-height:1.2">${esc(ag.t)}</div>
+      <div class="sub" style="font-size:14px">${esc(ag.tipo.charAt(0) + ag.tipo.slice(1).toLowerCase())} · ${esc(ag.o)} · uns ${ag.min} min</div>
+      <button class="btn sun" ${camAttr(ag.p, ag.ui, ag.pi)} style="font-size:17px">${feitos ? "Continuar" : "Começar"}</button></div>`
+    : `<div class="agora"><div class="tipo">CAMINHO COMPLETO</div><div style="font-size:18px;font-weight:700">Você terminou todas as lições que existem hoje.</div><div class="sub">Agora vale revisar e ler na Biblioteca. Novas unidades aparecem aqui.</div></div>`;
+  const uni = CAMINHO.map((U, ui) => {
+    const ps = todos.filter(x => x.ui === ui), ok = ps.filter(x => x.ok).length, on = ag && ag.ui === ui, tudo = ok === ps.length;
+    return `<details class="uni${on ? " on" : tudo ? " ok" : ""}" ${on ? "open" : ""}><summary><span class="un">${tudo ? "✓" : ui + 1}</span><span style="flex:1;display:grid;gap:2px"><b style="font-size:16px">${esc(U.n)}</b><span class="sub">${ok} de ${ps.length} lições${on ? " · você está aqui" : ""}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      ${ps.map(x => `<button class="passo${x.ok ? " ok" : ag === x ? " ag" : ""}" ${camAttr(x.p, ui, x.pi)}><span class="pi">${x.ok ? "✓" : ""}</span><span style="flex:1;display:grid"><span>${esc(x.t)}</span><span class="sub" style="font-weight:400">${esc(x.tipo.charAt(0) + x.tipo.slice(1).toLowerCase())} · ${x.min} min</span></span></button>`).join("")}</details>`;
+  }).join("");
+  return `<div class="hero"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div style="font-size:14px;opacity:.85">Numae${nome ? ", " + esc(nome) : ""}!</div><h1 style="font-size:24px">Curso de Ticuna</h1></div><div class="streak"><b style="font-family:'Space Grotesk';font-size:20px;display:block">${seguidos()}</b><span style="font-size:10px;font-weight:700">DIAS</span></div></div>
+    <div class="pct"><div class="row" style="justify-content:space-between;font-size:14px;font-weight:600"><span>${pc}% do curso</span><span style="opacity:.85">${feitos} de ${todos.length} lições</span></div><div class="bar5"><i style="width:${Math.max(pc, 2)}%"></i></div></div>
+    ${feitos || nMin ? `<div style="font-size:13px;opacity:.9">Você praticou ${nMin >= 60 ? Math.floor(nMin / 60) + " h " + (nMin % 60) + " min" : nMin + " min"}${nLem ? ` · ${nLem} ${nLem === 1 ? "palavra lembrada" : "palavras lembradas"} em dias diferentes` : ""}</div>` : ""}
+    ${agora}</div>
   <div class="main">${window.__loginInfo || ""}
-  <div class="eyebrow">HOJE</div>
-  <div class="grid2" style="gap:10px"><button data-go2="revdia" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600;${nRev ? "border-color:var(--sun)" : ""}"><span style="font-weight:700;font-size:15px">Revisão do dia</span><span class="sub">${nRev ? nRev + " para revisar" : "tudo em dia"}</span></button>
-  <button data-cart="" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Carteira</span><span class="sub">pronomes, tabelas e frases prontas</span></button>
-  <button data-aba="r" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Reunião da semana</span><span class="sub">${sem ? esc(sem.docs[0].title || sem.label) : "Apostila e Sentinela"}</span></button>
-  <button data-jogo="forca" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Jogo do dia</span><span class="sub">Forca com palavras dos vídeos</span></button></div>
-  <div class="eyebrow" style="margin-top:6px">MAPA DO CURSO</div><div class="mapa">
-  ${blocos.map(([n, t, sub, pc, at, f, c]) => `<${at ? "button" : "div"} class="card" ${at} style="${at ? "" : "opacity:.7"}"><span class="num" style="background:${f};color:${c}">${n}</span><span style="flex:1;display:grid;gap:4px"><b>${t}</b><span class="sub">${esc(sub)}</span>${at ? `<span class="bar5"><i style="width:${Math.round(pc * 100)}%;background:${c}"></i></span>` : ""}</span>${at ? icoNext : ""}</${at ? "button" : "div"}>`).join("")}</div>
-  <details class="jeitos card"><summary>Outros jeitos de estudar</summary><div style="display:grid;gap:8px;padding-top:6px">
-    <button class="btn ghost" data-aba="p">Pelos vídeos de pregação</button>
-    <button class="btn ghost" data-cart="frases">Vou pregar amanhã: frases prontas</button>
-    <button class="btn ghost" data-go2="b0lista">Só vocabulário com imagens</button>
-    <button class="btn ghost" data-go2="assunto">Pelo assunto</button>
-    <button class="btn ghost" data-lvb="lfb">Pelos livros: Histórias da Bíblia</button>
-    <button class="btn ghost" data-lvb="lff">Pelos livros: Seja Feliz para Sempre</button></div></details>
+  ${nRev ? `<button class="card lk" data-go2="revdia" style="border:2px solid var(--sun)"><span class="ic" style="background:var(--warnbg)">↻</span><span style="flex:1;display:grid;gap:2px"><b>Revisão do dia</b><span class="sub">${nRev} ${nRev === 1 ? "palavra ou frase" : "palavras e frases"} para lembrar · 3 min</span></span>${icoNext}</button>` : nPal ? `<div class="sub" style="text-align:center">Revisão em dia: ${nPal} palavras e frases guardadas para revisar nos próximos dias.</div>` : ""}
+  <div class="row" style="justify-content:space-between;margin-top:4px"><div class="eyebrow">O CAMINHO</div><span class="sub">${CAMINHO.length} unidades</span></div>
+  <p class="sub" style="margin:-4px 0 0">Siga na ordem. Se você já sabe um pouco de Ticuna, pode abrir qualquer lição.</p>
+  <div class="cam">${uni}</div>
+  <p class="sub" style="text-align:center;margin:6px 0 0">Vídeos, livros com áudio, Carteira e mais estão na <button data-aba="p" style="border:none;background:none;color:var(--blue);font-weight:700;padding:0;font-size:inherit">Biblioteca</button>.</p>
+  </div>`;
+}
+
+function abaBiblioteca() {
+  const L = window.LIVROS || { lff: [], lfb: [] }, B0 = (window.FASE1 || {}).bloco0 || [];
+  const it = (at, ic, bg, t, sub) => `<button class="card lk" ${at}><span class="ic" style="background:${bg}">${ic}</span><span style="flex:1;display:grid;gap:2px"><b>${t}</b><span class="sub">${sub}</span></span>${icoNext}</button>`;
+  return `<div class="top" style="padding-top:22px"><div><div class="eyebrow">BIBLIOTECA</div><h1>Para consultar e praticar</h1></div></div><div class="main">
+  <p class="sub" style="margin:0">O curso fica na aba Curso. Aqui está o material para usar quando quiser.</p>
+  <div class="eyebrow">CONSULTAR</div>
+  ${it('data-cart=""', "▤", "#FFF0D9", "Carteira", "Pronomes, tabelas e frases prontas por situação")}
+  ${it('data-go2="assunto"', "⌕", "#DDEFFF", "Pelo assunto", "Ache frases dos livros sobre um tema")}
+  ${it('data-cart="frases"', "✎", "#DDEFFF", "Vou pregar amanhã", "Frases prontas para a porta")}
+  <div class="eyebrow" style="margin-top:4px">OUVIR E LER</div>
+  ${it('data-lvb="lff"', "♪", "#E3F5EA", "Seja Feliz para Sempre", `${lvF("lff")} de ${L.lff.length} lições · com áudio`)}
+  ${it('data-lvb="lfb"', "♪", "#E3F5EA", "Histórias da Bíblia", `${lvF("lfb")} de ${L.lfb.length} histórias · com áudio`)}
+  ${it('data-go2="pregar"', "▶", "#DDEFFF", "Vídeos de pregação", `${C.temas.filter(t => P.feitas["u:" + t.id]).length} de ${C.temas.length} conversas · e frases para conferir`)}
+  <div class="eyebrow" style="margin-top:4px">PALAVRAS</div>
+  ${it('data-go2="b0lista"', "◐", "#FFF0D9", "Vocabulário com imagens", `${B0.reduce((n, l) => n + (l.itens || []).length, 0)} palavras em ${B0.length} temas`)}
+  ${it('data-go2="caderno"', "★", "#FFF0D9", "Meu caderno", `${Object.keys(P.fav).length} favoritas · ${P.rep.length} erros reportados`)}
   </div>`;
 }
 
@@ -422,7 +477,7 @@ function abaPregar() {
     if (t.pronto) return `<button class="card tema${feito ? " done" : " on"}" data-u="${t.id}">${foto}<span style="flex:1"><span style="display:block;font-weight:700">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · ${feito ? "feito" : "abrir"}${pendentes(t.id) ? " · " + pendentes(t.id) + " para conferir" : ""}</span></span>${icoNext}</button>`;
     return `<div class="card tema" style="opacity:.75">${foto}<span style="flex:1"><span style="display:block;font-weight:600">${i + 1}. ${esc(t.nome)}</span><span class="sub">${esc(t.textos)} · em preparação</span></span></div>`;
   }).join("");
-  return top("PREGAR", "Pregação com vídeos").replace('data-act="voltar"', 'data-aba="i"') + `<div class="main">
+  return top("BIBLIOTECA", "Vídeos de pregação") + `<div class="main">
     ${pend ? `<button class="banner" data-go="conferir" data-cu="${primeiroPend()}" style="border:none;text-align:left;font-weight:600;display:flex;justify-content:space-between;align-items:center">${pend} frases para você conferir ouvindo ${icoNext}</button>` : ""}
     <div class="eyebrow">ETAPA 1 · CHEGAR E PUXAR CONVERSA</div>${C.etapa1.map(l => cardL(l, "Etapa 1")).join("")}
     <div class="eyebrow" style="margin-top:4px">ETAPA 2 · AS 10 CONVERSAS</div>${temas}
@@ -625,13 +680,13 @@ function abaPerfil() {
   <div class="card" style="display:grid;gap:12px"><b>Por bloco</b>${bloco("Etapa 1 na porta", `${e1} de ${C.etapa1.length}`, e1 / C.etapa1.length, "#00508F")}${bloco("As 10 conversas", `${cv} de ${C.temas.length}`, cv / C.temas.length, "#00508F")}${bloco("Gramática", `${g} de ${C.gram.length}`, g / C.gram.length, "#047857")}${bloco("Reuniões", `${semLidas} semanas lidas`, Math.min(1, semLidas / 4), "#8F5601")}</div>
   <div class="card" style="display:grid;gap:10px"><b>Palavras para reforçar</b>${fracas.length ? `<div class="tiles">${fracas.map(w => `<span class="chip" style="background:var(--warnbg);color:var(--onsun)">${esc(w)}</span>`).join("")}</div><button class="btn sun" data-jogo="memoria">Treinar com o jogo da memória</button>` : `<p class="sub" style="margin:0">As palavras que você errar nos jogos e lições aparecem aqui.</p>`}</div>
   <div class="card" style="display:grid;gap:10px"><b>Conquistas</b>${conq.map(([n, s, ok]) => `<div class="row" style="gap:12px;opacity:${ok ? 1 : .5}"><span style="width:36px;height:36px;border-radius:18px;background:${ok ? "var(--sun)" : "var(--okbg)"};display:grid;place-items:center;font-weight:700">${ok ? "✓" : "·"}</span><div><div style="font-weight:600;font-size:14px">${n}</div><div class="sub">${s}</div></div></div>`).join("")}</div>
-  <button class="card tema" data-go2="caderno"><span class="n">★</span><span style="flex:1"><span style="display:block;font-weight:700">Meu caderno</span><span class="sub">${Object.keys(P.fav).length} favoritas · ${Object.keys(P.mem).length} gravadas · ${P.rep.length} erros reportados</span></span>${icoNext}</button>
+  <button class="card tema" data-go2="caderno"><span class="n">★</span><span style="flex:1"><span style="display:block;font-weight:700">Meu caderno</span><span class="sub">${Object.keys(P.fav).length} favoritas · ${P.rep.length} erros reportados</span></span>${icoNext}</button>
   <div class="card" style="display:grid;gap:8px"><b>Arquivo</b><p class="sub" style="margin:0">A Trilha antiga continua aqui, com o progresso salvo neste aparelho.</p><a class="btn ghost" href="trilha/" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">Abrir a Trilha antiga</a></div></div>`;
 }
 
 function home() {
   const aba = V.aba || "i";
-  const T = { i: abaInicio, p: abaPregar, r: abaReunioes, j: abaJogos, e: abaPerfil }[aba] || abaInicio;
+  const T = { i: abaInicio, p: abaBiblioteca, r: abaReunioes, j: abaJogos, e: abaPerfil }[aba] || abaInicio;
   return `<div style="flex:1">${T()}</div>${nav(aba)}`;
 }
 
@@ -967,7 +1022,7 @@ function b0licao() {
   L.itens.forEach(it => ENS[chave(it.tcn)] = 1);
   if (!S.f || S.f === "ver") {
     const i = S.i || 0, it = L.itens[i];
-    return top("BLOCO 0 · " + L.titulo.toUpperCase(), `Palavra ${i + 1} de ${N}`) + `<div class="main"><div class="bar5"><i style="width:${Math.round(100 * i / N)}%"></i></div>
+    return top(b0eb(L), `Palavra ${i + 1} de ${N}`) + `<div class="main"><div class="bar5"><i style="width:${Math.round(100 * i / N)}%"></i></div>
       ${i === 0 && L.nota ? `<div class="banner" style="background:var(--okbg);color:var(--ink)">${esc(L.nota)}</div>` : ""}
       <div class="card vcard">${imgDe(it, 96)}<div lang="tca" class="vw">${esc(it.tcn)}</div>
       <button class="reveal${S.r ? " shown" : ""}" data-sv="r">${S.r ? esc(it.pt) : "toque para ver em português"}</button>
@@ -977,11 +1032,11 @@ function b0licao() {
   }
   // jogo: imagem → escolher a palavra em Ticuna (sem português)
   if (!S.q) { S.q = shuf(L.itens.map((_, i) => i)); S.pts = 0; }
-  if (!S.q.length) return top("BLOCO 0 · " + L.titulo.toUpperCase(), "Pronto!") + `<div class="main"><div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">${S.pts} de ${N} de primeira!</div><p class="sub" style="margin:0">Essas palavras entram na sua revisão do dia.</p></div></div><div class="foot"><button class="btn sun" data-b0a="fim">Concluir</button></div>`;
+  if (!S.q.length) return top(b0eb(L), "Pronto!") + `<div class="main"><div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">${S.pts} de ${N} de primeira!</div><p class="sub" style="margin:0">Essas palavras entram na sua revisão do dia.</p></div></div><div class="foot"><button class="btn sun" data-b0a="fim">Concluir</button></div>`;
   const i = S.q[0], it = L.itens[i];
   if (!S.ops || S.opsI !== S.n) { S.opsI = S.n; S.esc = null; S.ops = shuf([i, ...shuf(L.itens.map((_, j) => j).filter(j => j !== i)).slice(0, 3)]); }
   const ok = S.esc == null ? null : S.esc === i;
-  return top("BLOCO 0 · JOGO", "Qual é a palavra?", `<span class="eyebrow">faltam ${S.q.length}</span>`) + `<div class="main"><div class="card vcard">${imgDe(it, 110)}</div>
+  return top(b0eb(L, "JOGO"), "Qual é a palavra?", `<span class="eyebrow">faltam ${S.q.length}</span>`) + `<div class="main"><div class="card vcard">${imgDe(it, 110)}</div>
     ${S.ops.map(j => `<button lang="tca" class="opt${S.esc === j ? (j === i ? " ok" : " no") : ""}" data-b0o="${j}">${esc(L.itens[j].tcn)}</button>`).join("")}
     ${msg(ok, "Isso! Diga em voz alta: " + esc(it.tcn), "Não é essa. Ela volta no fim.")}</div>
     <div class="foot"><button class="btn sun" data-b0a="proxJ" ${travado(ok)}>Próxima</button></div>`;
@@ -994,7 +1049,7 @@ function cliqueB0(d) {
   if (a === "prox") { if ((S.i || 0) + 1 < L.itens.length) { S.i = (S.i || 0) + 1; S.r = false; } else S.f = "jogo"; }
   else if (a === "ant") { S.i = Math.max(0, (S.i || 0) - 1); S.r = false; }
   else if (a === "proxJ") { S.q.shift(); S.n = (S.n || 0) + 1; S.err = 0; }
-  else if (a === "fim") { L.itens.forEach(ensinar); P.feitas[L.id] = 1; const nx = F1.bloco0.find(l => !P.feitas[l.id]); if (P.ult && P.ult.o && P.ult.o.tela === "bloco0") P.ult = nx ? { titulo: "Bloco 0 · " + nx.titulo, o: { tela: "bloco0", b: nx.id, volta: P.ult.o.volta } } : null; save(); ir({ tela: "b0lista", volta: { tela: "home", aba: "i" } }); return "done"; }
+  else if (a === "fim") { L.itens.forEach(ensinar); P.feitas[L.id] = 1; const nx = F1.bloco0.find(l => !P.feitas[l.id]); if (P.ult && P.ult.o && P.ult.o.tela === "bloco0") P.ult = nx ? { titulo: "Bloco 0 · " + nx.titulo, o: { tela: "bloco0", b: nx.id, volta: P.ult.o.volta } } : null; save(); ir(V.cam ? V.volta : { tela: "b0lista", volta: { tela: "home", aba: "i" } }); return "done"; }
   scrollTo(0, 0); return true;
 }
 
@@ -1175,7 +1230,8 @@ function caderno() {
 }
 
 function desenhar() {
-  const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor, carteira, caderno, revdia, b0lista, bloco0: b0licao, livlista, livro, assunto }[V.tela] || home;
+  const pregar = () => abaPregar();
+  const T = { home, pregar, licao1, dialogo, unidade, revisao, conferir, jogo, leitor, carteira, caderno, revdia, b0lista, bloco0: b0licao, livlista, livro, assunto }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
   for (const k in REG) delete REG[k];
   $app.innerHTML = T();
@@ -1207,6 +1263,7 @@ $app.addEventListener("click", e => {
   if (d.lvgo) { const [bk, n] = d.lvgo.split(":"); ir({ tela: "livro", bk, n: +n, volta: V }); return; }
   if (d.lvb) { ir({ tela: "livlista", bk: d.lvb, volta: V }); return; }
   if (d.cart !== undefined) { if (V.tela === "carteira") { V.g = d.cart; V.sit = 0; desenhar(); scrollTo(0, 0); } else ir({ tela: "carteira", g: d.cart, volta: V }); return; }
+  if (d.cam) { const [ui, pi] = d.cam.split(":").map(Number); abrirCam(ui, pi); return; }
   if (d.go2) { ir({ tela: d.go2, volta: V }); return; }
   if (d.sit !== undefined) { V.sit = +d.sit; desenhar(); return; }
   if (d.cab) { V.cab = d.cab; desenhar(); return; }
