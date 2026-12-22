@@ -400,7 +400,7 @@ const NOMEDOC = { apostila: "APOSTILA · VIDA E MINISTÉRIO", sentinela: "A SENT
 const lvF = bk => ((window.LIVROS || {})[bk] || []).filter(u => P.feitas[bk + ":" + u.n]).length;
 /* ---------- o caminho: uma sequência só, organizada por situação ---------- */
 const CAMINHO = [
-  { n: "Cumprimentar", p: [["b0", "b0-1"], ["l", "e1-1"], ["b0", "b0-2"]] },
+  { n: "Cumprimentar", novo: 1, p: () => (window.NOVAS && NOVAS.cumprimentar ? NOVAS.cumprimentar.licoes.map((_, i) => ["nu", "cumprimentar:" + i]) : [["b0", "b0-1"], ["l", "e1-1"], ["b0", "b0-2"]]) },
   { n: "Puxar conversa", p: [["l", "e1-2"], ["b0", "b0-6"], ["b0", "b0-3"], ["b0", "b0-4"]] },
   { n: "Oferecer e convidar", novo: 1, p: () => (window.NOVAS && NOVAS.querer ? NOVAS.querer.licoes.map((_, i) => ["nu", "querer:" + i]) : []) },
   { n: "Conhecer a pessoa", p: [["l", "e1-5"], ["l", "g-ser"], ["b0", "b0-7"], ["b0", "b0-5"], ["b0", "b0-8"]] },
@@ -1101,8 +1101,12 @@ function palavraVolta(w) { // procura a palavra no Bloco 0 (já ensinada antes)
   for (const L of (window.FASE1 || {}).bloco0 || []) for (const it of L.itens) if (it.tcn.toLowerCase() === w.toLowerCase()) return it;
   return null;
 }
+function nvPal(U, w) { // palavra desta unidade (ou do Bloco 0, com o desenho de lá)
+  const p = U.palavras[w] || {}, b = palavraVolta(w) || {};
+  return { tcn: w, pt: p.pt || b.pt || "", foto: p.foto || b.foto || "", fr: p.fr, dica: p.dica, fonte: p.fonte || b.fonte };
+}
 function nvPool(U) { // palavras com imagem desta unidade + as que voltam
-  const novas = Object.entries(U.palavras).map(([tcn, p]) => ({ tcn, pt: p.pt, foto: p.foto }));
+  const novas = Object.keys(U.palavras).map(w => nvPal(U, w)).filter(x => x.foto);
   return [...novas, ...U.volta.map(palavraVolta).filter(x => x && x.foto)];
 }
 
@@ -1127,13 +1131,68 @@ const NVP = {
       ${tem ? `<p class="sub" style="margin:0">Som do livro ${fr.s.startsWith("lff") ? "Seja Feliz para Sempre" : "Histórias da Bíblia"} (corte automático: se cortar errado, toque em ⚑ Erro?).</p>` : ""}` };
   },
   palavra: (U, L, p, S) => {
-    const w = U.palavras[p.w], fr = nvFr(U, w.fr);
-    return { ok: true, html: `<div class="card vcard"><span class="badge b-ok" style="justify-self:center">PALAVRA NOVA</span>${nvFoto(w.foto, 170)}<div lang="tca" class="vw">${esc(p.w)}</div>
-      <button class="reveal${S.r ? " shown" : ""}" data-nvr="1" style="font-size:17px">${S.r ? esc(w.pt) : "toque para ver em português"}</button>${barra({ tcn: p.w, pt: w.pt, fonte: "LIV" })}</div>
-      <div class="card" style="display:grid;gap:8px"><div class="lbl">NUMA FRASE DO LIVRO</div><div lang="tca" style="font-weight:600;font-size:17px">${esc(fr.tcn)}</div>${botaoSom(fr, w.fr)}</div>` };
+    const w = nvPal(U, p.w), fr = w.fr ? nvFr(U, w.fr) : null;
+    return { ok: true, html: `<div class="card vcard"><span class="badge b-ok" style="justify-self:center">PALAVRA NOVA</span>${nvFoto(w.foto, 170)}<div lang="tca" class="vw">${esc(w.tcn)}</div>
+      <button class="reveal${S.r ? " shown" : ""}" data-nvr="1" style="font-size:17px">${S.r ? esc(w.pt) : "toque para ver em português"}</button>${barra({ tcn: w.tcn, pt: w.pt, fonte: w.fonte || "LIV" })}</div>
+      ${fr ? `<div class="card" style="display:grid;gap:8px"><div class="lbl">NUMA FRASE DO LIVRO</div><div lang="tca" style="font-weight:600;font-size:17px">${esc(fr.tcn)}</div>${botaoSom(fr, w.fr)}</div>` : w.dica ? `<p class="sub" style="margin:0">${esc(w.dica)}</p>` : ""}` };
+  },
+  palavras: (U, L, p, S) => { // várias palavras novas de uma vez, uma por toque (lições de vocabulário)
+    const i = S.i || 0, w = nvPal(U, p.ws[i]), N = p.ws.length;
+    return { ok: i >= N - 1, html: `<div class="row" style="justify-content:space-between"><span class="sub">Palavra ${i + 1} de ${N}</span></div>
+      <div class="card vcard"><span class="badge b-ok" style="justify-self:center">PALAVRA NOVA</span>${nvFoto(w.foto, 170)}<div lang="tca" class="vw">${esc(w.tcn)}</div>
+      <button class="reveal${S.r ? " shown" : ""}" data-nvr="1" style="font-size:17px">${S.r ? esc(w.pt) : "toque para ver em português"}</button>${barra({ tcn: w.tcn, pt: w.pt, fonte: w.fonte || "LIV" })}</div>
+      <p class="sub" style="margin:0">Olhe o desenho e diga a palavra em voz alta.</p>`, foot: i < N - 1 ? `<button class="btn sun" data-nva="subw">Próxima palavra</button>` : null };
+  },
+  achar: (U, L, p, S) => { // toca na palavra que tem o verbo
+    const fr = nvFr(U, p.fr), raiz = U.verbo.raiz, ws = fr.tcn.split(/\s+/).filter(w => /\p{L}/u.test(w));
+    const alvo = p.alvo != null ? p.alvo : ws.findIndex(w => partesVerbo(w, raiz)), okk = S.esc === alvo;
+    const SUFN = { "gü": "mais de um", "gu": "se (com Tchi)", "ü̃": "ligação", "e": "mais de um" };
+    return { ok: okk, html: `<div class="sub" style="font-size:15px">Ouça. Em que palavra está o verbo <b>${esc(U.verbo.nome)}</b>? Toque nela.</div>
+      ${botaoSom(fr, p.fr)}
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:8px">${ws.map((w, i) => i === alvo && okk ? `<span style="font-size:20px;padding:6px 4px">${verboHTML(w, raiz)}</span>` : `<button class="bb" data-nvo="${i}" lang="tca" style="font-size:18px;${S.esc === i ? "border-color:#D97706;background:#FFFBEB" : ""}">${esc(w)}</button>`).join("")}</div>
+      ${okk ? `<div class="card" style="display:grid;gap:6px"><div class="lbl">POR DENTRO DA PALAVRA</div>${(() => { const [a, b, c] = partesVerbo(ws[alvo], raiz), cc = c.replace(/[!?.,]/g, ""); return `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${a ? `<span class="chip" style="background:${NVCOR.pre}">${esc(a)} · quem</span>` : ""}<span class="chip" style="background:${NVCOR.raiz}">${esc(b)} · ${esc(U.verbo.nome)}</span>${cc ? `<span class="chip" style="background:${NVCOR.suf}">${esc(cc)} · ${SUFN[cc] || "pedacinho"}</span>` : ""}</div>`; })()}<div class="sub">${esc(fr.pt)}</div>${U.verbo.ordem ? `<div class="sub" style="color:var(--ink)">${esc(U.verbo.ordem)}</div>` : ""}</div>` : msg(S.esc == null ? null : false, "", "Essa não. Procure o pedaço que se repete: " + U.verbo.raiz + ".")}` };
+  },
+  padrao: (U) => ({ html: `<p class="sub" style="margin:0;font-size:15px">Você viu o mesmo pedaço, <b style="color:${NVCOR.raiz}">${esc(U.verbo.raiz)}</b>, nas frases. Só muda o começo, que diz <b style="color:${NVCOR.pre}">quem</b>:</p>
+    ${U.verbo.formas.map(x => { const fr = x.fr ? nvFr(U, x.fr) : null; return `<div class="card" style="display:flex;gap:12px;align-items:center"><div style="flex:none;width:110px">${pess(x.quem, 55)}</div><div style="flex:1;display:grid;gap:4px"><div style="font-size:22px" lang="tca">${verboHTML(x.f, U.verbo.raiz)}</div><div class="sub">${esc(x.pt)}</div></div>${fr && SOM(fr.tcn) ? `<button class="bb" data-nvs="${x.fr}" aria-label="Ouvir a frase">▶</button>` : ""}</div>`; }).join("")}
+    <div class="card" style="background:var(--okbg);border:none;font-size:14px">${U.verbo.dica}</div>`, btn: "Treinar" }),
+  quem: (U, L, p, S) => { // vê a forma, escolhe quem (reconhecer)
+    const F = U.verbo.formas;
+    if (!S.q) { S.q = shuf([...F, ...shuf(F)]).slice(0, p.n); S.i = 0; }
+    if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center"><div class="big">Pronto!</div></div>` };
+    const x = S.q[S.i], okk = S.esc === x.quem;
+    return { ok: okk, html: `<div class="sub">Quem é? (${S.i + 1} de ${S.q.length})</div><div class="card" style="text-align:center;font-size:30px" lang="tca">${verboHTML(x.f, U.verbo.raiz)}</div>
+      <div class="grid2">${F.map(y => y.quem).map(k => `<button data-nvo="${k}" aria-label="${{ eu: "eu", voce: "você", ele: "ele", nos: "nós", voces: "vocês" }[k]}" style="padding:6px;${S.esc === k ? `border-color:${k === x.quem ? "var(--blue)" : "#D97706"}` : ""}">${pess(k, 70)}</button>`).join("")}</div>${msg(S.esc == null ? null : okk, "Isso! " + esc(x.pt), "Olhe o começo da palavra.")}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
+  },
+  forma: (U, L, p, S) => { // vê quem, escolhe a forma (lembrar)
+    const F = U.verbo.formas;
+    if (!S.q) { S.q = shuf(F).slice(0, p.n); S.i = 0; }
+    if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Você já monta o verbo sozinho.</div><p class="sub" style="margin:0">Quem + ${esc(U.verbo.raiz)}.</p></div>` };
+    const x = S.q[S.i];
+    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; S.ops = shuf([x.f, ...shuf(F.filter(y => y !== x)).slice(0, 2).map(y => y.f)]); }
+    const okk = S.esc != null && S.ops[S.esc] === x.f;
+    return { ok: okk, html: `<div class="sub">Qual é a forma para esta pessoa? (${S.i + 1} de ${S.q.length})</div><div class="card" style="display:grid;justify-items:center">${pess(x.quem, 110)}</div>
+      ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === x.f ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca" style="font-size:20px">${esc(o)}</button>`).join("")}${msg(S.esc == null ? null : okk, "Isso! " + esc(x.pt), "Quase. Quem está destacado no desenho?")}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
+  },
+  sufixo: (U, L, p, S) => { // um pedacinho no fim da palavra, visto primeiro em frases reais
+    return { html: `<p class="sub" style="margin:0;font-size:15px">Agora um pedacinho que gruda no <b>fim</b> da palavra. Ouça e repare no final:</p>
+      ${p.ex.map(([k, forma]) => { const fr = nvFr(U, k), suf = p.suf.replace("-", ""); return `<div class="card" style="display:grid;gap:8px"><div lang="tca" style="font-size:17px;font-weight:600">${fr.tcn.split(/(\s+)/).map(t => t.replace(/[?.!,—]/g, "") === forma ? `<span style="white-space:nowrap">${esc(forma.slice(0, -suf.length))}<b style="color:${p.cor};background:${p.cor}22;border-radius:4px;padding:0 2px">${esc(suf)}</b>${esc(t.replace(/^—/, "").slice(forma.length))}</span>` : esc(t)).join("")}</div><div class="sub">${esc(fr.pt)}</div>${SOM(fr.tcn) ? `<button class="bb" data-nvs="${k}" style="justify-self:start">▶ Ouvir</button>` : ""}</div>`; }).join("")}
+      ${S.reg ? `<div class="card" style="background:${p.cor}1A;border:none;display:grid;gap:4px"><b style="color:${p.cor}">${esc(p.regra)}</b><span class="sub" style="color:var(--ink)">${p.exReg}</span></div>` : `<button class="btn ghost" data-nvr2="1">O que o ${esc(p.suf)} faz?</button>`}`, ok: !!S.reg };
+  },
+  gemeas: (U, L, p, S) => { // ouvido: formas quase iguais do verbo, dentro da frase
+    const frs = p.frs.filter(k => SOM(nvFr(U, k).tcn)), raiz = U.verbo.raiz, F = U.verbo.formas;
+    if (!S.q) { S.q = shuf(frs); S.i = 0; }
+    if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Ouvido treinado!</div><p class="sub" style="margin:0">${esc(F.slice(0, 3).map(x => x.f).join(", "))}: só o começo muda, e muda quem é.</p></div>` };
+    const k = S.q[S.i], fr = nvFr(U, k), w = fr.tcn.split(/\s+/).find(x => partesVerbo(x, raiz)).replace(/[!?.,—]/g, "");
+    const j = w.toLowerCase().indexOf(raiz.toLowerCase()), pre = w.slice(0, j).toLowerCase(), fim = w.slice(j + raiz.length);
+    const certo = (pre + raiz + fim).toLowerCase();
+    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; const outros = F.map(x => (x.pre + raiz + fim).toLowerCase()).filter(x => x !== certo); S.ops = shuf([certo, ...outros.slice(0, 2)]); }
+    const okk = S.esc != null && S.ops[S.esc] === certo;
+    return { ok: okk, html: `<div class="sub">Palavras quase iguais. Ouça a frase: qual delas você ouviu? (${S.i + 1} de ${S.q.length})</div>${botaoSom(fr, k)}
+      ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === certo ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca" style="font-size:20px">${esc(o)}</button>`).join("")}
+      ${msg(S.esc == null ? null : okk, "Isso!", "Ouça de novo, devagar.")}${okk ? `<div class="card"><div lang="tca" style="font-weight:600">${fraseComVerbo(fr.tcn, raiz)}</div><div class="sub">${esc(fr.pt)}</div></div>` : ""}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
   },
   qualimg: (U, L, p, S) => { // vê a imagem, escolhe a palavra (reconhecer)
-    const pool = nvPool(U);
+    const pool = p.ws ? p.ws.map(w => nvPal(U, w)).filter(x => x.foto) : nvPool(U);
     if (!S.q) { S.q = shuf(pool).slice(0, p.n); S.i = 0; S.pts = 0; }
     if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">${S.pts} de ${S.q.length} de primeira</div><p class="sub" style="margin:0">Palavras novas e palavras das unidades anteriores, misturadas.</p></div>` };
     const it = S.q[S.i];
@@ -1153,71 +1212,26 @@ const NVP = {
       <div class="grid2" style="grid-template-columns:repeat(${S.ops.length},1fr)">${S.ops.map((x, i) => `<button data-nvo="${i}" style="padding:6px;${S.esc === i ? `border-color:${x === k ? "var(--blue)" : "#D97706"}` : ""}">${nvFoto(nvFr(U, x).foto || "", 96)}</button>`).join("")}</div>
       ${msg(S.esc == null ? null : okk, "Isso! " + esc(fr.pt), "Não é esse. Ouça de novo.")}${okk ? `<div lang="tca" class="sub" style="font-weight:600">${esc(fr.tcn)}</div>` : ""}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
   },
-  achar: (U, L, p, S) => { // toca na palavra que tem o verbo
-    const fr = nvFr(U, p.fr), raiz = U.verbo.raiz, ws = fr.tcn.split(/\s+/).filter(w => /\p{L}/u.test(w));
-    const alvo = ws.findIndex(w => partesVerbo(w, raiz)), okk = S.esc === alvo;
-    return { ok: okk, html: `<div class="sub" style="font-size:15px">Ouça. Em que palavra está o verbo <b>querer</b>? Toque nela.</div>
-      ${botaoSom(fr, p.fr)}
-      <div class="card" style="display:flex;flex-wrap:wrap;gap:8px">${ws.map((w, i) => i === alvo && okk ? `<span style="font-size:20px;padding:6px 4px">${verboHTML(w, raiz)}</span>` : `<button class="bb" data-nvo="${i}" lang="tca" style="font-size:18px;${S.esc === i ? "border-color:#D97706;background:#FFFBEB" : ""}">${esc(w)}</button>`).join("")}</div>
-      ${okk ? `<div class="card" style="display:grid;gap:6px"><div class="lbl">POR DENTRO DA PALAVRA</div>${(() => { const [a, b, c] = partesVerbo(ws[alvo], raiz); return `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${a ? `<span class="chip" style="background:${NVCOR.pre}">${esc(a)} · quem</span>` : ""}<span class="chip" style="background:${NVCOR.raiz}">${esc(b)} · querer</span>${c.replace(/[^\p{L}']/gu, "") ? `<span class="chip" style="background:${NVCOR.suf}">${esc(c.replace(/[!?.,]/g, ""))} · ${({ "gü": "mais de um", "gu": "se (com Tchi)", "ü̃": "ligação" })[c.replace(/[!?.,]/g, "")] || "pedacinho"}</span>` : ""}</div>`; })()}<div class="sub">${esc(fr.pt)}</div></div>` : msg(S.esc == null ? null : false, "", "Essa não. Procure o pedaço que se repete: nawa'e.")}` };
-  },
-  padrao: (U) => ({ html: `<p class="sub" style="margin:0;font-size:15px">Você viu o mesmo pedaço, <b style="color:${NVCOR.raiz}">nawa'e</b>, em todas as frases. Só muda o começo, que diz <b style="color:${NVCOR.pre}">quem</b> quer:</p>
-    ${U.verbo.formas.map(([pre, quem, k]) => { const fr = nvFr(U, k); return `<div class="card" style="display:flex;gap:12px;align-items:center"><div style="flex:none;width:110px">${pess({ eu: "eu", você: "voce", ele: "ele", nós: "nos", vocês: "voces" }[quem], 55)}</div><div style="flex:1;display:grid;gap:4px"><div style="font-size:22px">${verboHTML(pre + "nawa'e", "nawa'e")}</div><div class="sub">${esc({ eu: "eu quero", você: "você quer", ele: "ele quer", nós: "nós queremos", vocês: "vocês querem" }[quem] || quem)}</div></div>${SOM(fr.tcn) ? `<button class="bb" data-nvs="${k}" aria-label="Ouvir a frase">▶</button>` : ""}</div>`; }).join("")}
-    <div class="card" style="background:var(--okbg);border:none;font-size:14px">Em Ticuna o "quem" vem <b>grudado no começo</b> do verbo. E o verbo costuma vir <b>antes</b> da coisa querida: <span lang="tca"><b>Cunawa'e</b> wüi popera?</span></div>`, btn: "Treinar" }),
-  quem: (U, L, p, S) => { // vê/ouve a forma, escolhe quem (reconhecer)
-    if (!S.q) { S.q = shuf([...PESSOAS, ...shuf(PESSOAS)]).slice(0, p.n); S.i = 0; }
-    if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center"><div class="big">Pronto!</div></div>` };
-    const [pre, k] = S.q[S.i], okk = S.esc === k;
-    return { ok: okk, html: `<div class="sub">Quem quer? (${S.i + 1} de ${S.q.length})</div><div class="card" style="text-align:center;font-size:30px">${verboHTML(pre + "nawa'e", "nawa'e")}</div>
-      <div class="grid2">${PESSOAS.map(([, x]) => `<button data-nvo="${x}" aria-label="${{ eu: "eu", voce: "você", ele: "ele", nos: "nós", voces: "vocês" }[x]}" style="padding:6px;${S.esc === x ? `border-color:${x === k ? "var(--blue)" : "#D97706"}` : ""}">${pess(x, 70)}</button>`).join("")}</div>${msg(S.esc == null ? null : okk, "Isso!", "Olhe o começo da palavra.")}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
-  },
-  forma: (U, L, p, S) => { // vê quem, escolhe a forma (lembrar)
-    if (!S.q) { S.q = shuf(PESSOAS).slice(0, p.n); S.i = 0; }
-    if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Você já monta o verbo sozinho.</div><p class="sub" style="margin:0">Quem + nawa'e. O mesmo vale para quase todo verbo.</p></div>` };
-    const [pre, k] = S.q[S.i];
-    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; S.ops = shuf([pre, ...shuf(PESSOAS.map(x => x[0]).filter(x => x !== pre)).slice(0, 2)]); }
-    const okk = S.esc != null && S.ops[S.esc] === pre;
-    return { ok: okk, html: `<div class="sub">Como se diz que esta pessoa quer? (${S.i + 1} de ${S.q.length})</div><div class="card" style="display:grid;justify-items:center">${pess(k, 110)}</div>
-      ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === pre ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca" style="font-size:20px">${o}nawa'e</button>`).join("")}${msg(S.esc == null ? null : okk, "Isso!", "Quase. Quem está destacado no desenho?")}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
-  },
-  wa: (U, L, p, S) => {
-    const ex = [["reuniao", "ngutaque'e", "ngutaque'ewa"], ["paraiso", "naane", "naanewa"], ["m_zap", "Whatsapp", "Whatsappwa"]];
-    return { html: `<p class="sub" style="margin:0;font-size:15px">Agora um pedacinho que gruda no <b>fim</b> da palavra. Ouça e repare no final:</p>
-      ${ex.map(([k, base, forma]) => { const fr = nvFr(U, k); return `<div class="card" style="display:grid;gap:8px"><div lang="tca" style="font-size:17px;font-weight:600">${fr.tcn.split(/(\s+)/).map(t => t.replace(/[?.!,]/g, "") === forma ? `<span style="white-space:nowrap">${esc(forma.slice(0, -2))}<b style="color:#1E6FD9;background:#E6F0FC;border-radius:4px;padding:0 2px">wa</b>${esc(t.slice(forma.length))}</span>` : esc(t)).join("")}</div><div class="sub">${esc(fr.pt)}</div>${SOM(fr.tcn) ? `<button class="bb" data-nvs="${k}" style="justify-self:start">▶ Ouvir</button>` : ""}</div>`; }).join("")}
-      ${S.reg ? `<div class="card" style="background:#E6F0FC;border:none;display:grid;gap:4px"><b style="color:#1E6FD9">-wa = em, no, na (lugar)</b><span class="sub" style="color:var(--ink)">ngutaque'e reunião → ngutaque'e<b>wa</b> na reunião · naane terra → naane<b>wa</b> na terra</span></div>` : `<button class="btn ghost" data-nvr2="1">O que o -wa faz?</button>`}`, ok: !!S.reg };
-  },
   pedacinho: (U, L, p, S) => {
     if (S.fim) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Pedacinho ${esc(p.suf)} feito!</div><p class="sub" style="margin:0">${"★".repeat(S.fim.estrelas || 0)}</p></div>` };
     if (window.JogoSufixo && window.JogoSufixo.abrir) return { html: `<div id="nvjogo"></div>`, ok: false, foot: `<button class="btn ghost" data-nva="prox">Pular o jogo</button>` };
     return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Jogo do pedacinho</div><p class="sub" style="margin:0">O jogo dos pedacinhos não carregou. Confira a internet e abra de novo.</p></div>` };
   },
-  gemeas: (U, L, p, S) => { // ouvido: tchanawa'e / cunawa'e / nanawa'e na frase
-    const frs = p.frs.filter(k => SOM(nvFr(U, k).tcn));
-    if (!S.q) { S.q = shuf(frs); S.i = 0; }
-    if (S.i >= S.q.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Ouvido treinado!</div><p class="sub" style="margin:0">tcha-, cu-, na-: só o começo muda, e muda quem é.</p></div>` };
-    const k = S.q[S.i], fr = nvFr(U, k), w = fr.tcn.split(/\s+/).find(x => partesVerbo(x, "nawa'e")).replace(/[!?.,—]/g, "");
-    const pre = w.toLowerCase().split("nawa'e")[0], fim = w.slice(w.toLowerCase().indexOf("nawa'e") + 6);
-    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; S.ops = shuf(["tcha", "cu", "na"].includes(pre) ? ["tcha", "cu", "na"] : [pre, "cu", "na"]).map(x => x + "nawa'e" + fim); }
-    const certo = pre + "nawa'e" + fim, okk = S.esc != null && S.ops[S.esc].toLowerCase() === certo.toLowerCase();
-    return { ok: okk, html: `<div class="sub">Palavras quase iguais. Ouça a frase: qual delas você ouviu? (${S.i + 1} de ${S.q.length})</div>${botaoSom(fr, k)}
-      ${S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o.toLowerCase() === certo.toLowerCase() ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca" style="font-size:20px">${esc(o)}</button>`).join("")}
-      ${msg(S.esc == null ? null : okk, "Isso!", "Ouça de novo, devagar.")}${okk ? `<div class="card"><div lang="tca" style="font-weight:600">${fraseComVerbo(fr.tcn, "nawa'e")}</div><div class="sub">${esc(fr.pt)}</div></div>` : ""}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
-  },
   montar: (U, L, p, S) => { // monta a frase a partir da ideia (desenho), não do português
     const fr = nvFr(U, p.fr);
     if (!S.tl) { S.tl = shuf([...p.tiles, ...p.extra]); S.ord = []; }
     const res = S.ord.map(i => S.tl[i]), okk = res.join(" ") === p.tiles.join(" "), cheio = res.length >= p.tiles.length;
-    const ideia = p.ideia.map(([k, src]) => k === "foto" ? nvFoto(src, 74) : k === "?" ? `<span style="font-size:40px;font-weight:700;color:var(--blue)">?</span>` : k === "seta" ? `<span style="font-size:30px">→</span>` : k === "nao" ? `<span style="font-size:40px;font-weight:700;color:#D2384B">✕</span>` : `<span style="width:96px;display:inline-block">${pess(k, 48)}</span>`).join("");
+    const ideia = p.ideia.map(([k, src]) => k === "foto" ? nvFoto(src, 74) : k === "?" ? `<span style="font-size:40px;font-weight:700;color:var(--blue)">?</span>` : k === "seta" ? `<span style="font-size:30px">→</span>` : k === "nao" ? `<span style="font-size:40px;font-weight:700;color:#D2384B">✕</span>` : k === "txt" ? `<span style="font-size:22px;font-weight:700">${esc(src)}</span>` : `<span style="width:96px;display:inline-block">${pess(k, 48)}</span>`).join("");
     return { ok: okk, html: `<div class="sub" style="font-size:15px">Diga esta ideia em Ticuna. Toque nas palavras na ordem.</div>
       <div class="card" style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:110px">${ideia}</div>
-      <div class="card" style="min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;${cheio ? `border:2px solid ${okk ? "var(--blue)" : "#D97706"}` : ""}">${res.length ? res.map(t => `<span class="chip" lang="tca" style="font-size:17px;${partesVerbo(t, "nawa'e") ? `background:${NVCOR.raiz}` : ""}">${esc(t)}</span>`).join("") : `<span class="sub">…</span>`}</div>
+      <div class="card" style="min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;${cheio ? `border:2px solid ${okk ? "var(--blue)" : "#D97706"}` : ""}">${res.length ? res.map(t => `<span class="chip" lang="tca" style="font-size:17px;${partesVerbo(t, U.verbo.raiz) ? `background:${NVCOR.raiz}` : ""}">${esc(t)}</span>`).join("") : `<span class="sub">…</span>`}</div>
       <div class="tiles">${S.tl.map((t, i) => `<button data-nvm="${i}" lang="tca" ${S.ord.includes(i) || cheio ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
-      ${cheio && !okk ? `<div class="msg no">Quase. Lembre: o verbo vem antes da coisa.</div><button class="btn ghost" data-nvlimpa="1">Tentar de novo</button>` : ""}
+      ${cheio && !okk ? `<div class="msg no">Quase. ${esc(p.dica || U.verbo.ordemCurta || "Lembre a ordem do Ticuna.")}</div><button class="btn ghost" data-nvlimpa="1">Tentar de novo</button>` : ""}
       ${okk ? `<div class="msg ok">Isso! ${esc(fr.pt)}</div>${barra({ tcn: fr.tcn, pt: fr.pt, fonte: fr.fonte || "LIV" })}` : !cheio && res.length ? `<button class="btn ghost" data-nvlimpa="1">Limpar</button>` : ""}` };
   },
   conversa: (U, L, p, S) => {
     const F = p.falas, k = S.k || 0;
-    const bolha = (f, i) => `<div class="bubble ${f[0] === "P" ? "p" : "m"}"><div style="font-size:12px;opacity:.8">${f[0] === "P" ? "Você" : "Morador"}</div><div lang="tca" class="tcn" style="${f[0] === "P" ? "color:#fff" : ""}">${esc(f[1])}</div><button class="reveal${S["v" + i] ? " shown" : ""}" data-nvt="${i}" style="${f[0] === "P" ? "color:#A9B6D3" : ""}">${S["v" + i] ? esc(f[2]) : "ver em português"}</button></div>`;
+    const bolha = (f, i) => `<div class="bubble ${f[0] === "P" ? "p" : "m"}"><div style="font-size:12px;opacity:.8">${f[0] === "P" ? "Você" : (p.quem || "Morador")}</div><div lang="tca" class="tcn" style="${f[0] === "P" ? "color:#fff" : ""}">${esc(f[1])}</div><button class="reveal${S["v" + i] ? " shown" : ""}" data-nvt="${i}" style="${f[0] === "P" ? "color:#A9B6D3" : ""}">${S["v" + i] ? esc(f[2]) : "ver em português"}</button></div>`;
     let agora = "", pode = true;
     if (k < F.length) {
       const f = F[k];
@@ -1228,7 +1242,7 @@ const NVP = {
         agora = `<div class="eyebrow" style="color:var(--blue)">SUA VEZ: o que você diz agora?</div>` + S.ops.map((o, i) => `<button class="opt${S.esc === i ? (o === k ? " ok" : " no") : ""}" data-nvo="${i}" lang="tca">${esc(F[o][1])}</button>`).join("") + msg(S.esc == null ? null : pode, "Isso! Diga em voz alta.", "Essa vem em outro momento.");
       }
     } else agora = `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Conversa feita!</div><p class="sub" style="margin:0">Cada fala dela apareceu nesta unidade ou nas anteriores. Agora faça de novo em voz alta com alguém.</p></div>`;
-    return { ok: k >= F.length, html: `<p class="sub" style="margin:0">Na porta, oferecendo uma publicação. Leia em voz alta; na sua vez, escolha a fala.</p><div style="display:flex;flex-direction:column;gap:10px">${F.slice(0, k).map(bolha).join("")}${agora}</div>`,
+    return { ok: k >= F.length, html: `<p class="sub" style="margin:0">${esc(p.cena || "Na porta, oferecendo uma publicação.")} Leia em voz alta; na sua vez, escolha a fala.</p><div style="display:flex;flex-direction:column;gap:10px">${F.slice(0, k).map(bolha).join("")}${agora}</div>`,
       foot: k < F.length ? `<button class="btn sun" data-nvk="1" ${travado(pode)}>Continuar</button>` : null };
   },
   levar: (U, L, p) => ({ html: `<div class="card" style="display:grid;gap:6px;background:var(--warnbg);border:none"><b>Leve para a vida</b><span class="sub" style="color:var(--ink)">Esta semana, use estas frases com alguém que fala Ticuna. O app prepara; a conversa de verdade é com gente.</span></div>
@@ -1253,11 +1267,12 @@ function cliqueNu(d) {
   }
   const a = d.nva; if (!a) return false;
   if (a === "sub") { S.i++; S.esc = null; S.ops = null; return true; }
+  if (a === "subw") { S.i = (S.i || 0) + 1; S.r = false; return true; }
   if (a === "prox") { V.st = (V.st || 0) + 1; V.S = {}; AU.pause(); scrollTo(0, 0); return true; }
   if (a === "fim") {
     AU.pause(); P.feitas["nu:" + V.nu + ":" + V.li] = 1;
     Object.values(U.fr).forEach(fr => { if (L.passos.some(x => x.fr === Object.keys(U.fr).find(k => U.fr[k] === fr))) ensinar({ tcn: fr.tcn, pt: fr.pt, fonte: fr.fonte || "LIV" }); });
-    if (V.li === 0) Object.entries(U.palavras).forEach(([tcn, w]) => ensinar({ tcn, pt: w.pt, foto: w.foto, fonte: "LIV" }));
+    L.passos.forEach(x => [x.w, ...(x.ws || [])].filter(Boolean).forEach(w => { const it = nvPal(U, w); ensinar({ tcn: it.tcn, pt: it.pt, foto: it.foto, fonte: it.fonte || "LIV" }); }));
     save(); ir(V.volta || { tela: "home", aba: "i" }); return "done";
   }
   return false;

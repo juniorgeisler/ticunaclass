@@ -31,13 +31,15 @@ window.NOVAS = {
     // palavras de unidades anteriores que voltam aqui (revisão)
     volta: ["amücü", "ngutaque'e", "ĩpata", "ngü̃", "tama", "wüi"],
     // o verbo: prefixo de quem + nawa'e
-    verbo: { raiz: "nawa'e", pt: "querer; precisar", formas: [
-      ["tcha", "eu", "tama", "Tama tchanawa'e!"],
-      ["cu", "você", "cumucu", "Cunawa'e i wüi i aicumaü̃ cumücü…?"],
-      ["na", "ele", "amigo", "Yeuwa nanawa'e na namücü quiĩü̃."],
-      ["ta", "nós", "rei", "Tanawa'egü ya wüi ya ãẽ'gacü"],
-      ["pe", "vocês", "voces", "…ngẽmatama penawa'e…"]
-    ] },
+    verbo: { raiz: "nawa'e", nome: "querer", ordemCurta: "Lembre: o verbo vem antes da coisa.",
+      dica: `Em Ticuna o "quem" vem <b>grudado no começo</b> do verbo. E o verbo costuma vir <b>antes</b> da coisa querida: <span lang="tca"><b>Cunawa'e</b> wüi popera?</span>`,
+      formas: [
+        { f: "tchanawa'e", pre: "tcha", quem: "eu", pt: "eu quero", fr: "tama" },
+        { f: "cunawa'e", pre: "cu", quem: "voce", pt: "você quer", fr: "cumucu" },
+        { f: "nanawa'e", pre: "na", quem: "ele", pt: "ele quer", fr: "amigo" },
+        { f: "tanawa'e", pre: "ta", quem: "nos", pt: "nós queremos", fr: "rei" },
+        { f: "penawa'e", pre: "pe", quem: "voces", pt: "vocês querem", fr: "voces" }
+      ] },
     licoes: [
       { t: "Ouvir: quem quer o quê?", tipo: "OUVIR E PALAVRAS", min: 6, passos: [
         { k: "intro", txt: "Primeiro só ouvir. Ouça cada frase algumas vezes olhando o desenho. Não precisa entender tudo." },
@@ -60,7 +62,8 @@ window.NOVAS = {
         { k: "forma", n: 4 }
       ] },
       { t: "Pedacinho -wa e palavras parecidas", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
-        { k: "wa" },
+        { k: "sufixo", suf: "-wa", cor: "#1E6FD9", regra: "-wa = em, no, na (lugar)", exReg: "ngutaque'e reunião → ngutaque'e<b>wa</b> na reunião · naane terra → naane<b>wa</b> na terra",
+          ex: [["reuniao", "ngutaque'ewa"], ["paraiso", "naanewa"], ["m_zap", "Whatsappwa"]] },
         { k: "pedacinho", suf: "-wa", palavras: ["ngutaque'e", "ĩpata", "naane"] },
         { k: "gemeas", frs: ["tama", "cumucu", "amigo", "quem", "naoquero"] }
       ] },
@@ -83,4 +86,80 @@ window.NOVAS = {
       ] }
     ]
   }
+};
+
+window.NOVAS.cumprimentar = {
+  n: "Cumprimentar",
+  fr: {
+    greet: { tcn: "Numae, Pa María!", pt: "Bom dia, Maria! (Oi, Maria!)", s: "lfb:69", foto: "img/b0/numae.jpg" },
+    eusou: { tcn: "Tchama rü Yútche tchiĩ.", pt: "Eu sou José!", s: "lfb:15" },
+    soueu: { tcn: "Tchama tchiĩ.", pt: "Sou eu.", s: "lfb:88" },
+    quem_voce: { tcn: "Teé quiĩ, Pa Cori?", pt: "Quem é o senhor?", s: "lfb:96" },
+    quem_ele: { tcn: "Teé niĩ ya Yeuwa?", pt: "Quem é Jeová?", s: "lfb:1" },
+    nos: { tcn: "Toma rü perüü̃ duü̃ü̃gümare tiĩgü.", pt: "Nós somos apenas homens.", s: "lfb:98" },
+    amigos: { tcn: "Pema rü tchamücügü piĩgü.", pt: "Vocês são meus amigos.", s: "lfb:87", foto: "img/b0/amucu.jpg" },
+    familia: { tcn: "Adáü̃ rü Ewa niĩ ga nüíraü̃ü̃ ga natanüü̃.", pt: "Adão e Eva foram a primeira família.", s: "lfb:2", foto: "img/b0/natanuu.jpg" },
+    anjos: { tcn: "Yema yatügü rü ãĩyugü niĩgü.", pt: "Aqueles homens eram anjos!", s: "lfb:9", foto: "img/b0/yatu.jpg" },
+    m_quem: { tcn: "Teé quiĩ?", pt: "Quem é você?", fonte: "LIV" },
+    m_oi: { tcn: "Numangüe!", pt: "Oi, pessoal! (para várias pessoas)", fonte: "LIV", foto: "img/b0/numangue.jpg" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "iĩ", nome: "ser", ordemCurta: "Lembre: o verbo ser vem no fim da frase.",
+    dica: `O verbo <b>ser</b> vem no <b>fim</b> da frase: <span lang="tca">Tchama rü Yútche <b>tchiĩ</b></span> = eu, José, sou. Quem fala costuma vir antes, com <b>rü</b>: <span lang="tca">Tchama</span> eu · <span lang="tca">Cuma</span> você · <span lang="tca">Nüma</span> ele · <span lang="tca">Toma</span> nós · <span lang="tca">Pema</span> vocês.`,
+    formas: [
+      { f: "tchiĩ", pre: "tch", quem: "eu", pt: "eu sou", fr: "eusou" },
+      { f: "quiĩ", pre: "qu", quem: "voce", pt: "você é", fr: "quem_voce" },
+      { f: "niĩ", pre: "n", quem: "ele", pt: "ele é", fr: "quem_ele" },
+      { f: "tiĩgü", pre: "t", quem: "nos", pt: "nós somos", fr: "nos" },
+      { f: "piĩgü", pre: "p", quem: "voces", pt: "vocês são", fr: "amigos" }
+    ] },
+  licoes: [
+    { t: "Oi! As primeiras palavras", tipo: "OUVIR E PALAVRAS", min: 5, passos: [
+      { k: "intro", txt: "Primeiro só ouvir. Ouça a frase olhando o desenho. Não precisa entender tudo." },
+      { k: "ouvir", fr: "greet" },
+      { k: "palavras", ws: ["Numaẽ", "Numangüe", "ngü̃", "tama", "moẽtchi", "Wenaguarü"] },
+      { k: "qualimg", n: 5, ws: ["Numaẽ", "Numangüe", "ngü̃", "tama", "moẽtchi", "Wenaguarü"] }
+    ] },
+    { t: "Pessoas e lugares", tipo: "OUVIR E PALAVRAS", min: 6, passos: [
+      { k: "ouvir", fr: "familia" },
+      { k: "ouvir", fr: "amigos" },
+      { k: "palavras", ws: ["amücü", "natanüü̃", "yatü", "nge", "buü̃", "ĩpata", "ngutaque'e"] },
+      { k: "qualimg", n: 6, ws: ["amücü", "natanüü̃", "yatü", "nge", "buü̃", "ĩpata", "ngutaque'e", "Numaẽ", "moẽtchi"] },
+      { k: "ouvirimg", frs: ["greet", "amigos", "familia", "anjos"] }
+    ] },
+    { t: "O verbo ser: eu sou, você é…", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "eusou" },
+      { k: "achar", fr: "quem_voce" },
+      { k: "achar", fr: "quem_ele" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "amigos" },
+      { k: "padrao" },
+      { k: "quem", n: 5 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -gü e palavras parecidas", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-gü", cor: "#1F9D6B", regra: "-gü = mais de um", exReg: "yatü homem → yatü<b>gü</b> homens · amücü amigo → tchamücü<b>gü</b> meus amigos · tiĩ → tiĩ<b>gü</b> (nós somos)",
+        ex: [["amigos", "tchamücügü"], ["anjos", "yatügü"], ["nos", "tiĩgü"]] },
+      { k: "pedacinho", suf: "-gü", palavras: ["yatü", "ngutaque'e"] },
+      { k: "gemeas", frs: ["eusou", "soueu", "quem_voce", "quem_ele"] }
+    ] },
+    { t: "Cumprimentar e se apresentar", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["eu"], ["seta"], ["voces"]], fr: "m_oi", tiles: ["Numangüe!"], extra: ["Numaẽ!", "Wenaguarü!"], dica: "Para várias pessoas o oi é outro." },
+      { k: "montar", ideia: [["?"], ["voce"]], fr: "m_quem", tiles: ["Teé", "quiĩ?"], extra: ["niĩ", "tchiĩ"] },
+      { k: "montar", ideia: [["eu"], ["txt", "= José"]], fr: "eusou", tiles: ["Tchama", "rü", "Yútche", "tchiĩ."], extra: ["quiĩ", "Pema"] },
+      { k: "montar", ideia: [["voces"], ["txt", "="], ["foto", "img/b0/amucu.jpg"]], fr: "amigos", tiles: ["Pema", "rü", "tchamücügü", "piĩgü."], extra: ["tchiĩ", "amücü"] },
+      { k: "conversa", quem: "Amigo", cena: "Chegando num grupo de amigos.", falas: [
+        ["P", "Numangüe!", "Oi, pessoal!"],
+        ["M", "Numaẽ!", "Oi!"],
+        ["M", "Teé quiĩ?", "Quem é você?"],
+        ["P", "Tchama rü Yútche tchiĩ.", "Eu sou José."],
+        ["P", "Pema rü tchamücügü piĩgü.", "Vocês são meus amigos."],
+        ["M", "Moẽtchi!", "Obrigado!"],
+        ["P", "Wenaguarü!", "Até a próxima!"],
+        ["M", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["m_quem", "eusou", "amigos"] }
+    ] }
+  ]
 };
