@@ -8,7 +8,7 @@ window.FASE1 = {
     { id: "b0-1", titulo: "Primeiras palavras", icone: "👋", itens: [
       { id: "numae", tcn: "Numaẽ", foto: "img/b0/numae.jpg", pt: "oi (para uma pessoa)", img: "👋", fonte: "FRA" },
       { id: "numangue", tcn: "Numangüe", foto: "img/b0/numangue.jpg", pt: "oi (para várias pessoas)", img: "👨‍👩‍👧", fonte: "FRA" },
-      { id: "ngu", tcn: "ngu", foto: "img/b0/ngu.jpg", pt: "sim", img: "✅", fonte: "L100" },
+      { id: "ngu", tcn: "ngü̃", foto: "img/b0/ngu.jpg", pt: "sim", img: "✅", fonte: "LIV" },
       { id: "tama", tcn: "tama", foto: "img/b0/tama.jpg", pt: "não", img: "❌", fonte: "L100" },
       { id: "moetchi", tcn: "moẽtchi", foto: "img/b0/moetchi.jpg", pt: "obrigado", img: "🙏", fonte: "L100" },
       { id: "paatchica", tcn: "paãtchica", foto: "img/b0/paatchica.jpg", pt: "por favor", img: "🤲", fonte: "L100" },
@@ -28,7 +28,7 @@ window.FASE1 = {
       { id: "dau", tcn: "daũ", foto: "img/b0/dau.jpg", pt: "céu", img: "☁️", fonte: "DIC" },
       { id: "uacu", tcn: "üacü", foto: "img/b0/uacu.jpg", pt: "sol", img: "☀️", fonte: "L100" },
       { id: "eta", tcn: "ẽta", foto: "img/b0/eta.jpg", pt: "estrela", img: "⭐", fonte: "L100" },
-      { id: "napuu", tcn: "napuü", foto: "img/b0/napuu.jpg", pt: "chuva", img: "🌧️", fonte: "L100" },
+      { id: "napuu", tcn: "pucü", foto: "img/b0/napuu.jpg", pt: "chuva", img: "🌧️", fonte: "LIV" },
       { id: "buanecu", tcn: "buanecü", foto: "img/b0/buanecu.jpg", pt: "vento, ar", img: "🌬️", fonte: "L100" },
       { id: "natu", tcn: "natü", foto: "img/b0/natu.jpg", pt: "rio", img: "🏞️", fonte: "L100" },
       { id: "dea", tcn: "deá", foto: "img/b0/dea.jpg", pt: "água", img: "💧", fonte: "L100" },
@@ -62,7 +62,7 @@ window.FASE1 = {
       { id: "nguneu", tcn: "nguneü̃", foto: "img/b0/nguneu.jpg", pt: "dia", img: "📅", fonte: "L100" },
       { id: "pamama", tcn: "pa'mama", foto: "img/b0/pamama.jpg", pt: "manhã, cedo (ao amanhecer)", img: "🌅", fonte: "MAN" },
       { id: "yauanecu", tcn: "yauanecü", foto: "img/b0/yauanecu.jpg", pt: "tarde, de tarde", img: "🌇", fonte: "MAN" },
-      { id: "tchutacu", tcn: "tchutacü", foto: "img/b0/tchutacu.jpg", pt: "noite", img: "🌙", fonte: "L100" },
+      { id: "tchutacu", tcn: "tchütacü", foto: "img/b0/tchutacu.jpg", pt: "noite", img: "🌙", fonte: "LIV" },
       { id: "nhuma", tcn: "nhu'ma", foto: "img/b0/nhuma.jpg", pt: "hoje, agora", img: "👇", fonte: "MAN" },
       { id: "ine", tcn: "ĩné", foto: "img/b0/ine.jpg", pt: "ontem", img: "⬅️", fonte: "L100" }
     ] },
@@ -221,7 +221,7 @@ window.FASE1 = {
           { tcn: "Moẽ i curü dea. Tchoü̃ nameü̃ cumaã tchidea!", pt: "Obrigado pela conversa. Gostei de conversar com você!" },
           { tcn: "To nguneü̃gu tchataegu tá.", pt: "Eu volto outro dia." },
           { tcn: "Nhugu tá name na tchataeguü̃ca'?", pt: "Quando é bom para eu voltar?" },
-          { tcn: "Pa'mama? Yauanecü? Tchutacü?", pt: "Manhã? Tarde? Noite?" },
+          { tcn: "Pa'mama? Yauanecü? Tchütacü?", pt: "Manhã? Tarde? Noite?" },
           { tcn: "Cunamaã / Penamaã", pt: "Tchau (para você / para vocês)" },
           { tcn: "Wenaguarü", pt: "Até a próxima" }
         ] },
