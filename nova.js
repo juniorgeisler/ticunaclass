@@ -68,11 +68,13 @@ window.NOVAS = {
         { k: "gemeas", frs: ["tama", "cumucu", "amigo", "quem", "naoquero"] }
       ] },
       { t: "Oferecer e convidar", tipo: "MONTAR E CONVERSAR", min: 7, passos: [
-        { k: "montar", ideia: [["voce"], ["?"], ["foto", "img/u/popera.svg"]], fr: "m_popera", tiles: ["Cunawa'e", "wüi", "popera?"], extra: ["Tchanawa'e", "ĩpata"] },
-        { k: "montar", ideia: [["foto", "img/u/amare.svg"], ["seta"], ["voce"]], fr: "m_amare", tiles: ["Ãmare", "niĩ", "cuca'."], extra: ["popera", "tama"] },
-        { k: "montar", ideia: [["eu"], ["nao"]], fr: "tama", tiles: ["Tama", "tchanawa'e!"], extra: ["cunawa'e", "ngü̃"] },
-        { k: "montar", ideia: [["eu"], ["seta"], ["voce"], ["foto", "img/b0/ngutaque.jpg"]], fr: "m_convite", tiles: ["Cuna", "tchau", "i", "torü", "Ngutaque'eca'."], extra: ["ĩpata", "tchanawa'e"] },
-        { k: "conversa", falas: [
+        { k: "intro", txt: "Antes de montar, leia as frases e toque em cada palavra. Os pedaços novos: cu + -ca' = para você (Ãmare niĩ cuca' = é um presente para você). Cuna tchau = eu convido você. torü = nosso. Ngutaque'e + -ca' = para a reunião.", btn: "Ler as frases" },
+        { k: "frases", frs: ["m_popera", "m_amare", "m_convite"] },
+        { k: "montar", ideia: [["voce"], ["?"], ["foto", "img/u/popera.svg"]], fr: "m_popera", tarefa: "Ofereça uma publicação à pessoa.", tiles: ["Cunawa'e", "wüi", "popera?"], extra: ["Tchanawa'e", "ĩpata"] },
+        { k: "montar", ideia: [["foto", "img/u/amare.svg"], ["seta"], ["voce"]], fr: "m_amare", tarefa: "Diga que é um presente para ela.", tiles: ["Ãmare", "niĩ", "cuca'."], extra: ["popera", "tama"] },
+        { k: "montar", ideia: [["eu"], ["nao"]], fr: "tama", tarefa: "Diga que você não quer.", tiles: ["Tama", "tchanawa'e!"], extra: ["cunawa'e", "ngü̃"] },
+        { k: "montar", ideia: [["eu"], ["seta"], ["voce"], ["foto", "img/b0/ngutaque.jpg"]], fr: "m_convite", tarefa: "Convide a pessoa para a nossa reunião.", tiles: ["Cuna", "tchau", "i", "torü", "Ngutaque'eca'."], extra: ["ĩpata", "tchanawa'e"] },
+        { k: "conversa", quem: "Morador", cena: "Na porta de uma casa, com uma publicação na mão.", obj: "oferecer a publicação e convidar para a reunião.", abre: "cumprimente a pessoa.", falas: [
           ["P", "Numaẽ!", "Olá!"],
           ["M", "Numaẽ.", "Olá."],
           ["P", "Cunawa'e wüi popera?", "Você quer uma publicação?"],
@@ -145,11 +147,11 @@ window.NOVAS.cumprimentar = {
       { k: "gemeas", frs: ["eusou", "soueu", "quem_voce", "quem_ele"] }
     ] },
     { t: "Cumprimentar e se apresentar", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
-      { k: "montar", ideia: [["eu"], ["seta"], ["voces"]], fr: "m_oi", tiles: ["Numangüe!"], extra: ["Numaẽ!", "Wenaguarü!"], dica: "Para várias pessoas o oi é outro." },
-      { k: "montar", ideia: [["?"], ["voce"]], fr: "m_quem", tiles: ["Teé", "quiĩ?"], extra: ["niĩ", "tchiĩ"] },
-      { k: "montar", ideia: [["eu"], ["txt", "= José"]], fr: "eusou", tiles: ["Tchama", "rü", "Yútche", "tchiĩ."], extra: ["quiĩ", "Pema"] },
-      { k: "montar", ideia: [["voces"], ["txt", "="], ["foto", "img/b0/amucu.jpg"]], fr: "amigos", tiles: ["Pema", "rü", "tchamücügü", "piĩgü."], extra: ["tchiĩ", "amücü"] },
-      { k: "conversa", quem: "Amigo", cena: "Chegando num grupo de amigos.", falas: [
+      { k: "montar", ideia: [["eu"], ["seta"], ["voces"]], fr: "m_oi", tarefa: "Cumprimente um grupo de pessoas.", tiles: ["Numangüe!"], extra: ["Numaẽ!", "Wenaguarü!"], dica: "Para várias pessoas o oi é outro." },
+      { k: "montar", ideia: [["?"], ["voce"]], fr: "m_quem", tarefa: "Pergunte quem a pessoa é.", tiles: ["Teé", "quiĩ?"], extra: ["niĩ", "tchiĩ"] },
+      { k: "montar", ideia: [["eu"], ["txt", "= José"]], fr: "eusou", tarefa: "Diga que você é o José.", tiles: ["Tchama", "rü", "Yútche", "tchiĩ."], extra: ["quiĩ", "Pema"] },
+      { k: "montar", ideia: [["voces"], ["txt", "="], ["foto", "img/b0/amucu.jpg"]], fr: "amigos", tarefa: "Diga a eles que são seus amigos.", tiles: ["Pema", "rü", "tchamücügü", "piĩgü."], extra: ["tchiĩ", "amücü"] },
+      { k: "conversa", quem: "Amigo", cena: "Chegando num grupo de amigos.", obj: "cumprimentar e se apresentar.", abre: "cumprimente o grupo.", falas: [
         ["P", "Numangüe!", "Oi, pessoal!"],
         ["M", "Numaẽ!", "Oi!"],
         ["M", "Teé quiĩ?", "Quem é você?"],
@@ -226,11 +228,11 @@ window.NOVAS.conversa = {
       { k: "gemeas", frs: ["rei", "eufalo", "cobra"] }
     ] },
     { t: "Puxar conversa", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
-      { k: "montar", ideia: [["?"], ["foto", "img/b0/meu.jpg"]], fr: "guumeu", tiles: ["Guü̃", "meü̃?"], extra: ["tama", "Ngetá"] },
-      { k: "montar", ideia: [["?"], ["voce"], ["seta"]], fr: "ngeta", tiles: ["Ngetá", "cuũ?"], extra: ["Guü̃", "meü̃?"] },
-      { k: "montar", ideia: [["foto", "img/b0/napuu.jpg"], ["txt", "!"]], fr: "chegou", tiles: ["Pucü", "inangu!"], extra: ["deá", "Naputchaü̃!"] },
-      { k: "montar", ideia: [["ele"], ["seta"], ["foto", "img/b0/natanuu.jpg"]], fr: "rei", tiles: ["Rü", "nüma", "ga", "ãẽ'gacü", "rü", "namaã", "nidea."], extra: ["tchidea", "Yeuwamaã"], dica: "Com quem (namaã) vem antes do verbo." },
-      { k: "conversa", quem: "Vizinho", cena: "Encontrando um vizinho no caminho.", falas: [
+      { k: "montar", ideia: [["?"], ["foto", "img/b0/meu.jpg"]], fr: "guumeu", tarefa: "Pergunte se está tudo bem.", tiles: ["Guü̃", "meü̃?"], extra: ["tama", "Ngetá"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["seta"]], fr: "ngeta", tarefa: "Pergunte aonde a pessoa está indo.", tiles: ["Ngetá", "cuũ?"], extra: ["Guü̃", "meü̃?"] },
+      { k: "montar", ideia: [["foto", "img/b0/napuu.jpg"], ["txt", "!"]], fr: "chegou", tarefa: "Avise que a chuva chegou.", tiles: ["Pucü", "inangu!"], extra: ["deá", "Naputchaü̃!"] },
+      { k: "montar", ideia: [["ele"], ["seta"], ["foto", "img/b0/natanuu.jpg"]], fr: "rei", tarefa: "Conte que o rei conversou com eles.", tiles: ["Rü", "nüma", "ga", "ãẽ'gacü", "rü", "namaã", "nidea."], extra: ["tchidea", "Yeuwamaã"], dica: "Com quem (namaã) vem antes do verbo." },
+      { k: "conversa", quem: "Vizinho", cena: "Encontrando um vizinho no caminho.", obj: "puxar uma conversa curta.", abre: "cumprimente o vizinho.", falas: [
         ["P", "Numaẽ!", "Oi!"],
         ["M", "Numaẽ.", "Oi."],
         ["P", "Guü̃ meü̃?", "Tudo bem?"],
@@ -242,6 +244,89 @@ window.NOVAS.conversa = {
         ["P", "Wenaguarü!", "Até a próxima!"]
       ] },
       { k: "levar", frs: ["guumeu", "ngeta", "chover"] }
+    ] }
+  ]
+};
+
+window.NOVAS.conhecer = {
+  n: "Conhecer a pessoa",
+  fr: {
+    nome: { tcn: "Ta'acü niĩ i cuéga?", pt: "Qual é o seu nome?", fonte: "A5" },
+    meunome: { tcn: "Tchauega rü João.", pt: "Meu nome é João.", fonte: "A5" },
+    prazer: { tcn: "Nameẽtchi cuü̃ tchacuá'!", pt: "Prazer em conhecer você!", fonte: "MAN" },
+    deonde: { tcn: "Ngetá cüã' quiĩ?", pt: "De onde você é?", fonte: "MAN" },
+    cordeirinho: { tcn: "Cordeirinhocüã'.", pt: "Sou de Cordeirinho.", fonte: "A5" },
+    mora: { tcn: "Ngetá cupé?", pt: "Onde você mora? (onde você dorme?)", fonte: "MAN" },
+    familia: { tcn: "Nhunhaü̃ cutanüü̃?", pt: "Como está sua família?", fonte: "MAN", foto: "img/b0/natanuu.jpg" },
+    filhas: { tcn: "Nhure cuacügü cuü̃ nangẽma?", pt: "Quantas filhas você tem?", fonte: "MAN" },
+    filhos: { tcn: "Nhure cunegü cuü̃ nangẽma?", pt: "Quantos filhos você tem?", fonte: "MAN", foto: "img/b0/buu.jpg" },
+    anos: { tcn: "Nhure taunecügü cuü̃ nangẽma?", pt: "Quantos anos você tem?", fonte: "MAN" },
+    naosei: { tcn: "Tama nüü̃ tchacua'.", pt: "Eu não sei.", fonte: "A5" },
+    pedro: { tcn: "Tchama rü tama nüü̃ tchacua' ya yimá.", pt: "Eu nem conheço esse homem! (Pedro falando de Jesus)", s: "lfb:89" },
+    sabia: { tcn: "Marü nüü̃ cucua'?", pt: "Você sabe? (já sabe?)", s: "lfb:69" },
+    nome1: { tcn: "Marü nüü̃ cucua' i nüíraü̃ yatüéga?", pt: "Você sabe o nome do primeiro homem?", s: "lfb:1" },
+    nos: { tcn: "Nhuãcü nüü̃ tacua'gü na Ngetchutchu rü Metchía nĩĩ?", pt: "Como sabemos que Jesus é o Messias?", s: "lff:15" },
+    eles: { tcn: "Notürü tama nüü̃ nacua'gü ga ta'acütchiga yiĩü̃.", pt: "Mas eles não sabiam o que aquilo queria dizer.", s: "lfb:62" },
+    samaritana: { tcn: "Tchamáriaanecüã' tchiĩü̃.", pt: "Eu sou samaritana (de Samaria).", s: "lfb:77" },
+    canaa: { tcn: "Tama niĩ! Toma rü Canaáü̃anecüã'gü tiĩgü.", pt: "Não! Nós somos de Canaã.", s: "lfb:15" },
+    ninive: { tcn: "Nínibecüã'gü rü poraãcü tchieü̃ naügüü̃.", pt: "O povo de Nínive fazia muita maldade.", s: "lfb:54" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "cua'", nome: "saber, conhecer", ordemCurta: "Lembre: nüü̃ (o que se sabe) e tama (não) vêm antes do verbo.",
+    dica: `Saber e conhecer são o mesmo verbo: <b>cua'</b>. Os começos: <b>tcha</b> eu · <b>cu</b> você · <b>na</b> ele · <b>ta</b> nós (e -gü no fim quando são vários). Antes do verbo vem <b>o que</b> se sabe: <span lang="tca"><b>nüü̃</b> tchacua'</span> = eu sei (isso). Para gente, troque: <span lang="tca"><b>cuü̃</b> tchacuá'</span> = conheço você.`,
+    formas: [
+      { f: "tchacua'", pre: "tcha", quem: "eu", pt: "eu sei, eu conheço", fr: "pedro" },
+      { f: "cucua'", pre: "cu", quem: "voce", pt: "você sabe", fr: "sabia" },
+      { f: "tacua'gü", pre: "ta", quem: "nos", pt: "nós sabemos", fr: "nos" },
+      { f: "nacua'gü", pre: "na", quem: "eles", pt: "eles sabem", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "Nome e de onde", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Para conhecer alguém: o nome, de onde a pessoa é e onde mora. Leia em voz alta e toque nas palavras para ver o que querem dizer." },
+      { k: "frases", frs: ["nome", "meunome", "prazer"] },
+      { k: "frases", frs: ["deonde", "cordeirinho", "mora"] },
+      { k: "ouvir", fr: "samaritana" },
+      { k: "qualimg", n: 4, ws: ["yatü", "nge", "buü̃", "amücü", "natanüü̃", "ĩpata"] }
+    ] },
+    { t: "Família e números", tipo: "PALAVRAS E FRASES", min: 6, passos: [
+      { k: "palavras", ws: ["wüi", "tare", "tamaepü", "agümücü", "wüimepü"] },
+      { k: "frases", frs: ["familia", "filhos", "filhas", "anos"] },
+      { k: "qualimg", n: 6, ws: ["wüi", "tare", "tamaepü", "agümücü", "wüimepü", "natanüü̃", "buü̃"] }
+    ] },
+    { t: "O verbo saber, conhecer", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "sabia" },
+      { k: "achar", fr: "pedro" },
+      { k: "achar", fr: "nome1" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "eles" },
+      { k: "padrao" },
+      { k: "frases", frs: ["naosei", "prazer"] },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -cüã' e palavras parecidas", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-cüã'", cor: "#0E7490", regra: "-cüã' = de lá, quem é de um lugar", exReg: "Tchamáriaane → Tchamáriaane<b>cüã'</b>: de Samaria · Canaá → Canaáü̃ane<b>cüã'</b>gü: os de Canaã · Ngetá <b>cüã'</b> quiĩ? = De onde você é?",
+        ex: [["samaritana", "Tchamáriaanecüã'"], ["canaa", "Canaáü̃anecüã'gü"], ["ninive", "Nínibecüã'gü"]] },
+      { k: "pedacinho", suf: "-cüã'", palavras: ["naane", "Tchamáriaane", "Iraéane"] },
+      { k: "gemeas", frs: ["pedro", "sabia", "nos"] }
+    ] },
+    { t: "Conhecer a pessoa", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["voce"], ["foto", "img/b0/naane.jpg"]], fr: "deonde", tarefa: "Pergunte de onde a pessoa é.", tiles: ["Ngetá", "cüã'", "quiĩ?"], extra: ["cuũ?", "Ta'acü"] },
+      { k: "montar", ideia: [["eu"], ["nao"], ["txt", "?"]], fr: "naosei", tarefa: "Diga que você não sabe.", tiles: ["Tama", "nüü̃", "tchacua'."], extra: ["cucua'", "quiĩ?"] },
+      { k: "montar", ideia: [["voce"], ["?"]], fr: "sabia", tarefa: "Pergunte se a pessoa já sabe.", tiles: ["Marü", "nüü̃", "cucua'?"], extra: ["tchacua'", "Tama"] },
+      { k: "montar", ideia: [["eu"], ["seta"], ["txt", "Samaria"]], fr: "samaritana", tarefa: "Diga que você é de Samaria.", tiles: ["Tchamáriaanecüã'", "tchiĩü̃."], extra: ["quiĩ?", "Ngetá"], dica: "De onde a pessoa é vem primeiro, com -cüã'. O verbo ser fica no fim." },
+      { k: "conversa", quem: "Morador", cena: "Conhecendo uma pessoa nova na porta.", obj: "saber o nome e de onde a pessoa é.", abre: "cumprimente a pessoa.", falas: [
+        ["P", "Numaẽ! Guü̃ meü̃?", "Oi! Tudo bem?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Ta'acü niĩ i cuéga?", "Qual é o seu nome?"],
+        ["M", "Tchauega rü João.", "Meu nome é João."],
+        ["P", "Nameẽtchi cuü̃ tchacuá'!", "Prazer em conhecer você!"],
+        ["P", "Ngetá cüã' quiĩ?", "De onde você é?"],
+        ["M", "Cordeirinhocüã'.", "Sou de Cordeirinho."],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["nome", "deonde", "naosei"] }
     ] }
   ]
 };

@@ -25,4 +25,12 @@ window.SONS = {"Yeuwa nanawa'e na namücü quiĩü̃.":["https://cfp2.jw-cdn.org
 "Tama nüü̃ tchacua' na duü̃ü̃gümaã tchidea, nhanagürü.":["https://cfp2.jw-cdn.org/a/d79679/1/o/lfb_TCN_068.mp3",25.49,29.23],
 "Rü nüma ga ãẽ'gacü rü namaã nidea.":["https://cfp2.jw-cdn.org/a/85a27d/1/o/lfb_TCN_070.mp3",148.65,150.97],
 "Ngẽguma tayumüẽgügu rü Yeuwamaã tideagü.":["https://cfp2.jw-cdn.org/a/78739fc/1/o/lff_TCN_10.mp3",819.86,823.85],
-"Yudéugü tama Tchamáriaanecüã'gümaã nideagü.":["https://cfp2.jw-cdn.org/a/d92b2c/1/o/lfb_TCN_090.mp3",38.04,41.99]};
+"Yudéugü tama Tchamáriaanecüã'gümaã nideagü.":["https://cfp2.jw-cdn.org/a/d92b2c/1/o/lfb_TCN_090.mp3",38.04,41.99],
+"Tchama rü tama nüü̃ tchacua' ya yimá.":["https://cfp2.jw-cdn.org/a/bf9a0b1/1/o/lfb_TCN_103.mp3",76.7,79.52],
+"Marü nüü̃ cucua'?":["https://cfp2.jw-cdn.org/a/f143d3/1/o/lfb_TCN_081.mp3",157.42,158.32],
+"Marü nüü̃ cucua' i nüíraü̃ yatüéga?":["https://cfp2.jw-cdn.org/a/1036c6/2/o/lfb_TCN_003.mp3",127.38,130.07],
+"Nhuãcü nüü̃ tacua'gü na Ngetchutchu rü Metchía nĩĩ?":["https://cfp2.jw-cdn.org/a/cccb712/1/o/lff_TCN_19.mp3",1264.38,1269.09],
+"Notürü tama nüü̃ nacua'gü ga ta'acütchiga yiĩü̃.":["https://cfp2.jw-cdn.org/a/65b5a7/1/o/lfb_TCN_073.mp3",15.27,19.12],
+"Tchamáriaanecüã' tchiĩü̃.":["https://cfp2.jw-cdn.org/a/d92b2c/1/o/lfb_TCN_090.mp3",35.26,37.72],
+"Tama niĩ! Toma rü Canaáü̃anecüã'gü tiĩgü.":["https://cfp2.jw-cdn.org/a/7f59b0/2/o/lfb_TCN_020.mp3",123.49,127.17],
+"Nínibecüã'gü rü poraãcü tchieü̃ naügüü̃.":["https://cfp2.jw-cdn.org/a/d4a3b49/1/o/lfb_TCN_064.mp3",11.11,14.85]};
