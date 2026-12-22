@@ -890,12 +890,12 @@ function barra(it, o = {}) {
     ${o.mem ? `<button class="bb${mem ? " on" : ""}" data-mem="${k}" aria-label="Gravar na memória">${mem && mem.img ? mem.img : "✋"}<span>${mem ? "Gravada" : "Gravar"}</span></button>` : ""}
     <button class="bb" data-rep="${k}" aria-label="Reportar erro">⚑<span>Erro?</span></button></div>`;
 }
-const imgDe = (it, s = 64) => it.img ? `<span class="bigimg" style="font-size:${s}px" aria-hidden="true">${it.img}</span>` : "";
+const imgDe = (it, s = 64) => it.foto ? `<img src="${esc(it.foto)}" alt="" style="width:${Math.round(s * 2.2)}px;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:2px solid var(--ink)">` : it.img ? `<span class="bigimg" style="font-size:${s}px" aria-hidden="true">${it.img}</span>` : "";
 
 /* ---------- revisão espaçada ---------- */
 const DIAS = [1, 2, 4, 8, 16, 32, 64];
 const maisDias = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-function ensinar(it) { const k = chave(it.tcn); if (!P.srs[k]) P.srs[k] = { b: 0, d: maisDias(1), i: { tcn: it.tcn, pt: it.pt, img: it.img || "", fonte: it.fonte || "" } }; }
+function ensinar(it) { const k = chave(it.tcn); if (!P.srs[k]) P.srs[k] = { b: 0, d: maisDias(1), i: { tcn: it.tcn, pt: it.pt, img: it.img || "", foto: it.foto || "", fonte: it.fonte || "" } }; }
 const devidas = () => Object.entries(P.srs).filter(([, r]) => r.d <= hoje()).sort((a, b) => a[1].b - b[1].b || a[1].d.localeCompare(b[1].d));
 const jaSabe = t => !!P.srs[chave(t)];
 
@@ -942,7 +942,7 @@ sheet.addEventListener("click", e => {
   }
 });
 function cliqueF1(d) {
-  if (d.fav) { const k = d.fav, it = REG[k]; if (P.fav[k]) delete P.fav[k]; else if (it) { P.fav[k] = { tcn: it.tcn, pt: it.pt || "", img: it.img || "", t: it.t || null, u: it.u || (it.t ? V.u : null), fonte: it.fonte || "", quando: hoje() }; ensinar(it); } save(); return "keep"; }
+  if (d.fav) { const k = d.fav, it = REG[k]; if (P.fav[k]) delete P.fav[k]; else if (it) { P.fav[k] = { tcn: it.tcn, pt: it.pt || "", img: it.img || "", foto: it.foto || "", t: it.t || null, u: it.u || (it.t ? V.u : null), fonte: it.fonte || "", quando: hoje() }; ensinar(it); } save(); return "keep"; }
   if (d.rep) { abrirSheet("rep", d.rep); return true; }
   if (d.mem) { abrirSheet("mem", d.mem); return true; }
   return false;

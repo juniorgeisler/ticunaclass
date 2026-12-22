@@ -25,16 +25,16 @@ window.FASE1 = {
       { id: "tupanaaruore", tcn: "Tupanaarü Ore", pt: "a Bíblia (Palavra de Deus)", img: "📖", fonte: "FRA" }
     ] },
     { id: "b0-3", titulo: "Natureza", icone: "🌳", itens: [
-      { id: "dau", tcn: "daũ", pt: "céu", img: "☁️", fonte: "DIC" },
-      { id: "uacu", tcn: "üacü", pt: "sol", img: "☀️", fonte: "L100" },
-      { id: "eta", tcn: "ẽta", pt: "estrela", img: "⭐", fonte: "L100" },
-      { id: "napuu", tcn: "napuü", pt: "chuva", img: "🌧️", fonte: "L100" },
-      { id: "buanecu", tcn: "buanecü", pt: "vento", img: "🌬️", fonte: "L100" },
-      { id: "natu", tcn: "natü", pt: "rio", img: "🏞️", fonte: "L100" },
-      { id: "dea", tcn: "deá", pt: "água", img: "💧", fonte: "L100" },
-      { id: "naiwa", tcn: "naĩwa", pt: "floresta", img: "🌳", fonte: "L100" },
-      { id: "naane", tcn: "naane", pt: "terra, mundo", img: "🌎", fonte: "L100" },
-      { id: "uu", tcn: "üü", pt: "fogo", img: "🔥", fonte: "L100" }
+      { id: "dau", tcn: "daũ", foto: "img/b0/dau.jpg", pt: "céu", img: "☁️", fonte: "DIC" },
+      { id: "uacu", tcn: "üacü", foto: "img/b0/uacu.jpg", pt: "sol", img: "☀️", fonte: "L100" },
+      { id: "eta", tcn: "ẽta", foto: "img/b0/eta.jpg", pt: "estrela", img: "⭐", fonte: "L100" },
+      { id: "napuu", tcn: "napuü", foto: "img/b0/napuu.jpg", pt: "chuva", img: "🌧️", fonte: "L100" },
+      { id: "buanecu", tcn: "buanecü", foto: "img/b0/buanecu.jpg", pt: "vento", img: "🌬️", fonte: "L100" },
+      { id: "natu", tcn: "natü", foto: "img/b0/natu.jpg", pt: "rio", img: "🏞️", fonte: "L100" },
+      { id: "dea", tcn: "deá", foto: "img/b0/dea.jpg", pt: "água", img: "💧", fonte: "L100" },
+      { id: "naiwa", tcn: "naĩwa", foto: "img/b0/naiwa.jpg", pt: "floresta", img: "🌳", fonte: "L100" },
+      { id: "naane", tcn: "naane", foto: "img/b0/naane.jpg", pt: "terra, mundo", img: "🌎", fonte: "L100" },
+      { id: "uu", tcn: "üü", foto: "img/b0/uu.jpg", pt: "fogo", img: "🔥", fonte: "L100" }
     ] },
     { id: "b0-4", titulo: "Animais", icone: "🐕", itens: [
       { id: "airu", tcn: "airu", pt: "cachorro", img: "🐕", fonte: "MAN" },
