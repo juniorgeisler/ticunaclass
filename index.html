@@ -406,6 +406,7 @@ const CAMINHO = [
   { n: "Conhecer a pessoa", novo: 1, p: () => (window.NOVAS && NOVAS.conhecer ? NOVAS.conhecer.licoes.map((_, i) => ["nu", "conhecer:" + i]) : [["l", "e1-5"], ["l", "g-ser"], ["b0", "b0-7"], ["b0", "b0-5"], ["b0", "b0-8"]]) },
   { n: "Falar da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.biblia ? NOVAS.biblia.licoes.map((_, i) => ["nu", "biblia:" + i]) : [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]]) },
   { n: "Despedir e voltar", novo: 1, p: () => (window.NOVAS && NOVAS.despedir ? NOVAS.despedir.licoes.map((_, i) => ["nu", "despedir:" + i]) : [["l", "e1-7"], ["l", "e1-4"]]) },
+  { n: "Ir e vir", novo: 1, p: () => (window.NOVAS && NOVAS.ir ? NOVAS.ir.licoes.map((_, i) => ["nu", "ir:" + i]) : []) },
   { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
 ];
 const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);

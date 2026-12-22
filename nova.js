@@ -505,3 +505,80 @@ window.NOVAS.despedir = {
     ] }
   ]
 };
+
+window.NOVAS.ir = {
+  n: "Ir e vir",
+  fr: {
+    ngeta: { tcn: "Ngetá cuũ?", pt: "Aonde você vai?", fonte: "pdf" },
+    ngetane: { tcn: "Ngetá ne cuũ?", pt: "De onde você vem?", fonte: "pdf" },
+    ianewa: { tcn: "Ĩanewa cuũ?", pt: "Está indo para a cidade?", fonte: "pdf" },
+    comida: { tcn: "Õnaca' tchatae.", pt: "Vou comprar comida. (vou atrás de comida)", fonte: "A5" },
+    vou: { tcn: "Marü niĩ, ngéma tá tchaũ.", pt: "Tá bom, eu vou.", s: "lfb:32" },
+    vem: { tcn: "Düca! Ngéma ne naũ i ngẽma ãnegüetchaü̃.", pt: "Olha! Lá vem o sonhador. (os irmãos falando de José)", s: "lfb:14" },
+    balaao: { tcn: "Balaáü̃ rü norü búrumaã ga Moáanewa naũ.", pt: "Balaão foi com a jumenta dele para Moabe.", s: "lfb:28" },
+    naofoi: { tcn: "Nhu'ũtchi tama Moáanewa naũ ga Balaáü̃.", pt: "Por isso, Balaão não foi para Moabe.", s: "lfb:28" },
+    fugiu: { tcn: "Yemaca' Equítuanewa naũ ga Yeruboáü̃.", pt: "Por isso, Jeroboão foi para o Egito.", s: "lfb:45" },
+    longe: { tcn: "— Peca' nagutcha niĩ na Yerutcharéü̃wa peĩ.", pt: "Para vocês, é muito longe ir a Jerusalém.", s: "lfb:45" },
+    venham: { tcn: "Moü̃gu rü Tupanapatawa peĩ.", pt: "Amanhã, venham à casa de Deus (o tabernáculo).", s: "lfb:27" },
+    casa: { tcn: "Rü tá tchapataca' tchataegu.", pt: "Vou voltar para casa.", s: "lfb:28", foto: "img/b0/ipata.jpg" },
+    convite: { tcn: "Cuna tchau i torü Ngutaque'eca'.", pt: "Convido você para a nossa reunião.", fonte: "MAN", foto: "img/b0/ngutaque.jpg" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "ũ", nome: "ir", ordemCurta: "Lembre: para onde (com -wa) vem antes do verbo.",
+    dica: `Começos: <b>tcha</b> eu · <b>cu</b> você · <b>na</b> ele. Para onde vem <b>antes</b>, com -wa: <span lang="tca">Moáane<b>wa</b> naũ</span> = foi para Moabe. Com <b>ne</b> antes, é vir: <span lang="tca">Ngetá <b>ne</b> cuũ?</span> = de onde você vem? Para nós e vocês o som muda: <b>taĩ</b>, <b>peĩ</b>.`,
+    formas: [
+      { f: "tchaũ", pre: "tcha", quem: "eu", pt: "eu vou", fr: "vou" },
+      { f: "cuũ", pre: "cu", quem: "voce", pt: "você vai", fr: "ngeta" },
+      { f: "naũ", pre: "na", quem: "ele", pt: "ele vai", fr: "balaao" }
+    ] },
+  licoes: [
+    { t: "Aonde você vai?", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "No caminho, a pergunta mais comum é: aonde você vai? Leia em voz alta e toque nas palavras para ver o que querem dizer." },
+      { k: "frases", frs: ["ngeta", "ngetane", "ianewa", "comida"] },
+      { k: "ouvir", fr: "vou" },
+      { k: "ouvir", fr: "vem" },
+      { k: "qualimg", n: 5, ws: ["ĩpata", "ngutaque'e", "natü", "naane", "amücü", "pucü"] }
+    ] },
+    { t: "O verbo ir", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "vou" },
+      { k: "achar", fr: "balaao" },
+      { k: "achar", fr: "naofoi" },
+      { k: "achar", fr: "fugiu" },
+      { k: "padrao" },
+      { k: "frases", frs: ["venham", "longe"] },
+      { k: "quem", n: 3 },
+      { k: "forma", n: 3 },
+      { k: "trecho", v: "governo", i: 7, cena: "Um versículo da oração do Pai Nosso." }
+    ] },
+    { t: "Pedacinho -ca': para", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-ca'", cor: "#D2384B", regra: "-ca' = para (para onde, para quem, para quê)", exReg: "ĩpata → tchapata<b>ca'</b>: para a minha casa · õna → Õna<b>ca'</b> tchatae: vou atrás de comida · pe → Pe<b>ca'</b>: para vocês",
+        ex: [["casa", "tchapataca'"], ["comida", "Õnaca'"], ["longe", "Peca'"]] },
+      { k: "pedacinho", suf: "-ca'", palavras: ["cu", "Yeuwa", "ngutaque'e"] },
+      { k: "ouvir", fr: "fugiu" },
+      { k: "gemeas", frs: ["vou", "balaao", "ngeta"] }
+    ] },
+    { t: "Lugares: -wa e ne", tipo: "OUVIR E ENTENDER", min: 5, passos: [
+      { k: "intro", txt: "Para onde vai, com -wa: Moáanewa naũ (foi para Moabe). De onde vem, com ne: Ngéma ne naũ (lá vem ele). Ouça e repare." , btn: "Ouvir" },
+      { k: "ouvir", fr: "venham" },
+      { k: "ouvir", fr: "longe" },
+      { k: "ouvirimg", frs: ["casa", "vou", "venham"] }
+    ] },
+    { t: "Ir e vir", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["voce"], ["seta"]], fr: "ngeta", tarefa: "Pergunte aonde a pessoa vai.", tiles: ["Ngetá", "cuũ?"], extra: ["ne", "naũ"] },
+      { k: "montar", ideia: [["?"], ["seta"], ["voce"]], fr: "ngetane", tarefa: "Pergunte de onde a pessoa vem.", tiles: ["Ngetá", "ne", "cuũ?"], extra: ["tchaũ", "Õnaca'"] },
+      { k: "montar", ideia: [["eu"], ["seta"], ["txt", "🍲"]], fr: "comida", tarefa: "Diga que vai comprar comida.", tiles: ["Õnaca'", "tchatae."], extra: ["cuũ?", "Ngetá"] },
+      { k: "montar", ideia: [["eu"], ["txt", "👍"], ["seta"]], fr: "vou", tarefa: "Aceite o convite: tá bom, eu vou.", tiles: ["Marü", "niĩ,", "ngéma", "tá", "tchaũ."], extra: ["cuũ?", "naũ"] },
+      { k: "conversa", quem: "Vizinha", cena: "Encontrando uma vizinha no caminho.", obj: "saber aonde ela vai e convidar para a reunião.", abre: "cumprimente a vizinha.", falas: [
+        ["P", "Numaẽ! Guü̃ meü̃?", "Oi! Tudo bem?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Ngetá cuũ?", "Aonde você vai?"],
+        ["M", "Õnaca' tchatae.", "Vou comprar comida."],
+        ["P", "Cuna tchau i torü Ngutaque'eca'.", "Convido você para a nossa reunião."],
+        ["M", "Marü niĩ, ngéma tá tchaũ.", "Tá bom, eu vou."],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["ngeta", "ngetane", "vou"] }
+    ] }
+  ]
+};
