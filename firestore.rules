@@ -1,11 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Só as contas Google da lista podem entrar; cada uma lê e grava só o próprio progresso.
-    // A lista real de e-mails fica só no Firebase (não é publicada aqui).
+    // Qualquer conta Google (Gmail) pode entrar; cada uma lê e grava só o próprio progresso.
     match /curso/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid
-        && request.auth.token.email in ['EMAIL_1@gmail.com', 'EMAIL_2@gmail.com'];
+        && request.auth.token.email_verified == true;
+    }
+    // Botão "Erro?": quem entrou pode mandar um aviso; ninguém lê pelo site (só no console).
+    match /reportes/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if false;
     }
   }
 }

@@ -74,6 +74,28 @@ h1{font-size:28px}h2{font-size:20px}
 .lbl{font-size:11px;font-weight:600;color:var(--soft)}
 .banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px}
 .fig{width:48px;height:48px;border-radius:24px;background:#FFF0D9;color:var(--blue2);display:grid;place-items:center;flex:none}
+/* fase 1: barrinha, folha, carteira */
+.barra{display:flex;gap:6px;flex-wrap:wrap}
+.bb{min-height:40px;min-width:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);display:inline-flex;align-items:center;gap:5px;padding:0 10px;font-size:15px;font-weight:600;color:var(--ink)}
+.bb span{font-size:12px}.bb.on{background:var(--warnbg);border-color:var(--sun)}
+.sheetbg{position:fixed;inset:0;background:rgba(20,41,58,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheetbg[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px 24px;display:grid;gap:10px;max-height:88vh;overflow:auto}
+.emo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.emo button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:24px}
+.emo button[aria-pressed=true]{border:2px solid var(--blue);background:var(--okbg)}
+.vcard{display:grid;gap:12px;justify-items:center;text-align:center;padding:22px 16px}
+.vw{font-family:"Space Grotesk",sans-serif;font-size:32px;font-weight:700;line-height:1.15}
+.bigimg{line-height:1;display:block}
+body.comfab .main{padding-bottom:84px}
+.fab{position:fixed;right:max(14px,calc(50% - 266px));bottom:150px;z-index:6;min-height:48px;border-radius:24px;border:none;background:var(--ink);color:#fff;font-weight:700;padding:0 16px;box-shadow:0 4px 14px rgba(20,41,58,.3)}
+.tw-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tb{border-collapse:collapse;width:100%;font-size:14px}.tb th{background:var(--okbg);text-align:left;padding:8px;font-size:12px}.tb td{padding:8px;border-top:1px solid var(--line)}.tb td[lang]{font-weight:600}
+.fam{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);padding-top:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mapa{display:grid;gap:10px}.mapa .card{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.mapa .num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:18px;flex:none}
+details.jeitos summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
 /* barra de baixo */
 .nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:4px 4px 10px;z-index:5}
 .nav button{flex:1;min-height:56px;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);font-size:11px;font-weight:600}
@@ -213,6 +235,7 @@ body.jwr{background:var(--jw-bg)}
 <video id="vid" playsinline preload="metadata" class="hide"></video>
 <script src="firebase-config.js"></script>
 <script src="dados.js"></script>
+<script src="fase1.js"></script>
 <script src="dic.js"></script>
 <script src="lex.js"></script>
 <script src="reunioes.js"></script>
@@ -352,21 +375,33 @@ const NOMEDOC = { apostila: "APOSTILA · VIDA E MINISTÉRIO", sentinela: "A SENT
 
 function abaInicio() {
   const nome = (window.__auth && window.__auth.user && (window.__auth.user.displayName || "").split(" ")[0]) || "";
-  const u = P.ult, sem = semanaAtual();
+  const u = P.ult, sem = semanaAtual(), B0 = (window.FASE1 || {}).bloco0 || [];
   const e1 = C.etapa1.filter(l => P.feitas[l.id]).length, g = C.gram.filter(l => P.feitas[l.id]).length;
-  const prontos = C.temas.filter(t => t.pronto), feitos = prontos.filter(t => P.feitas["u:" + t.id]).length;
+  const feitos = C.temas.filter(t => P.feitas["u:" + t.id]).length, b0f = B0.filter(l => P.feitas[l.id]).length;
+  const prox0 = B0.find(l => !P.feitas[l.id]);
+  const nRev = Object.values(P.srs || {}).filter(r => r.d <= hoje()).length;
   const cont = u ? `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">CONTINUAR DE ONDE PAROU</div><div style="font-size:18px;font-weight:700">${esc(u.titulo)}</div><button class="btn sun" style="justify-self:start" data-cont="1">Continuar</button></div>`
-    : `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">COMECE POR AQUI</div><div style="font-size:18px;font-weight:700">Cumprimentar cada pessoa</div><button class="btn sun" style="justify-self:start" data-l="e1-1">Começar</button></div>`;
+    : `<div class="glass"><div style="font-size:12px;font-weight:700;letter-spacing:.05em;opacity:.85">COMECE POR AQUI</div><div style="font-size:18px;font-weight:700">Bloco 0 · ${esc(prox0 ? prox0.titulo : "")}</div><button class="btn sun" style="justify-self:start" ${prox0 ? `data-b0="${prox0.id}"` : 'data-l="e1-1"'}>Começar</button></div>`;
+  const blocos = [
+    ["0", "Sons e primeiras palavras", `${b0f} de ${B0.length} lições · com imagens`, B0.length ? b0f / B0.length : 0, 'data-go2="b0lista"', "#FFF0D9", "#8F5601"],
+    ["1", "Puxar conversa na porta", `Etapa 1: ${e1} de ${C.etapa1.length} · gramática: ${g} de ${C.gram.length}`, (e1 + g) / (C.etapa1.length + C.gram.length), 'data-aba="p"', "#DDEFFF", "#00508F"],
+    ["2", "As 10 conversas", `${feitos} de ${C.temas.length} com vídeo`, feitos / C.temas.length, 'data-aba="p"', "#DDEFFF", "#00508F"],
+    ["3", "Seja Feliz para Sempre", "com o áudio do livro · em breve", 0, "", "#EDF1F9", "#66758A"],
+    ["4", "Histórias da Bíblia", "com o áudio do livro · em breve", 0, "", "#EDF1F9", "#66758A"]];
   return `<div class="hero"><div class="row" style="justify-content:space-between"><div><div style="font-size:14px;opacity:.85">Numae${nome ? ", " + esc(nome) : ""}!</div><h1 style="font-size:26px">Aprender pregando</h1></div><div class="streak"><b style="font-family:'Space Grotesk';font-size:20px;display:block">${seguidos()}</b><span style="font-size:10px;font-weight:700">DIAS</span></div></div>${cont}</div>
   <div class="main">${window.__loginInfo || ""}
   <div class="eyebrow">HOJE</div>
-  <div class="grid2" style="gap:10px"><button data-aba="r" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Reunião da semana</span><span class="sub">${sem ? esc(sem.docs[0].title || sem.label) : "Apostila e Sentinela"}</span></button>
+  <div class="grid2" style="gap:10px"><button data-go2="revdia" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600;${nRev ? "border-color:var(--sun)" : ""}"><span style="font-weight:700;font-size:15px">Revisão do dia</span><span class="sub">${nRev ? nRev + " para revisar" : "tudo em dia"}</span></button>
+  <button data-cart="" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Carteira</span><span class="sub">pronomes, tabelas e frases prontas</span></button>
+  <button data-aba="r" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Reunião da semana</span><span class="sub">${sem ? esc(sem.docs[0].title || sem.label) : "Apostila e Sentinela"}</span></button>
   <button data-jogo="forca" style="text-align:left;display:grid;gap:4px;padding:14px;font-weight:600"><span style="font-weight:700;font-size:15px">Jogo do dia</span><span class="sub">Forca com palavras dos vídeos</span></button></div>
-  <div class="eyebrow" style="margin-top:6px">SEUS BLOCOS</div>
-  ${[["P", "Pregação com vídeos", `Etapa 1: ${e1} de ${C.etapa1.length} · conversas: ${feitos} de ${C.temas.length}`, (e1 + feitos) / (C.etapa1.length + C.temas.length), "p", "#DDEFFF", "#00508F"],
-     ["G", "Gramática", `${g} de ${C.gram.length} lições`, g / C.gram.length, "p", "#DCF5E8", "#047857"],
-     ["R", "Reuniões", sem ? `Esta semana: ${Math.round((pctDoc(sem.docs[0]) + pctDoc(sem.docs[1] || sem.docs[0])) / 2)}% lido` : "", sem ? (pctDoc(sem.docs[0]) + pctDoc(sem.docs[1] || sem.docs[0])) / 200 : 0, "r", "#FFF0D9", "#8F5601"]]
-    .map(([sg, n, sub, pc, aba, f, c]) => `<button class="card row" data-aba="${aba}" style="gap:14px;text-align:left;width:100%"><span style="width:46px;height:46px;border-radius:14px;background:${f};color:${c};display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:18px;flex:none">${sg}</span><span style="flex:1;display:grid;gap:4px"><b>${n}</b><span class="sub">${esc(sub)}</span><span class="bar5"><i style="width:${Math.round(pc * 100)}%;background:${c}"></i></span></span></button>`).join("")}
+  <div class="eyebrow" style="margin-top:6px">MAPA DO CURSO</div><div class="mapa">
+  ${blocos.map(([n, t, sub, pc, at, f, c]) => `<${at ? "button" : "div"} class="card" ${at} style="${at ? "" : "opacity:.7"}"><span class="num" style="background:${f};color:${c}">${n}</span><span style="flex:1;display:grid;gap:4px"><b>${t}</b><span class="sub">${esc(sub)}</span>${at ? `<span class="bar5"><i style="width:${Math.round(pc * 100)}%;background:${c}"></i></span>` : ""}</span>${at ? icoNext : ""}</${at ? "button" : "div"}>`).join("")}</div>
+  <details class="jeitos card"><summary>Outros jeitos de estudar</summary><div style="display:grid;gap:8px;padding-top:6px">
+    <button class="btn ghost" data-aba="p">Pelos vídeos de pregação</button>
+    <button class="btn ghost" data-cart="frases">Vou pregar amanhã: frases prontas</button>
+    <button class="btn ghost" data-go2="b0lista">Só vocabulário com imagens</button>
+    <p class="sub" style="margin:0">Pelos livros e Pelo assunto chegam com o áudio dos livros.</p></div></details>
   </div>`;
 }
 
@@ -584,6 +619,7 @@ function abaPerfil() {
   <div class="card" style="display:grid;gap:12px"><b>Por bloco</b>${bloco("Etapa 1 na porta", `${e1} de ${C.etapa1.length}`, e1 / C.etapa1.length, "#00508F")}${bloco("As 10 conversas", `${cv} de ${C.temas.length}`, cv / C.temas.length, "#00508F")}${bloco("Gramática", `${g} de ${C.gram.length}`, g / C.gram.length, "#047857")}${bloco("Reuniões", `${semLidas} semanas lidas`, Math.min(1, semLidas / 4), "#8F5601")}</div>
   <div class="card" style="display:grid;gap:10px"><b>Palavras para reforçar</b>${fracas.length ? `<div class="tiles">${fracas.map(w => `<span class="chip" style="background:var(--warnbg);color:var(--onsun)">${esc(w)}</span>`).join("")}</div><button class="btn sun" data-jogo="memoria">Treinar com o jogo da memória</button>` : `<p class="sub" style="margin:0">As palavras que você errar nos jogos e lições aparecem aqui.</p>`}</div>
   <div class="card" style="display:grid;gap:10px"><b>Conquistas</b>${conq.map(([n, s, ok]) => `<div class="row" style="gap:12px;opacity:${ok ? 1 : .5}"><span style="width:36px;height:36px;border-radius:18px;background:${ok ? "var(--sun)" : "var(--okbg)"};display:grid;place-items:center;font-weight:700">${ok ? "✓" : "·"}</span><div><div style="font-weight:600;font-size:14px">${n}</div><div class="sub">${s}</div></div></div>`).join("")}</div>
+  <button class="card tema" data-go2="caderno"><span class="n">★</span><span style="flex:1"><span style="display:block;font-weight:700">Meu caderno</span><span class="sub">${Object.keys(P.fav).length} favoritas · ${Object.keys(P.mem).length} gravadas · ${P.rep.length} erros reportados</span></span>${icoNext}</button>
   <div class="card" style="display:grid;gap:8px"><b>Arquivo</b><p class="sub" style="margin:0">A Trilha antiga continua aqui, com o progresso salvo neste aparelho.</p><a class="btn ghost" href="trilha/" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">Abrir a Trilha antiga</a></div></div>`;
 }
 
@@ -601,7 +637,7 @@ function licao1() {
     const intro = L.intro || (L.id === "e1-1" ? "Na porta, o cumprimento muda conforme quem atende. Toque nas palavras para ver a tradução." : "Perguntas do dia a dia para começar a conversa. Toque nas palavras para ver a tradução.");
     const chaves = L.chaves ? `<div class="card" style="display:grid;gap:8px"><div class="lbl">PALAVRAS DE PERGUNTA</div><div class="tiles">${L.chaves.map((c, i) => `<button data-rev="c${i}" style="${V["c" + i] ? "background:#DBEAFE" : ""}">${esc(c.tcn)}${V["c" + i] ? " · " + esc(c.pt) : ""}</button>`).join("")}</div></div>` : "";
     corpo = `<p class="sub" style="font-size:15px;margin:0">${esc(intro)}</p>${chaves}` +
-      L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}${cores(it.tcn, it.pt, "l" + i, it.gl)}${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}</div></div>`).join("") +
+      L.itens.map((it, i) => `<div class="card row" style="gap:12px">${fig(it.fig)}<div style="flex:1;display:grid;gap:4px">${it.nota ? `<div class="lbl">${esc(it.nota)}</div>` : ""}${cores(it.tcn, it.pt, "l" + i, it.gl)}${it.fonte ? `<div>${selo(it.fonte)}</div>` : ""}${barra({ tcn: it.tcn, pt: it.pt, fonte: it.fonte || L.fonte })}</div></div>`).join("") +
       `<div>${selo(L.fonte)} <span class="sub">${L.fonte === "pdf" ? '"Frases para iniciar conversas"' : L.fonte === "aula5" ? "Pronomes interrogativos" : "O rü e o verbo SER"}</span></div>`;
   } else {
     const q = L.quiz[passo - 1];
@@ -696,7 +732,7 @@ function uVocab(u, U, S) {
     return { html: `<div class="row" style="justify-content:space-between"><span class="sub">Palavra ${i + 1} de ${N}</span><span class="sub">depois: jogo</span></div><div class="bar5"><i style="width:${Math.round(100 * i / N)}%"></i></div>
       <div class="card" style="display:grid;gap:12px;justify-items:start"><div lang="tca" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700">${esc(v.tcn)}</div>
       <button class="btn ghost small" data-t="${v.a},${v.b}">▶ Ouvir no vídeo</button>
-      <button class="reveal${S.r ? " shown" : ""}" data-sv="r" style="font-size:17px">${S.r ? esc(v.pt) : "toque para ver o significado"}</button>${selo(v.fonte)}</div>
+      <button class="reveal${S.r ? " shown" : ""}" data-sv="r" style="font-size:17px">${S.r ? esc(v.pt) : "toque para ver o significado"}</button><div class="row" style="flex-wrap:wrap">${selo(v.fonte)}${jaSabe(v.tcn) ? '<span class="badge b-ok">já está na sua revisão</span>' : ""}</div>${barra({ tcn: v.tcn, pt: v.pt, fonte: v.fonte, u }, { mem: true })}</div>
       <p class="sub" style="margin:0">Ouça o trecho, ache a palavra e diga em voz alta.</p>`,
       foot: `<button class="btn sun" data-sv="proxV">${i + 1 < N ? "Próxima palavra" : "Agora o jogo"}</button>` };
   }
@@ -733,7 +769,7 @@ function uFrases(u, U, S) {
   if (S.f === "ver") {
     if (S.auto !== "v" + k) { S.auto = "v" + k; V.auto = [f.a, f.b]; }
     return { html: cab + `<div class="card" style="display:grid;gap:10px">${cores(falaTxt(u, k), f.pt, "f" + k)}
-      <div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>
+      <div class="row"><button class="btn blue small" style="flex:1" data-t="${f.a},${f.b}">Ouvir</button><button class="btn ghost small" style="flex:1" data-loop="${f.a},${f.b}">Repetir sem parar</button></div>${barra({ tcn: falaTxt(u, k), pt: f.pt, t: [f.a, f.b], u, fonte: f.fonte })}
       ${f.gram ? `<div class="row" style="flex-wrap:wrap;gap:6px">${f.gram.map(g => `<button class="btn ghost small" style="min-height:36px;font-size:12px;color:var(--blue)" data-l="${g}">ver na Gramática: ${esc(lic(g).titulo)}</button>`).join("")}</div>` : ""}</div>
       <p class="sub" style="margin:0">Veja e ouça. Toque nas palavras para ver a tradução e repita em voz alta.</p>`,
       foot: monta ? `<button class="btn sun" data-sv="montar">Agora só com áudio</button>` : prox };
@@ -781,7 +817,7 @@ function uConversa(u, U, S) {
 
 function uBonus(u, U) {
   return { html: `<p class="sub" style="margin:0">Frases dos livros sobre o mesmo assunto. Toque nas palavras para ver a tradução.</p>` +
-    U.bonus.map((b, i) => `<div class="card" style="display:grid;gap:6px">${cores(b.tcn, b.pt, "b" + i)}<div><span class="badge b-ok">✓ ${esc(b.fonte)}</span></div></div>`).join(""),
+    U.bonus.map((b, i) => `<div class="card" style="display:grid;gap:6px">${cores(b.tcn, b.pt, "b" + i)}<div><span class="badge b-ok">✓ ${esc(b.fonte)}</span></div>${barra({ tcn: b.tcn, pt: b.pt, fonte: b.fonte })}</div>`).join(""),
     foot: fimPasso(true, "Concluir unidade"), semPlayer: true };
 }
 
@@ -836,11 +872,203 @@ function conferir() {
   <button class="btn ghost" data-act="copiar">Copiar correções para mandar ao Claude</button><div class="msg ok" id="copmsg" aria-live="polite"></div></div>`;
 }
 
+
+/* ================= FASE 1: barrinha, memória, revisão, carteira, caderno, bloco 0 ================= */
+const F1 = window.FASE1 || { bloco0: [], carteira: [] };
+P.fav = P.fav || {}; P.mem = P.mem || {}; P.srs = P.srs || {}; P.rep = P.rep || [];
+const FONTE_NOME = { L100: "Lista de 100 palavras", FRA: "Frases da pregação", A1: "Aula 1", A2: "Aula 2", A4: "Aula 4", A5: "Aula 5", MAN: "Manual de sobrevivência", RES: "Resumo de pronomes", DIC: "Dicionário SIL", LIV: "livros", pdf: "seu PDF", video: "vídeo", aula4: "Aula 4", aula5: "Aula 5" };
+const chave = t => "k" + [...String(t).normalize("NFC").toLowerCase()].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36);
+const REG = {}; // itens desenhados nesta tela, por chave
+const ENS = {}; // palavras já ensinadas em algum lugar (para não ensinar de novo)
+// item: { tcn, pt, img?, fonte?, t?:[a,b], u? }
+function barra(it, o = {}) {
+  const k = chave(it.tcn); REG[k] = it;
+  const fav = !!P.fav[k], mem = P.mem[k];
+  return `<div class="barra" role="group" aria-label="Ações da frase">
+    ${it.t ? `<button class="bb" data-t="${it.t[0]},${it.t[1]}" aria-label="Ouvir">▶<span>Ouvir</span></button>` : ""}
+    <button class="bb${fav ? " on" : ""}" data-fav="${k}" aria-pressed="${fav}" aria-label="Favoritar">${fav ? "★" : "☆"}<span>${fav ? "Favorita" : "Favoritar"}</span></button>
+    ${o.mem ? `<button class="bb${mem ? " on" : ""}" data-mem="${k}" aria-label="Gravar na memória">${mem && mem.img ? mem.img : "✋"}<span>${mem ? "Gravada" : "Gravar"}</span></button>` : ""}
+    <button class="bb" data-rep="${k}" aria-label="Reportar erro">⚑<span>Erro?</span></button></div>`;
+}
+const imgDe = (it, s = 64) => it.img ? `<span class="bigimg" style="font-size:${s}px" aria-hidden="true">${it.img}</span>` : "";
+
+/* ---------- revisão espaçada ---------- */
+const DIAS = [1, 2, 4, 8, 16, 32, 64];
+const maisDias = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+function ensinar(it) { const k = chave(it.tcn); if (!P.srs[k]) P.srs[k] = { b: 0, d: maisDias(1), i: { tcn: it.tcn, pt: it.pt, img: it.img || "", fonte: it.fonte || "" } }; }
+const devidas = () => Object.entries(P.srs).filter(([, r]) => r.d <= hoje()).sort((a, b) => a[1].b - b[1].b || a[1].d.localeCompare(b[1].d));
+const jaSabe = t => !!P.srs[chave(t)];
+
+/* ---------- folha de baixo (reportar / gravar) ---------- */
+const sheet = document.createElement("div"); sheet.className = "sheetbg"; sheet.hidden = true; document.body.appendChild(sheet);
+const EMOJIS = ["🏠","🌳","🐟","💧","🔥","☀️","🌙","👤","👥","❤️","🙏","📖","🗣️","👀","✋","🚶","🍽️","🛶","🌧️","🐦","👶","⭐","❓","💬","☁️","👂","🤝","😄","😢","⛰️"];
+function abrirSheet(tipo, k) {
+  const it = REG[k] || (P.srs[k] && P.srs[k].i) || (P.fav[k]) || { tcn: "" };
+  sheet.dataset.k = k; sheet.dataset.tipo = tipo;
+  if (tipo === "rep") {
+    sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Reportar erro"><div class="row" style="justify-content:space-between"><b>Achou um erro?</b><button class="bb" data-sh="x" aria-label="Fechar">✕</button></div>
+      <div class="tcn" lang="tca">${esc(it.tcn)}</div><div class="sub">${esc(it.pt || "")}</div>
+      <div class="seg" role="group">${[["ouvi", "Ouvi diferente"], ["trad", "Tradução errada"], ["outro", "Outro"]].map(([v, n], i) => `<button data-sh="tipo" data-v="${v}" aria-pressed="${i === 0}">${n}</button>`).join("")}</div>
+      <label class="lbl" style="display:grid;gap:4px">Como você ouviu ou o que está errado<textarea id="reptxt" rows="3" style="border-radius:10px;border:1px solid var(--line2);padding:8px;font-size:16px">${esc(it.tcn)}</textarea></label>
+      <button class="btn sun" data-sh="enviar">Enviar</button><p class="sub" style="margin:0">Vai para a fila de correções. Quando for conferido, a correção vale para todos.</p></div>`;
+  } else {
+    const m = P.mem[k] || {};
+    sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Gravar na memória"><div class="row" style="justify-content:space-between"><b>Gravar na memória</b><button class="bb" data-sh="x" aria-label="Fechar">✕</button></div>
+      <div lang="tca" style="font-family:'Space Grotesk';font-size:28px;font-weight:700">${esc(it.tcn)}</div><div class="sub">${esc(it.pt || "")}</div>
+      <div class="lbl">1. ESCOLHA UMA IMAGEM PARA ELA</div><div class="emo">${EMOJIS.map(e => `<button data-sh="img" data-v="${e}" aria-pressed="${m.img === e}">${e}</button>`).join("")}</div>
+      <label class="lbl" style="display:grid;gap:4px">2. PARECE COM… (uma palavra em português que lembra o som)<input id="memtxt" value="${esc(m.parece || "")}" placeholder="parece com…" style="min-height:44px;border-radius:10px;border:1px solid var(--line2);padding:0 10px;font-size:16px"></label>
+      <div class="lbl">3. INVENTE UM GESTO e faça enquanto fala a palavra em voz alta, 3 vezes.</div>
+      <button class="btn sun" data-sh="gravar">Fiz o gesto</button></div>`;
+  }
+  sheet.hidden = false;
+}
+sheet.addEventListener("click", e => {
+  if (e.target === sheet) { sheet.hidden = true; return; }
+  const b = e.target.closest("button"); if (!b) return; const a = b.dataset.sh, k = sheet.dataset.k;
+  const it = REG[k] || (P.srs[k] && P.srs[k].i) || P.fav[k] || {};
+  if (a === "x") { sheet.hidden = true; return; }
+  if (a === "tipo" || a === "img") { b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+  if (a === "enviar") {
+    const tipo = (sheet.querySelector('[data-sh=tipo][aria-pressed=true]') || {}).dataset.v || "ouvi";
+    const r = { k, tcn: it.tcn, pt: it.pt || "", fonte: it.fonte || "", tipo, texto: document.getElementById("reptxt").value.trim(), quando: new Date().toISOString(), tela: V.tela + (V.u ? ":" + V.u : "") };
+    P.rep.unshift(r); save(); if (window.__reportar) window.__reportar(r);
+    sheet.querySelector(".sheet").innerHTML = `<div class="big" style="text-align:center">Obrigado!</div><p class="sub" style="text-align:center;margin:0">Seu aviso foi guardado em Meu caderno${window.__reportar ? " e enviado para a fila de correções" : ""}.</p><button class="btn sun" data-sh="x">Fechar</button>`;
+    return;
+  }
+  if (a === "gravar") {
+    const img = (sheet.querySelector('[data-sh=img][aria-pressed=true]') || {}).dataset;
+    P.mem[k] = { img: img && img.v || "", parece: document.getElementById("memtxt").value.trim(), tcn: it.tcn };
+    ensinar(it); save(); sheet.hidden = true; const y = scrollY; desenhar(); scrollTo(0, y); return;
+  }
+});
+function cliqueF1(d) {
+  if (d.fav) { const k = d.fav, it = REG[k]; if (P.fav[k]) delete P.fav[k]; else if (it) { P.fav[k] = { tcn: it.tcn, pt: it.pt || "", img: it.img || "", t: it.t || null, u: it.u || (it.t ? V.u : null), fonte: it.fonte || "", quando: hoje() }; ensinar(it); } save(); return "keep"; }
+  if (d.rep) { abrirSheet("rep", d.rep); return true; }
+  if (d.mem) { abrirSheet("mem", d.mem); return true; }
+  return false;
+}
+
+/* ---------- telas novas ---------- */
+const b0 = id => F1.bloco0.find(l => l.id === id);
+function b0lista() {
+  const feitas = F1.bloco0.filter(l => P.feitas[l.id]).length;
+  return top("BLOCO 0", "Sons e primeiras palavras") + `<div class="main">
+    <div class="bar5"><i style="width:${Math.round(100 * feitas / F1.bloco0.length)}%"></i></div>
+    <button class="card tema" data-cart="som"><span class="n">Aa</span><span style="flex:1"><span style="display:block;font-weight:700">Como se lê</span><span class="sub">ü, ẽ, a parada ', ng, T sem chiado</span></span>${icoNext}</button>
+    ${F1.bloco0.map((l, i) => `<button class="card tema${P.feitas[l.id] ? " done" : ""}" data-b0="${l.id}"><span class="n" style="font-size:22px">${P.feitas[l.id] ? "✓" : l.icone}</span><span style="flex:1"><span style="display:block;font-weight:700">${esc(l.titulo)}</span><span class="sub">${l.itens.length} palavras${P.feitas[l.id] ? " · feita" : ""}</span></span>${icoNext}</button>`).join("")}
+    <p class="sub" style="margin:0">As imagens ainda são provisórias: os cartões desenhados entram aos poucos.</p></div>`;
+}
+function b0licao() {
+  const L = b0(V.b), S = V.S || (V.S = {}), N = L.itens.length;
+  L.itens.forEach(it => ENS[chave(it.tcn)] = 1);
+  if (!S.f || S.f === "ver") {
+    const i = S.i || 0, it = L.itens[i];
+    return top("BLOCO 0 · " + L.titulo.toUpperCase(), `Palavra ${i + 1} de ${N}`) + `<div class="main"><div class="bar5"><i style="width:${Math.round(100 * i / N)}%"></i></div>
+      ${i === 0 && L.nota ? `<div class="banner" style="background:var(--okbg);color:var(--ink)">${esc(L.nota)}</div>` : ""}
+      <div class="card vcard">${imgDe(it, 96)}<div lang="tca" class="vw">${esc(it.tcn)}</div>
+      <button class="reveal${S.r ? " shown" : ""}" data-sv="r">${S.r ? esc(it.pt) : "toque para ver em português"}</button>
+      ${barra(it, { mem: true })}<div class="sub">fonte: ${esc(FONTE_NOME[it.fonte] || it.fonte)}${P.mem[chave(it.tcn)] && P.mem[chave(it.tcn)].parece ? " · parece com: " + esc(P.mem[chave(it.tcn)].parece) : ""}</div></div>
+      <p class="sub" style="margin:0">Olhe a imagem, diga a palavra em voz alta e toque em Gravar para guardar com um gesto.</p></div>
+      <div class="foot">${i > 0 ? `<button class="btn ghost" data-b0a="ant">Voltar</button>` : ""}<button class="btn sun" style="flex:2" data-b0a="prox">${i + 1 < N ? "Próxima" : "Agora o jogo"}</button></div>`;
+  }
+  // jogo: imagem → escolher a palavra em Ticuna (sem português)
+  if (!S.q) { S.q = shuf(L.itens.map((_, i) => i)); S.pts = 0; }
+  if (!S.q.length) return top("BLOCO 0 · " + L.titulo.toUpperCase(), "Pronto!") + `<div class="main"><div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">${S.pts} de ${N} de primeira!</div><p class="sub" style="margin:0">Essas palavras entram na sua revisão do dia.</p></div></div><div class="foot"><button class="btn sun" data-b0a="fim">Concluir</button></div>`;
+  const i = S.q[0], it = L.itens[i];
+  if (!S.ops || S.opsI !== S.n) { S.opsI = S.n; S.esc = null; S.ops = shuf([i, ...shuf(L.itens.map((_, j) => j).filter(j => j !== i)).slice(0, 3)]); }
+  const ok = S.esc == null ? null : S.esc === i;
+  return top("BLOCO 0 · JOGO", "Qual é a palavra?", `<span class="eyebrow">faltam ${S.q.length}</span>`) + `<div class="main"><div class="card vcard">${imgDe(it, 110)}</div>
+    ${S.ops.map(j => `<button lang="tca" class="opt${S.esc === j ? (j === i ? " ok" : " no") : ""}" data-b0o="${j}">${esc(L.itens[j].tcn)}</button>`).join("")}
+    ${msg(ok, "Isso! Diga em voz alta: " + esc(it.tcn), "Não é essa. Ela volta no fim.")}</div>
+    <div class="foot"><button class="btn sun" data-b0a="proxJ" ${travado(ok)}>Próxima</button></div>`;
+}
+function cliqueB0(d) {
+  const L = b0(V.b), S = V.S || (V.S = {});
+  if (d.sv === "r") { S.r = !S.r; return true; }
+  if (d.b0o !== undefined) { const j = +d.b0o, i = S.q[0]; if (S.esc === i) return true; S.esc = j; if (j === i) { acertou(L.itens[i].tcn); if (!S.err) S.pts++; } else { errou(L.itens[i].tcn); if (!S.err) { S.err = 1; S.q.push(i); } } save(); return true; }
+  const a = d.b0a; if (!a) return false;
+  if (a === "prox") { if ((S.i || 0) + 1 < L.itens.length) { S.i = (S.i || 0) + 1; S.r = false; } else S.f = "jogo"; }
+  else if (a === "ant") { S.i = Math.max(0, (S.i || 0) - 1); S.r = false; }
+  else if (a === "proxJ") { S.q.shift(); S.n = (S.n || 0) + 1; S.err = 0; }
+  else if (a === "fim") { L.itens.forEach(ensinar); P.feitas[L.id] = 1; const nx = F1.bloco0.find(l => !P.feitas[l.id]); if (P.ult && P.ult.o && P.ult.o.tela === "bloco0") P.ult = nx ? { titulo: "Bloco 0 · " + nx.titulo, o: { tela: "bloco0", b: nx.id, volta: P.ult.o.volta } } : null; save(); ir({ tela: "b0lista", volta: { tela: "home", aba: "i" } }); return "done"; }
+  scrollTo(0, 0); return true;
+}
+
+function revdia() {
+  const S = V.S || (V.S = {});
+  if (!S.q) S.q = devidas().slice(0, 15).map(([k]) => k);
+  if (!S.q.length) return top("REVISÃO DO DIA", "Tudo em dia!") + `<div class="main"><div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Nada para revisar agora.</div><p class="sub" style="margin:0">Faça uma lição nova ou favorite frases: elas entram aqui nos dias certos. Você tem ${Object.keys(P.srs).length} palavras e frases guardadas.</p></div></div><div class="foot"><button class="btn sun" data-act="voltar">Voltar</button></div>`;
+  const k = S.q[0], r = P.srs[k], it = r.i, m = P.mem[k];
+  return top("REVISÃO DO DIA", `Faltam ${S.q.length}`) + `<div class="main"><div class="card vcard">
+    ${m && m.img && !S.show ? `<span class="bigimg" style="font-size:40px;opacity:.55" aria-hidden="true">${m.img}</span>` : ""}
+    <div lang="tca" class="vw">${esc(it.tcn)}</div>
+    ${S.show ? `${imgDe(it, 80)}<div style="font-size:18px;font-weight:600">${esc(it.pt)}</div>${m && m.parece ? `<div class="sub">parece com: ${esc(m.parece)}</div>` : ""}` : `<p class="sub" style="margin:0">Você lembra o que quer dizer? Diga em voz alta e depois confira.</p>`}</div></div>
+    <div class="foot">${S.show ? `<button class="btn ghost" style="flex:1" data-rv="0">Não lembrei</button><button class="btn sun" style="flex:1" data-rv="1">Lembrei</button>` : `<button class="btn sun" data-rv="ver">Conferir</button>`}</div>`;
+}
+function cliqueRev(d) {
+  const S = V.S; if (d.rv == null) return false;
+  if (d.rv === "ver") { S.show = true; return true; }
+  const k = S.q.shift(), r = P.srs[k];
+  if (d.rv === "1") { r.b = Math.min(DIAS.length - 1, r.b + 1); r.d = maisDias(DIAS[r.b]); acertou(r.i.tcn); }
+  else { r.b = 0; r.d = maisDias(1); errou(r.i.tcn); if (!S.vol) S.vol = {}; if (!S.vol[k]) { S.vol[k] = 1; S.q.push(k); } }
+  S.show = false; P.dias[hoje()] = P.dias[hoje()] || 0; save(); return true;
+}
+
+function frasesHTML(lista, fonteDef) {
+  return lista.map(f => `<div class="card fr" style="display:grid;gap:6px">${cores(f.tcn, f.pt, "c" + chave(f.tcn))}${barra(Object.assign({ fonte: fonteDef }, f))}</div>`).join("");
+}
+function tabela(t) {
+  return `<div class="tw-wrap"><table class="tb"><thead><tr>${t.cab.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.linhas.map(l => `<tr>${l.map((c, i) => `<td${i ? ' lang="tca"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function carteira() {
+  const g = V.g && F1.carteira.find(x => x.id === V.g);
+  if (!g) {
+    const nf = Object.keys(P.fav).length;
+    return top("CARTEIRA", "Consulta rápida") + `<div class="main">
+      <label class="sr-only" for="busca">Buscar frase</label><input id="busca" type="search" placeholder="Buscar frase em Ticuna ou português…" value="${esc(V.busca || "")}" style="min-height:48px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font-size:16px">
+      <div id="bres"></div>
+      ${F1.carteira.map(x => `<button class="card tema" data-cart="${x.id}"><span style="flex:1"><span style="display:block;font-weight:700">${esc(x.titulo)}</span><span class="sub">${esc(x.sub)}</span></span>${icoNext}</button>`).join("")}
+      <button class="card tema" data-go2="caderno"><span style="flex:1"><span style="display:block;font-weight:700">★ Minhas favoritas</span><span class="sub">${nf} guardadas · e os erros que você reportou</span></span>${icoNext}</button></div>`;
+  }
+  let h = `<p class="sub" style="margin:0">Fonte: ${esc(g.fonte)}</p>`;
+  if (g.texto) h += `<div class="card">${esc(g.texto)}</div>`;
+  if (g.tabela) h += tabela(g.tabela);
+  if (g.tabela2) h += tabela(g.tabela2);
+  if (g.regra) h += `<div class="card" style="display:grid;gap:6px;border-color:var(--sun);border-width:2px"><b>${esc(g.regra.titulo)}</b><div>${esc(g.regra.texto)}</div>${cores(g.regra.exemplo.tcn, g.regra.exemplo.pt, "regra")}${barra(Object.assign({ fonte: "MAN" }, g.regra.exemplo))}</div>`;
+  if (g.grupos) h += g.grupos.map(x => `<div class="eyebrow" style="margin-top:6px">${esc(x.nome.toUpperCase())}</div>${frasesHTML(x.frases, "A2")}`).join("");
+  if (g.familias) h += g.familias.map(f => `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><b lang="tca" style="font-size:20px">${esc(f.fim)}</b><span class="sub">${esc(f.quer)}</span></div>${f.ex.map(([w, pecas, pt]) => `<div class="fam"><span lang="tca" style="font-weight:700">${esc(w)}</span><span class="sub">${esc(pecas)}</span><span>= ${esc(pt)}</span></div>`).join("")}</div>`).join("");
+  if (g.situacoes) h += `<div class="tiles">${g.situacoes.map((s, i) => `<button data-sit="${i}" aria-pressed="${(V.sit || 0) === i}" style="${(V.sit || 0) === i ? "background:var(--blue);color:#fff" : ""}">${esc(s.nome)}</button>`).join("")}</div>` + frasesHTML(g.situacoes[V.sit || 0].frases, "MAN");
+  if (g.frases) h += `<div class="eyebrow" style="margin-top:6px">EXEMPLOS</div>` + frasesHTML(g.frases, "A1");
+  return top("CARTEIRA", g.titulo).replace('data-act="voltar"', 'data-cart=""') + `<div class="main">${h}</div>`;
+}
+function buscaCarteira(q) {
+  const box = document.getElementById("bres"); if (!box) return; V.busca = q;
+  const n = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[ꞌ’']/g, "'");
+  if (q.trim().length < 2) { box.innerHTML = ""; return; }
+  const todas = [];
+  F1.carteira.forEach(g => { (g.frases || []).forEach(f => todas.push(f)); (g.grupos || []).forEach(x => x.frases.forEach(f => todas.push(f))); (g.situacoes || []).forEach(s => s.frases.forEach(f => todas.push(f))); });
+  [...C.etapa1, ...C.gram].forEach(l => (l.itens || []).forEach(f => todas.push(f)));
+  const r = todas.filter(f => n(f.tcn + " " + f.pt).includes(n(q))).slice(0, 12);
+  box.innerHTML = r.length ? `<div class="eyebrow">${r.length} RESULTADO${r.length > 1 ? "S" : ""}</div>` + frasesHTML(r, "MAN") : `<p class="sub">Nada encontrado.</p>`;
+}
+function caderno() {
+  const fav = Object.entries(P.fav), aba = V.cab || "fav";
+  const tabs = `<div class="seg" role="group">${[["fav", `Favoritas (${fav.length})`], ["mem", `Gravadas (${Object.keys(P.mem).length})`], ["rep", `Erros (${P.rep.length})`]].map(([k, n]) => `<button data-cab="${k}" aria-pressed="${aba === k}">${n}</button>`).join("")}</div>`;
+  let h = "";
+  if (aba === "fav") h = fav.length ? fav.map(([k, f]) => { REG[k] = f; return `<div class="card" style="display:grid;gap:6px">${f.img ? imgDe(f, 40) : ""}${cores(f.tcn, f.pt, "fv" + k)}${f.u && f.t ? `<button class="btn ghost small" style="justify-self:start" data-u="${f.u}">▶ Abrir no vídeo</button>` : ""}${barra(Object.assign({}, f, { t: null }))}</div>`; }).join("") : `<p class="sub">Toque em ☆ Favoritar em qualquer frase ou palavra do curso, da Carteira ou das lições. Ela aparece aqui e entra na revisão do dia.</p>`;
+  if (aba === "mem") h = Object.entries(P.mem).map(([k, m]) => `<div class="card row" style="gap:12px"><span style="font-size:34px">${m.img || "✋"}</span><div><div lang="tca" style="font-weight:700">${esc(m.tcn || "")}</div><div class="sub">${m.parece ? "parece com: " + esc(m.parece) : ""}</div></div></div>`).join("") || `<p class="sub">Nas palavras novas, toque em Gravar para guardar com imagem, gesto e "parece com…".</p>`;
+  if (aba === "rep") h = P.rep.map(r => `<div class="card" style="display:grid;gap:4px"><div class="row" style="justify-content:space-between"><span class="badge b-warn">${esc({ ouvi: "ouvi diferente", trad: "tradução errada", outro: "outro" }[r.tipo] || r.tipo)}</span><span class="sub">${esc(r.quando.slice(0, 10))}</span></div><div lang="tca" class="tcn">${esc(r.tcn)}</div>${r.texto && r.texto !== r.tcn ? `<div><span class="lbl">VOCÊ ESCREVEU</span> ${esc(r.texto)}</div>` : ""}<div class="sub">enviado · esperando conferência</div></div>`).join("") || `<p class="sub">Achou algo errado? Toque em ⚑ Erro? na frase.</p>`;
+  return top("MEU CADERNO", "Favoritas e anotações") + `<div class="main">${tabs}${h}</div>`;
+}
+
 function desenhar() {
-  const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor }[V.tela] || home;
+  const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor, carteira, caderno, revdia, b0lista, bloco0: b0licao }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
-  $app.innerHTML = T();
+  for (const k in REG) delete REG[k];
+  $app.innerHTML = T() + (["carteira", "leitor", "home"].includes(V.tela) ? "" : `<button class="fab" data-cart="" aria-label="Abrir a Carteira">Carteira</button>`);
+  const bu = document.getElementById("busca"); if (bu) { bu.oninput = () => buscaCarteira(bu.value); if (V.busca) buscaCarteira(V.busca); }
   document.body.classList.toggle("jwr", V.tela === "leitor");
+  document.body.classList.toggle("comfab", !["carteira", "leitor", "home"].includes(V.tela));
   if (V.tela !== "unidade") V.soAudio = false;
   if (document.getElementById("pscreen")) montarVideo(V.u || "governo");
   if (V.auto) { const [a, b] = V.auto; V.auto = null; loop = false; tocar(a, b); }
@@ -857,6 +1085,14 @@ $app.addEventListener("click", e => {
   const tw = e.target.closest("[data-tw]"); if (tw) { tocaPalavra(tw); return; }
   const wj = e.target.closest(".jw .w"); if (wj) { abrePalavra(wj); return; }
   const b = e.target.closest("button,[data-go]"); if (!b) return; const d = b.dataset;
+  const f1 = cliqueF1(d); if (f1) { if (f1 === "keep") { const y = scrollY; desenhar(); scrollTo(0, y); } return; }
+  if (V.tela === "bloco0") { const r = cliqueB0(d); if (r === true) { desenhar(); return; } if (r) return; }
+  if (V.tela === "revdia" && cliqueRev(d)) { desenhar(); return; }
+  if (d.cart !== undefined) { if (V.tela === "carteira") { V.g = d.cart; V.sit = 0; desenhar(); scrollTo(0, 0); } else ir({ tela: "carteira", g: d.cart, volta: V }); return; }
+  if (d.go2) { ir({ tela: d.go2, volta: V }); return; }
+  if (d.sit !== undefined) { V.sit = +d.sit; desenhar(); return; }
+  if (d.cab) { V.cab = d.cab; desenhar(); return; }
+  if (d.b0) { const L = b0(d.b0); P.ult = { titulo: "Bloco 0 · " + L.titulo, o: { tela: "bloco0", b: L.id, volta: { tela: "b0lista", volta: { tela: "home", aba: "i" } } } }; save(); ir({ tela: "bloco0", b: L.id, volta: { tela: "b0lista", volta: { tela: "home", aba: "i" } } }); return; }
   if (V.tela === "unidade" && V.parte && cliqueUnidade(d)) { desenhar(); return; }
   if (V.tela === "jogo" && cliqueJogo(d)) { desenhar(); return; }
   if (d.jogo) { novoJogo(d.jogo); return; }
@@ -882,12 +1118,12 @@ $app.addEventListener("click", e => {
   if (act === "replay") { if (V.trecho) tocar(V.trecho[0], V.trecho[1]); return; }
   if (act === "voltar") { ir(V.volta || { tela: "home", aba: "p" }); return; }
   if (act === "prox1") { V.passo++; V.esc = null; V.ops = null; desenhar(); scrollTo(0, 0); return; }
-  if (act === "fim1") { P.feitas[V.l] = 1; save(); ir(V.volta || { tela: "home", aba: "p" }); return; }
+  if (act === "fim1") { P.feitas[V.l] = 1; (lic(V.l).itens || []).forEach(ensinar); save(); ir(V.volta || { tela: "home", aba: "p" }); return; }
   if (act === "proxD") { V.k = (V.k || 0) + 1; V.ops = null; V.esc = null; desenhar(); return; }
   if (act === "jogoL") { P.feitas[V.l] = 1; save(); ir({ tela: "revisao", src: V.l, volta: { tela: "home", aba: "p" } }); return; }
   if (act === "apagar") { V.S.resp.pop(); V.S.ok = null; desenhar(); return; }
   if (act === "conferirM") { const S = V.S, k = S.k || 0, ws = palavrasF(V.u, k); S.ok = S.resp.map(j => ws[j]).join(" ") === ws.join(" "); if (S.ok) { P.falas[V.u + ":" + k] = 1; acertou(falaTxt(V.u, k)); } else if (S.resp.length === ws.length) errou(falaTxt(V.u, k)); save(); desenhar(); return; }
-  if (act === "fimP") { const n = V.parte, u = V.u; if ((P.up[u] || 0) < n) P.up[u] = n; if (n === 6) P.feitas["u:" + u] = 1; save(); pararTrecho(); V.parte = n < 6 ? n + 1 : 0; V.S = {}; desenhar(); scrollTo(0, 0); return; }
+  if (act === "fimP") { const n = V.parte, u = V.u; if ((P.up[u] || 0) < n) P.up[u] = n; if (n === 6) P.feitas["u:" + u] = 1; if (n === 2) C.unidades[u].vocab.forEach(v => ensinar({ tcn: v.tcn, pt: v.pt, fonte: v.fonte })); save(); pararTrecho(); V.parte = n < 6 ? n + 1 : 0; V.S = {}; desenhar(); scrollTo(0, 0); return; }
   if (act === "rpt") { P.lado = !P.lado; save(); const y = scrollY; desenhar(); scrollTo(0, y); return; }
   if (act === "rfs") { P.fs = Math.max(14, Math.min(28, (P.fs || 18) + +d.n)); save(); document.getElementById("jw").style.setProperty("--jw-fs", P.fs + "px"); return; }
   if (act === "wfecha") { document.getElementById("wsheet").hidden = true; document.querySelectorAll(".jw .w.sel").forEach(x => x.classList.remove("sel")); return; }
@@ -912,7 +1148,7 @@ if (!cfg || !cfg.apiKey || cfg.apiKey.startsWith("COLE")) {
   document.getElementById("gateBack").onclick = () => { document.getElementById("gate").hidden = true; };
   window.__iniciarLogin && window.__iniciarLogin();
 }
-window.__aplicarRemoto = r => { if (r) { P.feitas = Object.assign({}, r.feitas, P.feitas); P.aprov = Object.assign({}, r.aprov, P.aprov); save(); desenhar(); } };
+window.__aplicarRemoto = r => { if (r) { for (const k of ["feitas", "aprov", "fav", "mem", "srs"]) P[k] = Object.assign({}, r[k], P[k]); for (const [u, n] of Object.entries(r.up || {})) P.up[u] = Math.max(P.up[u] || 0, n); save(); desenhar(); } };
 window.__depoisLogin = () => { document.getElementById("gate").hidden = true; if (window.__depois) { ir(window.__depois); window.__depois = null; } };
 }
 </script>
@@ -921,7 +1157,7 @@ const cfg = window.FIREBASE_CONFIG;
 if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("COLE")) {
   const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
   const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-  const { getFirestore, doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  const { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
   const app = initializeApp(cfg), auth = getAuth(app), fs = getFirestore(app);
   document.getElementById("gateBtn").onclick = async () => {
     const p = new GoogleAuthProvider();
@@ -936,11 +1172,12 @@ if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("COLE")) {
       if (e && e.code === "permission-denied") {
         window.__auth.user = null; await signOut(auth);
         document.getElementById("gate").hidden = false;
-        document.getElementById("gateMsg").textContent = "A conta " + (user.email || "") + " ainda não tem acesso ao curso. Peça para o Junior liberar.";
+        document.getElementById("gateMsg").textContent = "A conta " + (user.email || "") + " não conseguiu salvar o progresso. Tente entrar de novo daqui a pouco.";
         return;
       }
     }
-    window.__sync = P => setDoc(ref, { feitas: P.feitas, aprov: P.aprov }).catch(() => {});
+    window.__sync = P => setDoc(ref, { feitas: P.feitas, aprov: P.aprov, fav: P.fav, mem: P.mem, srs: P.srs, up: P.up }).catch(() => {});
+    window.__reportar = r => addDoc(collection(fs, "reportes"), Object.assign({}, r, { uid: user.uid, email: user.email || "", criado: serverTimestamp() })).catch(() => {});
     window.__depoisLogin();
   });
 }
