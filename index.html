@@ -887,7 +887,6 @@ function barra(it, o = {}) {
   return `<div class="barra" role="group" aria-label="Ações da frase">
     ${it.t ? `<button class="bb" data-t="${it.t[0]},${it.t[1]}" aria-label="Ouvir">▶<span>Ouvir</span></button>` : ""}
     <button class="bb${fav ? " on" : ""}" data-fav="${k}" aria-pressed="${fav}" aria-label="Favoritar">${fav ? "★" : "☆"}<span>${fav ? "Favorita" : "Favoritar"}</span></button>
-    ${o.mem ? `<button class="bb${mem ? " on" : ""}" data-mem="${k}" aria-label="Gravar na memória">${mem && mem.img ? mem.img : "✋"}<span>${mem ? "Gravada" : "Gravar"}</span></button>` : ""}
     <button class="bb" data-rep="${k}" aria-label="Reportar erro">⚑<span>Erro?</span></button></div>`;
 }
 const imgDe = (it, s = 64) => it.foto ? `<img src="${esc(it.foto)}" alt="" style="width:${Math.round(s * 2.2)}px;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:2px solid var(--ink)">` : it.img ? `<span class="bigimg" style="font-size:${s}px" aria-hidden="true">${it.img}</span>` : "";
@@ -968,7 +967,7 @@ function b0licao() {
       <div class="card vcard">${imgDe(it, 96)}<div lang="tca" class="vw">${esc(it.tcn)}</div>
       <button class="reveal${S.r ? " shown" : ""}" data-sv="r">${S.r ? esc(it.pt) : "toque para ver em português"}</button>
       ${barra(it, { mem: true })}<div class="sub">fonte: ${esc(FONTE_NOME[it.fonte] || it.fonte)}${P.mem[chave(it.tcn)] && P.mem[chave(it.tcn)].parece ? " · parece com: " + esc(P.mem[chave(it.tcn)].parece) : ""}</div></div>
-      <p class="sub" style="margin:0">Olhe a imagem, diga a palavra em voz alta e toque em Gravar para guardar com um gesto.</p></div>
+      <p class="sub" style="margin:0">Olhe a imagem e diga a palavra em voz alta.</p></div>
       <div class="foot">${i > 0 ? `<button class="btn ghost" data-b0a="ant">Voltar</button>` : ""}<button class="btn sun" style="flex:2" data-b0a="prox">${i + 1 < N ? "Próxima" : "Agora o jogo"}</button></div>`;
   }
   // jogo: imagem → escolher a palavra em Ticuna (sem português)
@@ -1053,7 +1052,7 @@ function buscaCarteira(q) {
 }
 function caderno() {
   const fav = Object.entries(P.fav), aba = V.cab || "fav";
-  const tabs = `<div class="seg" role="group">${[["fav", `Favoritas (${fav.length})`], ["mem", `Gravadas (${Object.keys(P.mem).length})`], ["rep", `Erros (${P.rep.length})`]].map(([k, n]) => `<button data-cab="${k}" aria-pressed="${aba === k}">${n}</button>`).join("")}</div>`;
+  const tabs = `<div class="seg" role="group">${[["fav", `Favoritas (${fav.length})`], ["rep", `Erros (${P.rep.length})`]].map(([k, n]) => `<button data-cab="${k}" aria-pressed="${aba === k}">${n}</button>`).join("")}</div>`;
   let h = "";
   if (aba === "fav") h = fav.length ? fav.map(([k, f]) => { REG[k] = f; return `<div class="card" style="display:grid;gap:6px">${f.img ? imgDe(f, 40) : ""}${cores(f.tcn, f.pt, "fv" + k)}${f.u && f.t ? `<button class="btn ghost small" style="justify-self:start" data-u="${f.u}">▶ Abrir no vídeo</button>` : ""}${barra(Object.assign({}, f, { t: null }))}</div>`; }).join("") : `<p class="sub">Toque em ☆ Favoritar em qualquer frase ou palavra do curso, da Carteira ou das lições. Ela aparece aqui e entra na revisão do dia.</p>`;
   if (aba === "mem") h = Object.entries(P.mem).map(([k, m]) => `<div class="card row" style="gap:12px"><span style="font-size:34px">${m.img || "✋"}</span><div><div lang="tca" style="font-weight:700">${esc(m.tcn || "")}</div><div class="sub">${m.parece ? "parece com: " + esc(m.parece) : ""}</div></div></div>`).join("") || `<p class="sub">Nas palavras novas, toque em Gravar para guardar com imagem, gesto e "parece com…".</p>`;
@@ -1065,10 +1064,10 @@ function desenhar() {
   const T = { home, licao1, dialogo, unidade, revisao, conferir, jogo, leitor, carteira, caderno, revdia, b0lista, bloco0: b0licao }[V.tela] || home;
   vid.classList.add("hide"); document.body.appendChild(vid);
   for (const k in REG) delete REG[k];
-  $app.innerHTML = T() + (["carteira", "leitor", "home"].includes(V.tela) ? "" : `<button class="fab" data-cart="" aria-label="Abrir a Carteira">Carteira</button>`);
+  $app.innerHTML = T();
   const bu = document.getElementById("busca"); if (bu) { bu.oninput = () => buscaCarteira(bu.value); if (V.busca) buscaCarteira(V.busca); }
   document.body.classList.toggle("jwr", V.tela === "leitor");
-  document.body.classList.toggle("comfab", !["carteira", "leitor", "home"].includes(V.tela));
+  
   if (V.tela !== "unidade") V.soAudio = false;
   if (document.getElementById("pscreen")) montarVideo(V.u || "governo");
   if (V.auto) { const [a, b] = V.auto; V.auto = null; loop = false; tocar(a, b); }
