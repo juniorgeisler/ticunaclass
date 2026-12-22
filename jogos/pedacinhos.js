@@ -93,7 +93,7 @@
   .pd-fim .pd-estrelas{font-size:44px;letter-spacing:6px}
   .pd-lista{display:flex;flex-direction:column;gap:8px;width:100%}
   .pd-lista .pd-card{gap:4px}
-  .pd-guardar{border:none;background:none;font-weight:700;color:var(--blue,#00508F);font-size:14px;padding:6px 0;text-align:left}
+  .pd-som{border:none;background:#14293A;color:#fff!important;font-weight:700;font-size:13px;border-radius:20px;padding:6px 12px;min-height:34px;align-self:flex-start}.pd-guardar{border:none;background:none;font-weight:700;color:var(--blue,#00508F);font-size:14px;padding:6px 0;text-align:left}
   .pd-confete{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
   .pd-confete i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:pdCai 1.6s ease-in forwards}
   @keyframes pdCai{to{transform:translateY(110vh) rotate(540deg)}}
@@ -124,6 +124,21 @@
     c.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cores[i % cores.length]};animation-delay:${Math.random() * .5}s"></i>`).join("");
     document.body.appendChild(c); setTimeout(() => c.remove(), 2300);
   }
+
+  /* ---------- som das frases (sons.js: window.SONS[tcn] = [mp3, início, fim]) ---------- */
+  const somDe = t => { const S_ = window.SONS || {}; const k = String(t).replace(/[{}]/g, ""); return S_[k] || S_[k.trim()] || null; };
+  let auJ = null;
+  function tocar(t) {
+    const s_ = somDe(t); if (!s_) return;
+    if (typeof window.tocarFrase === "function") { window.tocarFrase(s_); return; }
+    if (!auJ) auJ = new Audio(); const [a, i, f] = s_; if (auJ.src !== a) auJ.src = a;
+    const go = () => { auJ.currentTime = i; auJ.play().catch(() => {}); };
+    auJ.ontimeupdate = () => { if (auJ.currentTime >= f) auJ.pause(); };
+    if (auJ.readyState >= 1) go(); else auJ.addEventListener("loadedmetadata", go, { once: true });
+  }
+  const botaoSom = t => somDe(t) ? `<button class="pd-som" data-som="${esc(String(t).replace(/[{}]/g, ""))}" aria-label="Ouvir a frase">▶ ouvir</button>` : "";
+  // ouvir funciona em qualquer tela do jogo
+  document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest(".pd-som"); if (b) { ev.stopPropagation(); tocar(b.dataset.som); } }, true);
 
   /* ---------- colorir pedacinhos em qualquer frase ---------- */
   function colorir(txt) {
@@ -164,7 +179,7 @@
           h += S.regra ? `<div class="pd-palco"><div class="pd-sub" style="font-weight:700">NOVO PEDACINHO</div>${bloco(s, "", "disabled")}<h2 style="text-align:center">${esc(p.sentido)}</h2><p style="margin:0;text-align:center">${esc(p.dica)}</p></div>
           <button class="pd-btn" data-a="intro">Ver ele mudando as palavras</button>`
           : `<div class="pd-sub" style="font-weight:700">REPARE NO QUE SE REPETE</div>
-          <div class="pd-lista">${p.frases.map(f => `<div class="pd-card"><div lang="tca" style="font-weight:700;font-size:18px">${fraseHTML(f, true, p.cor)}</div><div class="pd-sub">${esc(f.pt)}</div></div>`).join("")}</div>
+          <div class="pd-lista">${p.frases.map(f => `<div class="pd-card"><div lang="tca" style="font-weight:700;font-size:18px">${fraseHTML(f, true, p.cor)}</div><div class="pd-sub">${esc(f.pt)}</div>${botaoSom(f.tcn)}</div>`).join("")}</div>
           <button class="pd-btn" data-a="regra">O que o “${esc(sem(s))}” faz?</button>`;
         } else {
           const e = enc[S.i], [r, k] = partir(e.forma, s);
@@ -190,6 +205,7 @@
             <div class="pd-frase" lang="tca">${fraseHTML(f, feito, p.cor)}</div>
             ${feito ? "" : `<div class="pd-blocos">${S.opsUse.ops.map(x => bloco(x, "", `data-use="${esc(x)}"`)).join("")}</div>`}
           </div>
+          ${feito ? `<div style="display:flex;justify-content:center">${botaoSom(f.tcn)}</div>` : ""}
           <div class="pd-msg ${S.esc == null ? "" : feito ? "ok" : "no"}">${S.esc == null ? "Qual pedacinho completa a frase?" : feito ? "Isso! Leia a frase em voz alta." : `Não: ${esc(sem(S.esc))} é “${esc(peca(S.esc).nome)}”. Aqui precisa de “${esc(p.nome)}”.`}</div>
           ${feito ? `<button class="pd-guardar" data-a="guardar">${P.frases.some(x => x.tcn === f.tcn) ? "★ Guardada nas suas frases" : "☆ Guardar nas minhas frases"}</button>` : ""}
           <button class="pd-btn" data-a="proxUse" ${feito ? "" : "disabled"}>Continuar</button>`;
@@ -200,7 +216,7 @@
         if (!S.salvo) { S.salvo = 1; P.est[s] = Math.max(P.est[s] || 0, n); if (!P.rev[s]) P.rev[s] = { n: 0, due: Date.now() + DIA }; save(); confete(); vibrar([30, 40, 30]); if (o.aoTerminar) o.aoTerminar({ suf: s, estrelas: n, pontos: S.pts || 0 }); }
         h += `<div class="pd-fim">${bloco(s, "", "disabled")}${estrelas(n)}<h2>Você já usa o “${esc(sem(s))}”!</h2><div class="pd-sub">Caça: ${S.pts || 0} pontos · ${S.erros} ${S.erros === 1 ? "erro" : "erros"} na lição</div></div>
           <div class="pd-sub" style="font-weight:700">AGORA VOCÊ CONSEGUE DIZER</div>
-          <div class="pd-lista">${frases.map(f => `<div class="pd-card"><div lang="tca" style="font-weight:700;font-size:17px">${fraseHTML(f, true, p.cor)}</div><div class="pd-sub">${esc(f.pt)}</div></div>`).join("")}</div>
+          <div class="pd-lista">${frases.map(f => `<div class="pd-card"><div lang="tca" style="font-weight:700;font-size:17px">${fraseHTML(f, true, p.cor)}</div><div class="pd-sub">${esc(f.pt)}</div>${botaoSom(f.tcn)}</div>`).join("")}</div>
           <button class="pd-btn" data-a="sair">${o.textoFim || "Terminar"}</button>
           <button class="pd-btn ghost" data-a="denovo">Jogar de novo</button>`;
       }
@@ -437,7 +453,7 @@
         <div lang="tca" style="font-size:18px;font-weight:700">${chefeOk ? colorir(D.chefe.tcn) : esc(D.chefe.tcn).replace(/[^\s]/g, "•")}</div>
         <div class="pd-sub">${chefeOk ? esc(D.chefe.pt) + " Quatro pedacinhos numa frase que você usa na porta." : "Uma frase real da porta com 4 pedacinhos. Ela aparece aqui quando você souber 4."}</div></div>
       <div class="pd-sub" style="font-weight:700;margin-top:4px">MINHAS FRASES (${P.frases.length})</div>
-      ${P.frases.length ? `<div class="pd-lista">${P.frases.map(f => `<div class="pd-card"><div lang="tca" style="font-weight:700">${colorir(f.tcn.replace(/[{}]/g, ""))}</div><div class="pd-sub">${esc(f.pt)}</div></div>`).join("")}</div>` : `<div class="pd-sub">As frases que você guardar nos jogos ficam aqui, para usar na pregação.</div>`}
+      ${P.frases.length ? `<div class="pd-lista">${P.frases.map(f => `<div class="pd-card"><div lang="tca" style="font-weight:700">${colorir(f.tcn.replace(/[{}]/g, ""))}</div><div class="pd-sub">${esc(f.pt)}</div>${botaoSom(f.tcn)}</div>`).join("")}</div>` : `<div class="pd-sub">As frases que você guardar nos jogos ficam aqui, para usar na pregação.</div>`}
     `;
     const volta = () => { el.onclick = null; hub(el); scrollTo(0, 0); };
     el.onclick = ev => {

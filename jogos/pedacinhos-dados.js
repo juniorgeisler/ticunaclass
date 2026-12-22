@@ -37,6 +37,8 @@ window.PEDACINHOS = {
         { base: "internet", emoji: "🌐", pt0: "internet", forma: "internetwa", pt: "na internet", fonte: "MAN" }
       ],
       frases: [
+        { tcn: "Ta'acü nangupetüü̃ i ngẽma ngutaque'e{wa}?", pt: "O que acontece nessas reuniões?", onde: "Convite", fonte: "LIV" },
+        { tcn: "Yeuwa nanawa'e i cuma rü meẽtchiü̃ i naane{wa} cumaü̃.", pt: "Jeová quer que você viva no Paraíso (na terra)!", onde: "Estudo", fonte: "LIV" },
         { tcn: "Cuü̃ nangẽma wüi Biblía cupata{wa}?", pt: "Você tem uma Bíblia na sua casa?", onde: "Na porta", fonte: "MAN" },
         { tcn: "Tchi cunawa'egu cuü̃ tchanamu i curü Whatsapp{wa}.", pt: "Se você quiser, eu te envio no seu WhatsApp.", onde: "Na porta", fonte: "MAN" },
         { tcn: "Tupanaarü Ore{wa} nangẽma meẽtchi ucu'ẽgü.", pt: "A Bíblia tem bons conselhos.", onde: "Estudo", fonte: "MAN" }
@@ -57,7 +59,8 @@ window.PEDACINHOS = {
         { tcn: "Paatchica cu{maã} tchideatchaü̃!", pt: "Gostaria de falar com você rapidamente!", onde: "Na porta", fonte: "MAN" },
         { tcn: "Nhu'ma rü duü̃ü̃gü{maã} tideagü i Tupanaarü Oretchiga!", pt: "Hoje estamos falando com as pessoas sobre a Bíblia!", onde: "Na porta", fonte: "MAN" },
         { tcn: "Moẽ i curü dea. Tchoü̃ nameü̃ cu{maã} tchidea!", pt: "Obrigado pela conversa. Gostei de conversar com você!", onde: "Despedida", fonte: "MAN" },
-        { tcn: "Nhuãcü Yeuwa{maã} tideagü?", pt: "Como podemos conversar com Jeová?", onde: "Estudo", fonte: "LIV" }
+        { tcn: "Nhuãcü Yeuwa{maã} tideagü?", pt: "Como podemos conversar com Jeová?", onde: "Estudo", fonte: "LIV" },
+        { tcn: "Rü name togü{maã} peü i ngẽmatama penawa'e na pemaã naüü̃.", pt: "Tratem os outros como vocês querem ser tratados (lit. façam com os outros...).", onde: "História da Bíblia", fonte: "LIV" }
       ]
     },
     "-arü": {
