@@ -404,8 +404,8 @@ const CAMINHO = [
   { n: "Puxar conversa", novo: 1, p: () => (window.NOVAS && NOVAS.conversa ? NOVAS.conversa.licoes.map((_, i) => ["nu", "conversa:" + i]) : [["l", "e1-2"], ["b0", "b0-6"], ["b0", "b0-3"], ["b0", "b0-4"]]) },
   { n: "Oferecer e convidar", novo: 1, p: () => (window.NOVAS && NOVAS.querer ? NOVAS.querer.licoes.map((_, i) => ["nu", "querer:" + i]) : []) },
   { n: "Conhecer a pessoa", novo: 1, p: () => (window.NOVAS && NOVAS.conhecer ? NOVAS.conhecer.licoes.map((_, i) => ["nu", "conhecer:" + i]) : [["l", "e1-5"], ["l", "g-ser"], ["b0", "b0-7"], ["b0", "b0-5"], ["b0", "b0-8"]]) },
-  { n: "Falar da Bíblia", p: [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]] },
-  { n: "Despedir e voltar", p: [["l", "e1-7"], ["l", "e1-4"]] },
+  { n: "Falar da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.biblia ? NOVAS.biblia.licoes.map((_, i) => ["nu", "biblia:" + i]) : [["l", "g-ru"], ["l", "e1-3"], ["l", "e1-6"]]) },
+  { n: "Despedir e voltar", novo: 1, p: () => (window.NOVAS && NOVAS.despedir ? NOVAS.despedir.licoes.map((_, i) => ["nu", "despedir:" + i]) : [["l", "e1-7"], ["l", "e1-4"]]) },
   { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
 ];
 const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);
@@ -1150,7 +1150,7 @@ const NVP = {
     const alvo = p.alvo != null ? p.alvo : ws.findIndex(w => partesVerbo(w, raiz));
     if (S.esc === "resp") S.esc = alvo;
     const okk = S.esc === alvo;
-    const SUFN = { "gü": "mais de um", "gu": "se (com Tchi)", "ü̃": "ligação", "e": "mais de um" };
+    const SUFN = { "gü": "mais de um", "gu": "quando, se (com Ngẽguma, Tchi)", "ü̃": "ligação", "e": "mais de um" };
     return { ok: okk, html: `<div class="sub" style="font-size:15px">Ouça. Em que palavra está o verbo <b>${esc(U.verbo.nome)}</b>? Toque nela.</div>
       ${botaoSom(fr, p.fr)}
       <div class="card" style="display:flex;flex-wrap:wrap;gap:8px">${ws.map((w, i) => i === alvo && okk ? `<span style="font-size:20px;padding:6px 4px">${verboHTML(w, raiz)}</span>` : `<button class="bb" data-nvo="${i}" lang="tca" style="font-size:18px;${S.esc === i ? "border-color:#D97706;background:#FFFBEB" : ""}">${esc(w)}</button>`).join("")}</div>
