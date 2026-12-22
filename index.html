@@ -416,6 +416,16 @@ const CAMINHO = [
   { n: "Ajudar", novo: 1, p: () => (window.NOVAS && NOVAS.ajudar ? NOVAS.ajudar.licoes.map((_, i) => ["nu", "ajudar:" + i]) : []) },
   { n: "Ler e estudar", novo: 1, p: () => (window.NOVAS && NOVAS.ler ? NOVAS.ler.licoes.map((_, i) => ["nu", "ler:" + i]) : []) },
   { n: "Contar uma história da Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.historia ? NOVAS.historia.licoes.map((_, i) => ["nu", "historia:" + i]) : []) },
+  { n: "A criação e a natureza", novo: 1, p: () => (window.NOVAS && NOVAS.criacao ? NOVAS.criacao.licoes.map((_, i) => ["nu", "criacao:" + i]) : []) },
+  { n: "Nomes e o nome de Deus", novo: 1, p: () => (window.NOVAS && NOVAS.nomedeus ? NOVAS.nomedeus.licoes.map((_, i) => ["nu", "nomedeus:" + i]) : []) },
+  { n: "A morte e a esperança", novo: 1, p: () => (window.NOVAS && NOVAS.esperanca ? NOVAS.esperanca.licoes.map((_, i) => ["nu", "esperanca:" + i]) : []) },
+  { n: "Amigos", novo: 1, p: () => (window.NOVAS && NOVAS.amigos ? NOVAS.amigos.licoes.map((_, i) => ["nu", "amigos:" + i]) : []) },
+  { n: "Comer e beber", novo: 1, p: () => (window.NOVAS && NOVAS.comer ? NOVAS.comer.licoes.map((_, i) => ["nu", "comer:" + i]) : []) },
+  { n: "O tempo: chuva, sol e vento", novo: 1, p: () => (window.NOVAS && NOVAS.tempo ? NOVAS.tempo.licoes.map((_, i) => ["nu", "tempo:" + i]) : []) },
+  { n: "Estudar a Bíblia", novo: 1, p: () => (window.NOVAS && NOVAS.estudar ? NOVAS.estudar.licoes.map((_, i) => ["nu", "estudar:" + i]) : []) },
+  { n: "Contar o que aconteceu", novo: 1, p: () => (window.NOVAS && NOVAS.contar ? NOVAS.contar.licoes.map((_, i) => ["nu", "contar:" + i]) : []) },
+  { n: "A vida de Jesus", novo: 1, p: () => (window.NOVAS && NOVAS.jesusvida ? NOVAS.jesusvida.licoes.map((_, i) => ["nu", "jesusvida:" + i]) : []) },
+  { n: "Noé e a arca", novo: 1, p: () => (window.NOVAS && NOVAS.noe ? NOVAS.noe.licoes.map((_, i) => ["nu", "noe:" + i]) : []) },
   { n: "As 10 conversas", p: () => C.temas.filter(t => t.pronto).map(t => ["u", t.id]) }
 ];
 const camPassos = U => (typeof U.p === "function" ? U.p() : U.p);
