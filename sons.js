@@ -53,4 +53,11 @@ window.SONS = {"Yeuwa nanawa'e na namücü quiĩü̃.":["https://cfp2.jw-cdn.org
 "Rü ngẽmawena ta'acü nangupetüü̃?":["https://cfp2.jw-cdn.org/a/1036c6/2/o/lfb_TCN_003.mp3",62.88,65.4],
 "Ta'acü nawena nangupetüü̃?":["https://cfp2.jw-cdn.org/a/81d08f/2/o/lfb_TCN_008.mp3",147.66,149.46],
 "Wüi ga nguneü̃gu nüica yema nayema ga Ewa.":["https://cfp2.jw-cdn.org/a/5850dc4/2/o/lfb_TCN_006.mp3",5.69,9.23],
-"Cuma rü ta guü̃ i nguneü̃gu Yeuwaca' cuyumüẽü̃?":["https://cfp2.jw-cdn.org/a/d5452ac/1/o/lfb_TCN_075.mp3",202.96,206.7]};
+"Cuma rü ta guü̃ i nguneü̃gu Yeuwaca' cuyumüẽü̃?":["https://cfp2.jw-cdn.org/a/d5452ac/1/o/lfb_TCN_075.mp3",202.96,206.7],
+"Marü niĩ, ngéma tá tchaũ.":["https://cfp2.jw-cdn.org/a/b38ce37/1/o/lfb_TCN_039.mp3",112.58,114.5],
+"Düca! Ngéma ne naũ i ngẽma ãnegüetchaü̃.":["https://cfp2.jw-cdn.org/a/bc3d0b/3/o/lfb_TCN_019.mp3",57.06,60.6],
+"Balaáü̃ rü norü búrumaã ga Moáanewa naũ.":["https://cfp2.jw-cdn.org/a/8615e8/1/o/lfb_TCN_034.mp3",78.58,82.03],
+"Nhu'ũtchi tama Moáanewa naũ ga Balaáü̃.":["https://cfp2.jw-cdn.org/a/8615e8/1/o/lfb_TCN_034.mp3",47.51,51.29],
+"Yemaca' Equítuanewa naũ ga Yeruboáü̃.":["https://cfp2.jw-cdn.org/a/80fd6c/1/o/lfb_TCN_054.mp3",103.24,106.75],
+"— Peca' nagutcha niĩ na Yerutcharéü̃wa peĩ.":["https://cfp2.jw-cdn.org/a/80fd6c/1/o/lfb_TCN_054.mp3",212.35,215.68],
+"Moü̃gu rü Tupanapatawa peĩ.":["https://cfp2.jw-cdn.org/a/d393e8/1/o/lfb_TCN_033.mp3",47.77,50.17]};
