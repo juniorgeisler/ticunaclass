@@ -666,3 +666,613 @@ window.NOVAS.familia = {
     ] }
   ]
 };
+
+window.NOVAS.trabalho = {
+  n: "O dia e o trabalho",
+  fr: {
+    onde: { tcn: "Ngetá niĩ cupuracüü̃ i nhu'ma?", pt: "Onde você trabalhou hoje?", s: "lfb:33" },
+    caim: { tcn: "Caíü̃ rü naanewa napuracü, rü Abé rü carnéruarü dauruü̃ niĩ.", pt: "Caim trabalhava na terra, e Abel cuidava das ovelhas.", s: "lfb:4" },
+    maos: { tcn: "Rü tame'ẽmaã tapuracüe.", pt: "Trabalhamos com as nossas mãos.", s: "lff:7" },
+    eu: { tcn: "Rü nagutcha i Tupanaarü Ore nangu' erü tchapuracüü̃tchi rü tchipa'ü̃tchi.", pt: "Estudar a Bíblia é difícil, porque eu trabalho muito e fico muito cansado.", s: "lff:11" },
+    jeova: { tcn: "Yeuwa napuracüütchi.", pt: "Jeová trabalha bastante.", fonte: "LIV" },
+    importante: { tcn: "Rü puracü nameẽtchi niĩ.", pt: "O trabalho é muito importante.", fonte: "LIV" },
+    alegria: { tcn: "Tupana nanawa'e na taãẽmaã tapuracüe.", pt: "Deus quer que a gente trabalhe com alegria.", fonte: "LIV" },
+    notrabalho: { tcn: "Puracütchicawa rü ta ngúepataü̃wa.", pt: "No trabalho e também na escola.", fonte: "LIV" },
+    naane: { tcn: "Naanewa.", pt: "Na terra (na roça).", fonte: "LIV" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "puracü", nome: "trabalhar", ordemCurta: "Lembre: onde (com -wa) vem antes do verbo.",
+    dica: `<b>puracü</b> sozinho é <b>o trabalho</b>. Com o começo vira verbo: <b>tcha</b>puracü eu trabalho · <b>cu</b>puracü você · <b>na</b>puracü ele · <b>ta</b>puracü<b>e</b> nós (o -e no fim = vários).`,
+    formas: [
+      { f: "tchapuracü", pre: "tcha", quem: "eu", pt: "eu trabalho", fr: "eu" },
+      { f: "cupuracü", pre: "cu", quem: "voce", pt: "você trabalha", fr: "onde" },
+      { f: "napuracü", pre: "na", quem: "ele", pt: "ele trabalha", fr: "caim" },
+      { f: "tapuracüe", pre: "ta", quem: "nos", pt: "nós trabalhamos", fr: "maos" }
+    ] },
+  licoes: [
+    { t: "O dia de trabalho", tipo: "OUVIR E PALAVRAS", min: 6, passos: [
+      { k: "intro", txt: "Perguntar do trabalho e do dia é jeito fácil de puxar conversa. Comece ouvindo." },
+      { k: "ouvir", fr: "onde" },
+      { k: "ouvir", fr: "caim" },
+      { k: "frases", frs: ["importante", "alegria", "notrabalho"] },
+      { k: "qualimg", n: 5, ws: ["pa'mama", "yauanecü", "tchütacü", "nhu'ma", "nguneü̃", "naane"] }
+    ] },
+    { t: "O verbo trabalhar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "onde" },
+      { k: "achar", fr: "caim" },
+      { k: "achar", fr: "maos" },
+      { k: "achar", fr: "eu" },
+      { k: "padrao" },
+      { k: "frases", frs: ["jeova", "naane"] },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -tchi: muito", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-tchi", cor: "#6A1B9A", regra: "-tchi = muito, bastante (dá força à palavra)", exReg: "napuracü → napuracüü<b>tchi</b>: trabalha muito · name → nameẽ<b>tchi</b>: muito bom, importante · moẽ → Moẽ<b>tchi</b>: muito obrigado",
+        ex: [["jeova", "napuracüütchi"], ["eu", "tchapuracüü̃tchi"], ["importante", "nameẽtchi"]] },
+      { k: "pedacinho", suf: "-tchi", palavras: ["napora", "nangetchaü̃", "aicumaü̃"] },
+      { k: "ouvir", fr: "eu" },
+      { k: "gemeas", frs: ["onde", "caim", "maos"] }
+    ] },
+    { t: "Onde e quando", tipo: "OUVIR E ENTENDER", min: 5, passos: [
+      { k: "intro", txt: "Onde, com -wa: naane → naanewa (na terra), puracütchica → puracütchicawa (no lugar de trabalho). Quando: nhu'ma (hoje, agora), pa'mama (de manhã), tchütacü (de noite).", btn: "Ouvir" },
+      { k: "ouvir", fr: "onde" },
+      { k: "ouvir", fr: "maos" },
+      { k: "ouvirimg", frs: ["onde", "caim", "maos"] }
+    ] },
+    { t: "O dia e o trabalho", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["voce"], ["foto", "img/b0/nguneu.jpg"]], fr: "onde", tarefa: "Pergunte onde a pessoa trabalhou hoje.", tiles: ["Ngetá", "niĩ", "cupuracüü̃", "i", "nhu'ma?"], extra: ["napuracü", "tapuracüe"] },
+      { k: "montar", ideia: [["txt", "Yeuwa"], ["txt", "💪"]], fr: "jeova", tarefa: "Diga que Jeová trabalha bastante.", tiles: ["Yeuwa", "napuracüütchi."], extra: ["cupuracü", "puracü"] },
+      { k: "montar", ideia: [["nos"], ["txt", "🙌"]], fr: "maos", tarefa: "Diga que trabalhamos com as mãos.", tiles: ["Rü", "tame'ẽmaã", "tapuracüe."], extra: ["napuracü", "cupuracü"] },
+      { k: "conversa", quem: "Vizinho", cena: "Fim de tarde, o vizinho voltando do trabalho.", obj: "perguntar do trabalho dele.", abre: "cumprimente o vizinho.", falas: [
+        ["P", "Numaẽ! Guü̃ meü̃?", "Oi! Tudo bem?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Ngetá niĩ cupuracüü̃ i nhu'ma?", "Onde você trabalhou hoje?"],
+        ["M", "Naanewa.", "Na roça."],
+        ["P", "Rü puracü nameẽtchi niĩ.", "O trabalho é muito importante."],
+        ["M", "Moẽtchi. Wenaguarü!", "Obrigado. Até a próxima!"],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["onde", "importante", "jeova"] }
+    ] }
+  ]
+};
+
+window.NOVAS.pensar = {
+  n: "Pensar e dar opinião",
+  fr: {
+    acha: { tcn: "Ta'acügu curüĩnü?", pt: "O que você acha?", s: "lff:16" },
+    achaisso: { tcn: "Ta'acü nagu curüĩnü i ngẽmatchiga?", pt: "O que você acha disso?", s: "lff:11" },
+    assim: { tcn: "Ngẽgumarüü̃ ta nagu curüĩnü?", pt: "Você também pensa assim?", s: "lff:7" },
+    porque: { tcn: "Tü'cüü̃ ngẽmaãcü nagu curüĩnü?", pt: "Por que você acha isso?", s: "lff:7" },
+    eu: { tcn: "Tchaugügurica tcharüĩnü", pt: "Eu pensava só em mim mesmo.", s: "lff:16" },
+    ele: { tcn: "Ta'acü Tupana nagu narüĩnü i ngẽmatchiga?", pt: "O que Deus pensa disso?", s: "lff:13" },
+    eles: { tcn: "Ta'acü nagu narüĩnüe ga duü̃ü̃gü ga Juã́ũarü oretchiga?", pt: "O que as pessoas achavam da mensagem de João?", s: "lfb:73" },
+    nos: { tcn: "Naca' tarüĩnüẽ.", pt: "Nós prestamos atenção.", fonte: "MAN" },
+    opiniao: { tcn: "Ta'acü niĩ i curüĩnü i ngẽmatchiga?", pt: "Qual é a sua opinião sobre isso?", fonte: "MAN" },
+    japensou: { tcn: "Cuma marü nagu rüĩnü ngẽmatchiga?", pt: "Você já pensou nisso?", fonte: "MAN" },
+    verdade: { tcn: "Aicuma niĩ.", pt: "É verdade. Concordo.", fonte: "MAN" },
+    sera: { tcn: "E'na ngẽma aicuma niĩ?", pt: "Será que isso é verdade?", fonte: "A5" },
+    fogo: { tcn: "— Rü Yeuwaarü ore rü wüi üürüü̃ niĩ i tchawa ngẽmaü̃.", pt: "A mensagem de Jeová é como um fogo dentro de mim.", s: "lfb:57" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "rüĩnü", nome: "pensar, achar", ordemCurta: "Lembre: a pergunta (Ta'acü) e nagu (nisso) vêm antes do verbo.",
+    dica: `Começos: <b>tcha</b> eu · <b>cu</b> você · <b>na</b> ele · <b>ta</b> nós (e -e quando são vários). Quase sempre vem <b>nagu</b> antes: <span lang="tca">nagu curüĩnü</span> = você pensa nisso. <span lang="tca">Ta'acü<b>gu</b> curüĩnü?</span> = em que você pensa, o que você acha?`,
+    formas: [
+      { f: "tcharüĩnü", pre: "tcha", quem: "eu", pt: "eu penso", fr: "eu" },
+      { f: "curüĩnü", pre: "cu", quem: "voce", pt: "você pensa, acha", fr: "acha" },
+      { f: "narüĩnü", pre: "na", quem: "ele", pt: "ele pensa", fr: "ele" },
+      { f: "narüĩnüe", pre: "na", quem: "eles", pt: "eles pensam", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "O que você acha?", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Perguntar a opinião faz a conversa continuar. Depois de perguntar, escute. Comece ouvindo." },
+      { k: "ouvir", fr: "acha" },
+      { k: "ouvir", fr: "achaisso" },
+      { k: "ouvir", fr: "assim" },
+      { k: "frases", frs: ["opiniao", "japensou", "verdade", "sera"] },
+      { k: "ouvirimg", frs: ["acha", "achaisso", "assim"] }
+    ] },
+    { t: "O verbo pensar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "acha" },
+      { k: "achar", fr: "porque" },
+      { k: "achar", fr: "ele" },
+      { k: "achar", fr: "eu" },
+      { k: "achar", fr: "eles" },
+      { k: "padrao" },
+      { k: "frases", frs: ["nos"] },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -rüü̃: igual a, como", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-rüü̃", cor: "#6D4C41", regra: "-rüü̃ = igual a, como", exReg: "ngẽguma → Ngẽguma<b>rüü̃</b>: do mesmo jeito, assim · üü (fogo) → üü<b>rüü̃</b>: como um fogo",
+        ex: [["assim", "Ngẽgumarüü̃"], ["fogo", "üürüü̃"]] },
+      { k: "pedacinho", suf: "-rüü̃", palavras: ["Ngetchutchu", "Dawí", "ngẽguma"] },
+      { k: "ouvir", fr: "fogo" },
+      { k: "gemeas", frs: ["acha", "ele", "eles"] }
+    ] },
+    { t: "Concordar e perguntar de novo", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "trecho", v: "sofrimento", i: 14, audio: 1, cena: "Uma pessoa concorda com o que ouviu." },
+      { k: "trecho", v: "oracao", i: 4, cena: "Concordando na porta." },
+      { k: "ouvir", fr: "porque" },
+      { k: "ouvirimg", frs: ["porque", "ele", "eles"] }
+    ] },
+    { t: "Pensar e dar opinião", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["voce"]], fr: "acha", tarefa: "Pergunte o que a pessoa acha.", tiles: ["Ta'acügu", "curüĩnü?"], extra: ["narüĩnü", "Ngetá"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["txt", "="]], fr: "assim", tarefa: "Pergunte se ela também pensa assim.", tiles: ["Ngẽgumarüü̃", "ta", "nagu", "curüĩnü?"], extra: ["tcharüĩnü", "Ta'acü"] },
+      { k: "montar", ideia: [["txt", "✓"]], fr: "verdade", tarefa: "Concorde: é verdade.", tiles: ["Aicuma", "niĩ."], extra: ["Tama", "E'na"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["txt", "…"]], fr: "porque", tarefa: "Pergunte por que ela acha isso.", tiles: ["Tü'cüü̃", "ngẽmaãcü", "nagu", "curüĩnü?"], extra: ["Ta'acü", "narüĩnü"] },
+      { k: "conversa", quem: "Moradora", cena: "Na porta, falando da oração.", obj: "pedir a opinião e mostrar o que a Bíblia diz.", abre: "pergunte o que ela acha.", falas: [
+        ["P", "Ta'acü nagu curüĩnü i ngẽmatchiga?", "O que você acha disso?"],
+        ["M", "Tama nüü̃ tchacua'.", "Eu não sei."],
+        ["P", "Ta'acü Tupanaarü Ore nüü̃ niu ngẽmatchiga?", "O que a Bíblia diz sobre isso?"],
+        ["P", "Ngĩã nüü̃ tadaugü!", "Vamos ver!"],
+        ["M", "Aicuma niĩ.", "É verdade."],
+        ["P", "Ngẽgumarüü̃ ta nagu curüĩnü?", "Você também pensa assim?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["acha", "assim", "verdade"] }
+    ] }
+  ]
+};
+
+window.NOVAS.sentir = {
+  n: "Alegria, tristeza e medo",
+  fr: {
+    ele: { tcn: "Yeuwa rü namaã nataãẽ.", pt: "Jeová ficou feliz com eles.", s: "lfb:6" },
+    eles: { tcn: "Rü poraãcü nataãẽgü ga duü̃ü̃gü.", pt: "As pessoas ficaram muito felizes.", s: "lfb:67" },
+    nos: { tcn: "Nhuãcü tá tataãẽ i torü maü̃wa i nhu'ma?", pt: "Como podemos ter uma vida feliz agora?", s: "lff:25" },
+    voce: { tcn: "Nhuãcü tá aicuma cutaãẽ i curü maü̃wa?", pt: "Como a sua vida pode ser feliz de verdade?", s: "lff:25" },
+    quando: { tcn: "Yeuwa nataãẽ ega togümaã tideagu i ta'acütchiga nüü̃ tacua'gü", pt: "Jeová fica feliz quando contamos aos outros o que aprendemos.", s: "lff:14" },
+    anima: { tcn: "Ngẽma puracü tchoü̃ nataãẽẽẽ", pt: "Esse trabalho me deixa feliz.", s: "lff:21" },
+    texto: { tcn: "Nhaã werticurü tchoü̃ nataãẽẽẽ.", pt: "Esse texto me animou.", fonte: "MAN" },
+    triste: { tcn: "Ngẽmaca' Acóbu rü poraãcü nangetchaü̃ rü naauama.", pt: "Por isso Jacó ficou muito triste e chorou.", s: "lfb:14" },
+    pena: { tcn: "Nangetchaü̃ ngẽma.", pt: "Puxa, que pena.", fonte: "jw.org" },
+    medo: { tcn: "Tauca'ma pemuü̃ẽ!", pt: "Não tenham medo!", s: "lfb:22" },
+    mundo: { tcn: "Guü̃guma tchieü̃ nangupetü i naanewa.", pt: "Sempre tem coisa ruim acontecendo no mundo.", fonte: "jw.org" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "taãẽ", nome: "ficar feliz", ordemCurta: "Lembre: quem fica feliz vem primeiro, o verbo vem no fim.",
+    dica: `Começos: <b>cu</b> você · <b>na</b> ele · <b>ta</b> nós · <b>na…gü</b> eles. <span lang="tca">tama</span> antes = não: <span lang="tca">tama namaã nataãẽ</span> = não ficou feliz com eles. <span lang="tca">poraãcü</span> antes = muito.`,
+    formas: [
+      { f: "cutaãẽ", pre: "cu", quem: "voce", pt: "você fica feliz", fr: "voce" },
+      { f: "nataãẽ", pre: "na", quem: "ele", pt: "ele fica feliz", fr: "ele" },
+      { f: "tataãẽ", pre: "ta", quem: "nos", pt: "nós ficamos felizes", fr: "nos" },
+      { f: "nataãẽgü", pre: "na", quem: "eles", pt: "eles ficam felizes", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "Feliz, triste, com medo", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Falar do que a gente sente aproxima as pessoas. Aqui você ouve como se diz feliz, triste e com medo." },
+      { k: "ouvir", fr: "ele" },
+      { k: "ouvir", fr: "triste" },
+      { k: "ouvir", fr: "medo" },
+      { k: "frases", frs: ["mundo", "pena", "texto"] },
+      { k: "ouvirimg", frs: ["ele", "triste", "medo"] }
+    ] },
+    { t: "O verbo ficar feliz", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "ele" },
+      { k: "achar", fr: "eles" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "voce" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -ẽẽ: deixar feliz", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-ẽẽ", cor: "#AD1457", regra: "-ẽẽ = fazer ficar assim", exReg: "nataãẽ (fica feliz) → nataãẽ<b>ẽẽ</b> (deixa feliz, anima) · nacua' (sabe) → nacua'<b>ẽẽ</b> (ensina)",
+        ex: [["anima", "nataãẽẽẽ"], ["texto", "nataãẽẽẽ"]] },
+      { k: "pedacinho", suf: "-ẽẽ", palavras: ["nataãẽ", "nacua'", "napora"] },
+      { k: "ouvir", fr: "anima" },
+      { k: "gemeas", frs: ["ele", "anima", "eles"] }
+    ] },
+    { t: "Quando ele fica feliz", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "ouvir", fr: "quando" },
+      { k: "trecho", v: "preocupa", i: 4, cena: "A pessoa conta um problema. O que a publicadora responde?" },
+      { k: "trecho", v: "mundo", i: 6, audio: 1, cena: "Uma promessa da Bíblia: o que vai ter na terra?" },
+      { k: "ouvirimg", frs: ["quando", "nos", "voce"] }
+    ] },
+    { t: "Alegria, tristeza e medo", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["txt", "😟"]], fr: "pena", tarefa: "A pessoa contou um problema. Diga: puxa, que pena.", tiles: ["Nangetchaü̃", "ngẽma."], extra: ["nataãẽ", "Aicuma"] },
+      { k: "montar", ideia: [["eu"], ["txt", "😊"]], fr: "texto", tarefa: "Diga que esse texto animou você.", tiles: ["Nhaã", "werticurü", "tchoü̃", "nataãẽẽẽ."], extra: ["cuü̃", "nataãẽ"] },
+      { k: "montar", ideia: [["voces"], ["nao"], ["txt", "😨"]], fr: "medo", tarefa: "Diga às pessoas: não tenham medo!", tiles: ["Tauca'ma", "pemuü̃ẽ!"], extra: ["namuü̃ẽ", "Tama"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["txt", "😊"]], fr: "voce", tarefa: "Pergunte como a vida dela pode ser feliz de verdade.", tiles: ["Nhuãcü", "tá", "aicuma", "cutaãẽ", "i", "curü", "maü̃wa?"], extra: ["tataãẽ", "Ta'acü"] },
+      { k: "conversa", quem: "Vizinho", cena: "O vizinho está preocupado com os problemas do mundo.", obj: "mostrar que se importa e animar com um texto.", abre: "o vizinho fala primeiro.", falas: [
+        ["M", "Guü̃guma tchieü̃ nangupetü i naanewa.", "Sempre tem coisa ruim acontecendo no mundo."],
+        ["P", "Nangetchaü̃ ngẽma.", "Puxa, que pena."],
+        ["P", "Ta'acü Tupanaarü Ore nüü̃ niu ngẽmatchiga?", "O que a Bíblia diz sobre isso?"],
+        ["M", "Tama nüü̃ tchacua'.", "Eu não sei."],
+        ["P", "Nhuãcü tá aicuma cutaãẽ i curü maü̃wa?", "Como a sua vida pode ser feliz de verdade?"],
+        ["M", "Nhaã werticurü tchoü̃ nataãẽẽẽ.", "Esse texto me animou."],
+        ["P", "Wenaguarü!", "Até a próxima!"]
+      ] },
+      { k: "levar", frs: ["pena", "texto", "medo"] }
+    ] }
+  ]
+};
+
+window.NOVAS.orar = {
+  n: "Orar",
+  fr: {
+    eu: { tcn: "Wiyaewena, tchayumüẽ.", pt: "Depois do cântico, eu faço a oração.", fonte: "MAN" },
+    vamos: { tcn: "Ü̃pa, ngĩã tayumüẽ.", pt: "Antes, vamos orar.", fonte: "MAN" },
+    ele: { tcn: "Cornériu rü Yeuwaü̃ nayaõ rü guü̃guma nayumüẽ.", pt: "Cornélio acreditava em Jeová e sempre orava.", s: "lfb:97" },
+    nos: { tcn: "Ngẽguma tayumüẽgügu rü Yeuwamaã tideagü.", pt: "Quando oramos, falamos com Jeová.", s: "lff:8" },
+    voces: { tcn: "Guü̃guma peyumüẽgü!", pt: "Nunca parem de orar!", s: "lfb:82" },
+    eles: { tcn: "Nümagü rü guü̃guma ínangutaque'eẽẽgü rü nayumüẽgü.", pt: "Eles sempre se reuniam e oravam.", s: "lfb:93" },
+    escuta: { tcn: "E'na guü̃ma i yumüẽgü naĩnüü̃ ya Tupana?", pt: "Será que Deus escuta todas as orações?", s: "lff:9" },
+    quem: { tcn: "Teéca' tá iyumüẽgü rü ta'acütchiga?", pt: "Para quem devemos orar, e sobre o quê?", s: "lff:9" },
+    tudo: { tcn: "Natchiga i guü̃ma i Yeuwamaã tayumüẽgü.", pt: "Podemos orar sobre qualquer assunto.", s: "lff:9" },
+    quer: { tcn: "Ta'acütchiga i yumüẽgu quideatchaü̃?", pt: "Sobre que coisas você gostaria de orar?", s: "lff:9" },
+    pedi: { tcn: "Tchorü yumüẽwa Yeuwaca' itchaca na tama tchamuü̃ca'", pt: "Na minha oração, pedi coragem a Jeová.", s: "lff:22" },
+    sobre: { tcn: "Ta'acütchiga quiu i curü yumüẽgüwa?", pt: "Sobre que coisas você fala nas suas orações?", s: "lfb:82" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "yumüẽ", nome: "orar", ordemCurta: "Lembre: com quem e quando vêm antes; o verbo fica no fim.",
+    dica: `Começos: <b>tcha</b> eu · <b>na</b> ele · <b>ta…gü</b> nós · <b>pe…gü</b> vocês · <b>na…gü</b> eles. <span lang="tca">yumüẽ</span> sozinho é a oração: <span lang="tca">tchorü yumüẽ</span> = minha oração. <span lang="tca">Ngĩã tayumüẽ</span> = vamos orar.`,
+    formas: [
+      { f: "tchayumüẽ", pre: "tcha", quem: "eu", pt: "eu oro", fr: "eu" },
+      { f: "nayumüẽ", pre: "na", quem: "ele", pt: "ele ora", fr: "ele" },
+      { f: "tayumüẽgü", pre: "ta", quem: "nos", pt: "nós oramos", fr: "nos" },
+      { f: "peyumüẽgü", pre: "pe", quem: "voces", pt: "vocês oram", fr: "voces" },
+      { f: "nayumüẽgü", pre: "na", quem: "eles", pt: "eles oram", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "Vamos orar", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Na reunião e no estudo a gente ora junto. Aqui você aprende a convidar para orar e a conversar sobre a oração." },
+      { k: "frases", frs: ["vamos", "eu"] },
+      { k: "ouvir", fr: "nos" },
+      { k: "ouvir", fr: "escuta" },
+      { k: "ouvir", fr: "voces" },
+      { k: "ouvirimg", frs: ["nos", "escuta", "voces"] }
+    ] },
+    { t: "O verbo orar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "ele" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "voces" },
+      { k: "achar", fr: "eles" },
+      { k: "achar", fr: "eu" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -tchaü̃: querer", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-tchaü̃", cor: "#3949AB", regra: "-tchaü̃ = querer (fazer)", exReg: "quidea (você fala) → quidea<b>tchaü̃</b> (você quer falar) · tchidea → tchidea<b>tchaü̃</b> (eu quero falar)",
+        ex: [["quer", "quideatchaü̃"]] },
+      { k: "pedacinho", suf: "-tchaü̃", palavras: ["tchidea", "tchanaã", "cucua'"] },
+      { k: "ouvir", fr: "quer" },
+      { k: "gemeas", frs: ["nos", "voces", "eles"] }
+    ] },
+    { t: "Para quem e sobre o quê", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "trecho", v: "oracao", i: 3, audio: 1, cena: "Um texto da Bíblia sobre a oração. Escute." },
+      { k: "trecho", v: "oracao", i: 6, cena: "Na porta, a moradora pergunta sobre as línguas." },
+      { k: "ouvir", fr: "quem" },
+      { k: "ouvir", fr: "tudo" },
+      { k: "frases", frs: ["pedi", "sobre"] },
+      { k: "ouvirimg", frs: ["quem", "tudo", "quer"] }
+    ] },
+    { t: "Orar", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["nos"], ["txt", "🙏"]], fr: "vamos", tarefa: "Antes do estudo, convide: vamos orar.", tiles: ["Ü̃pa,", "ngĩã", "tayumüẽ."], extra: ["nayumüẽ", "Wiyaewena,"] },
+      { k: "montar", ideia: [["?"], ["voce"], ["txt", "🙏"]], fr: "quer", tarefa: "Pergunte sobre o que a pessoa gostaria de orar.", tiles: ["Ta'acütchiga", "i", "yumüẽgu", "quideatchaü̃?"], extra: ["Teéca'", "tchidea"] },
+      { k: "montar", ideia: [["?"], ["txt", "👂"]], fr: "escuta", tarefa: "Pergunte: será que Deus escuta todas as orações?", tiles: ["E'na", "guü̃ma", "i", "yumüẽgü", "naĩnüü̃", "ya", "Tupana?"], extra: ["tayumüẽgü", "Ta'acü"] },
+      { k: "montar", ideia: [["voces"], ["txt", "🙏"]], fr: "voces", tarefa: "Anime a família: nunca parem de orar!", tiles: ["Guü̃guma", "peyumüẽgü!"], extra: ["nayumüẽgü", "Tama"] },
+      { k: "conversa", quem: "Estudante", cena: "No fim do estudo, você vai orar com a estudante.", obj: "convidar para orar e perguntar sobre o que ela quer orar.", abre: "convide para orar.", falas: [
+        ["P", "Ü̃pa, ngĩã tayumüẽ.", "Antes, vamos orar."],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Ta'acütchiga i yumüẽgu quideatchaü̃?", "Sobre que coisas você gostaria de orar?"],
+        ["M", "E'na guü̃ma i yumüẽgü naĩnüü̃ ya Tupana?", "Será que Deus escuta todas as orações?"],
+        ["P", "Natchiga i guü̃ma i Yeuwamaã tayumüẽgü.", "Podemos orar sobre qualquer assunto."],
+        ["P", "Ngẽguma tayumüẽgügu rü Yeuwamaã tideagü.", "Quando oramos, falamos com Jeová."],
+        ["M", "Aicuma niĩ.", "É verdade."]
+      ] },
+      { k: "levar", frs: ["vamos", "quer", "nos"] }
+    ] }
+  ]
+};
+
+window.NOVAS.ouvir = {
+  n: "Ouvir e obedecer",
+  fr: {
+    ele: { tcn: "Ngetchutchu guü̃guma Yeuwaga naĩnü.", pt: "Jesus obedeceu a Jeová em tudo.", s: "lff:16" },
+    jovem: { tcn: "Yútche rü Tupanaga naĩnü", pt: "Um jovem que obedeceu a Deus (José)", s: "lfb:14" },
+    eles: { tcn: "Abraáü̃ rü Tchára naga naĩnüe ya Yeuwa", pt: "Abraão e Sara obedeceram a Jeová", s: "lfb:8" },
+    nao: { tcn: "Adáü̃ rü Ewa rü tama Tupanaga naĩnüe.", pt: "Adão e Eva não obedeceram a Deus.", s: "lfb:3" },
+    voce: { tcn: "Pa Tchaunatü, nüü̃ tchacua' rü guü̃guma tchoü̃ cuĩnü.", pt: "Pai, eu sei que o senhor sempre me ouve.", s: "lfb:86" },
+    ela: { tcn: "Notürü Tchára rü nüü̃ iĩnü ga norü dea.", pt: "Sara estava ouvindo a conversa deles.", s: "lfb:9" },
+    ouviu: { tcn: "Curü yumüẽgü rü Tupana marü cuü̃́ nüü̃ naĩnü.", pt: "Deus ouviu as suas orações.", s: "lfb:97" },
+    viu: { tcn: "Düca! Yeuwa aicuma nüü̃ naĩnü ga Daniéarü yumüẽ!", pt: "Viu só? Jeová ouviu mesmo a oração de Daniel!", s: "lfb:60" },
+    entendeu: { tcn: "Marü meã nüü̃ cuĩnü?", pt: "Você entendeu bem? (Para você está certo isso?)", fonte: "MAN" },
+    so: { tcn: "Nüma rü Yeuwaü̃icatama nicua'üü̃.", pt: "Ele adorava só a Jeová.", s: "lfb:8" },
+    sozinho: { tcn: "— Rü düca, tama cuicatama.", pt: "— Veja, você não está sozinho.", s: "lfb:47" },
+    soeu: { tcn: "— Erü tchaicatama cuü̃ tchicua'üü̃, nhanagürü.", pt: "— Só eu adoro o Senhor — disse ele.", s: "lfb:47" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "ĩnü", nome: "ouvir, obedecer", ordemCurta: "Lembre: a quem se obedece vem antes, com -ga (Tupana-ga); o verbo fica no fim.",
+    dica: `Começos: <b>cu</b> você · <b>na</b> ele · <b>i</b> ela · <b>na…e</b> eles. <span lang="tca">nüü̃ naĩnü</span> = ele ouve. <span lang="tca">Tupana<b>ga</b> naĩnü</span> = ele ouve a voz de Deus, obedece. <span lang="tca">tama</span> antes = não obedece.`,
+    formas: [
+      { f: "cuĩnü", pre: "cu", quem: "voce", pt: "você ouve", fr: "voce" },
+      { f: "naĩnü", pre: "na", quem: "ele", pt: "ele ouve, obedece", fr: "ele" },
+      { f: "iĩnü", pre: "i", quem: "ela", pt: "ela ouve", fr: "ela" },
+      { f: "naĩnüe", pre: "na", quem: "eles", pt: "eles ouvem, obedecem", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "Ouvir a voz de Deus", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Em Ticuna, ouvir e obedecer é o mesmo verbo: ouvir a voz de alguém é fazer o que ele diz. Comece ouvindo." },
+      { k: "ouvir", fr: "ele" },
+      { k: "ouvir", fr: "eles" },
+      { k: "ouvir", fr: "nao" },
+      { k: "frases", frs: ["entendeu"] },
+      { k: "ouvirimg", frs: ["ele", "eles", "nao"] }
+    ] },
+    { t: "O verbo ouvir", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "jovem" },
+      { k: "achar", fr: "voce" },
+      { k: "achar", fr: "ela" },
+      { k: "achar", fr: "eles" },
+      { k: "achar", fr: "ouviu" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -icatama: só", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-icatama", cor: "#5C6BC0", regra: "-icatama = só, somente, sozinho", exReg: "Yeuwaü̃ → Yeuwaü̃<b>icatama</b>: só a Jeová · tcha- → tcha<b>icatama</b>: só eu · cu- → cu<b>icatama</b>: só você",
+        ex: [["so", "Yeuwaü̃icatama"], ["sozinho", "cuicatama"]] },
+      { k: "pedacinho", suf: "-icatama", palavras: ["Yeuwaü̃", "duü̃ü̃gü"] },
+      { k: "ouvir", fr: "soeu" },
+      { k: "ouvir", fr: "sozinho" },
+      { k: "gemeas", frs: ["ele", "eles", "voce"] }
+    ] },
+    { t: "Deus ouve a oração", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "trecho", v: "oracao", i: 1, cena: "Na porta: será que Deus ouve as orações?" },
+      { k: "ouvir", fr: "viu" },
+      { k: "ouvir", fr: "ouviu" },
+      { k: "ouvirimg", frs: ["viu", "ouviu", "voce"] }
+    ] },
+    { t: "Ouvir e obedecer", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["voce"], ["txt", "👂"]], fr: "entendeu", tarefa: "Depois de explicar, pergunte: você entendeu bem?", tiles: ["Marü", "meã", "nüü̃", "cuĩnü?"], extra: ["naĩnü", "Ta'acü"] },
+      { k: "montar", ideia: [["ele"], ["txt", "👂"]], fr: "ele", tarefa: "Diga: Jesus obedeceu a Jeová em tudo.", tiles: ["Ngetchutchu", "guü̃guma", "Yeuwaga", "naĩnü."], extra: ["naĩnüe", "tama"] },
+      { k: "montar", ideia: [["txt", "🙏"], ["txt", "👂"]], fr: "ouviu", tarefa: "Anime a pessoa: Deus ouviu as suas orações.", tiles: ["Curü", "yumüẽgü", "rü", "Tupana", "marü", "cuü̃́", "nüü̃", "naĩnü."], extra: ["tama", "naĩnüe"] },
+      { k: "conversa", quem: "Estudante", cena: "No estudo, vocês leram sobre Jesus.", obj: "mostrar que Jesus obedecia e ver se a pessoa entendeu.", abre: "diga que Jesus obedeceu a Jeová em tudo.", falas: [
+        ["P", "Ngetchutchu guü̃guma Yeuwaga naĩnü.", "Jesus obedeceu a Jeová em tudo."],
+        ["P", "Marü meã nüü̃ cuĩnü?", "Você entendeu bem?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["M", "E'na guü̃ma i yumüẽgü naĩnüü̃ ya Tupana?", "Será que Deus escuta todas as orações?"],
+        ["P", "Curü yumüẽgü rü Tupana marü cuü̃́ nüü̃ naĩnü.", "Deus ouviu as suas orações."],
+        ["M", "Aicuma niĩ.", "É verdade."]
+      ] },
+      { k: "levar", frs: ["entendeu", "ele", "ouviu"] }
+    ] }
+  ]
+};
+
+window.NOVAS.ajudar = {
+  n: "Ajudar",
+  fr: {
+    pode: { tcn: "— Ta'acüwa i cuü̃ tcharüngü̃ẽẽü̃? — nhanagürü.", pt: "— Em que eu posso ajudar você? — perguntou ele.", s: "lfb:67" },
+    ele: { tcn: "Ngẽmaãcü ta Yeuwa cuü̃ narüngü̃ẽẽ tá.", pt: "Jeová vai ajudar você também.", s: "lff:8" },
+    me: { tcn: "Rü Dawí rü nanangãü̃: — Yeuwa rü tá tchoü̃ narüngü̃ẽẽ!", pt: "Davi respondeu: — Jeová vai me ajudar!", s: "lfb:40" },
+    nos: { tcn: "Tanawa'e i Tupanaarü Ãẽ'gacüü̃ tarüngü̃ẽẽ", pt: "Queremos apoiar o Reino de Deus.", s: "lff:32" },
+    eles: { tcn: "Rü guü̃ma wüigu nayumüẽgü naca' Yeuwa nüü̃ narüngü̃ẽẽgü.", pt: "Todos juntos oraram e pediram a ajuda de Jeová.", s: "lfb:95" },
+    salve: { tcn: "Pa Cori, tchoü̃ rüngü̃ẽẽ!", pt: "Senhor, me salve! (me ajude!)", s: "lfb:84" },
+    ajude: { tcn: "Pa Ngetchutchu, toü̃ rüngü̃ẽẽ!", pt: "Jesus, nos ajude!", s: "lfb:79" },
+    amigos: { tcn: "Nhuãcü Yeuwa i namücügüü̃ narüngü̃ẽẽ?", pt: "Como Jeová ajuda os amigos dele?", s: "lff:8" },
+    sempre: { tcn: "Düca, Yeuwa guü̃guma nüü̃ narüngü̃ẽẽ i norü duü̃ü̃gü.", pt: "Viu só? Jeová sempre ajuda o seu povo.", s: "lfb:50" },
+    estudo: { tcn: "Nhuãcü tá Yeuwa cuü̃ narüngü̃ẽẽ i norü oreca' cungu'ama?", pt: "Como Jeová pode ajudar você a continuar seu estudo?", s: "lff:12" },
+    ajudante: { tcn: "Tchanaü tá i wüi i namücü na norü ngü̃ẽẽruü̃ yiĩü̃ca'.", pt: "Vou fazer uma companheira para ser a ajudante dele.", s: "lfb:2" },
+    coragem: { tcn: "Yeuwa cuü̃ tá narüngü̃ẽẽ na tama cumuü̃", pt: "Jeová vai ajudar você a ter coragem.", s: "lff:22" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "rüngü̃ẽẽ", nome: "ajudar", ordemCurta: "Lembre: quem recebe a ajuda (cuü̃, tchoü̃, toü̃) vem ANTES do verbo.",
+    dica: `Começos: <b>tcha</b> eu · <b>na</b> ele · <b>ta</b> nós · <b>na…gü</b> eles. Quem é ajudado vem antes: <span lang="tca"><b>cuü̃</b> narüngü̃ẽẽ</span> = ajuda você · <span lang="tca"><b>tchoü̃</b> narüngü̃ẽẽ</span> = me ajuda · <span lang="tca"><b>toü̃</b> rüngü̃ẽẽ!</span> = nos ajude!`,
+    formas: [
+      { f: "tcharüngü̃ẽẽ", pre: "tcha", quem: "eu", pt: "eu ajudo", fr: "pode" },
+      { f: "narüngü̃ẽẽ", pre: "na", quem: "ele", pt: "ele ajuda", fr: "ele" },
+      { f: "tarüngü̃ẽẽ", pre: "ta", quem: "nos", pt: "nós ajudamos", fr: "nos" },
+      { f: "narüngü̃ẽẽgü", pre: "na", quem: "eles", pt: "eles ajudam", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "Posso ajudar?", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Oferecer ajuda abre portas. Repare na palavrinha antes do verbo: ela diz QUEM recebe a ajuda (cuü̃ você, tchoü̃ eu, toü̃ nós)." },
+      { k: "ouvir", fr: "pode" },
+      { k: "ouvir", fr: "ele" },
+      { k: "ouvir", fr: "me" },
+      { k: "frases", frs: ["salve", "ajude"] },
+      { k: "ouvirimg", frs: ["pode", "ele", "me"] }
+    ] },
+    { t: "O verbo ajudar", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "ele" },
+      { k: "achar", fr: "pode" },
+      { k: "achar", fr: "nos" },
+      { k: "achar", fr: "eles" },
+      { k: "achar", fr: "amigos" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -ruü̃: quem faz", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-ruü̃", cor: "#C2185B", regra: "-ruü̃ = quem faz (ou o que serve para fazer)", exReg: "ngü̃ẽẽ (ajudar) → ngü̃ẽẽ<b>ruü̃</b>: ajudante · dau (cuidar) → dau<b>ruü̃</b>: quem cuida, pastor",
+        ex: [["ajudante", "ngü̃ẽẽruü̃"]] },
+      { k: "pedacinho", suf: "-ruü̃", palavras: ["dau", "ngü̃ẽẽ", "we'"] },
+      { k: "ouvir", fr: "ajudante" },
+      { k: "gemeas", frs: ["salve", "ajude", "ele"] }
+    ] },
+    { t: "Jeová ajuda", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "trecho", v: "preocupa", i: 3, cena: "A moradora conta: pediu ajuda a Deus. O que ela sente?" },
+      { k: "trecho", v: "preocupa", i: 12, audio: 1, cena: "A publicadora pergunta como Deus ajuda. Escute." },
+      { k: "ouvir", fr: "sempre" },
+      { k: "frases", frs: ["estudo", "coragem"] },
+      { k: "ouvirimg", frs: ["sempre", "estudo", "coragem"] }
+    ] },
+    { t: "Ajudar", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["eu"], ["voce"]], fr: "pode", tarefa: "Ofereça ajuda: em que eu posso ajudar você?", tiles: ["Ta'acüwa", "i", "cuü̃", "tcharüngü̃ẽẽü̃?"], extra: ["narüngü̃ẽẽ", "tchoü̃"] },
+      { k: "montar", ideia: [["ele"], ["txt", "🤝"], ["voce"]], fr: "ele", tarefa: "Anime a pessoa: Jeová vai ajudar você também.", tiles: ["Ngẽmaãcü", "ta", "Yeuwa", "cuü̃", "narüngü̃ẽẽ", "tá."], extra: ["tchoü̃", "tarüngü̃ẽẽ"] },
+      { k: "montar", ideia: [["nos"], ["txt", "🙏"]], fr: "ajude", tarefa: "Ore pedindo: Jesus, nos ajude!", tiles: ["Pa", "Ngetchutchu,", "toü̃", "rüngü̃ẽẽ!"], extra: ["tchoü̃", "cuü̃"] },
+      { k: "conversa", quem: "Vizinha", cena: "A vizinha está passando por um problema.", obj: "oferecer ajuda e mostrar que Jeová ajuda.", abre: "a vizinha fala primeiro.", falas: [
+        ["M", "Notürü nüma rü tama tchoü̃ narüngü̃ẽẽ.", "Mas ele não fez muito por mim."],
+        ["P", "Nangetchaü̃ ngẽma.", "Puxa, que pena."],
+        ["P", "Ta'acüwa i cuü̃ tcharüngü̃ẽẽü̃?", "Em que eu posso ajudar você?"],
+        ["P", "Düca, Yeuwa guü̃guma nüü̃ narüngü̃ẽẽ i norü duü̃ü̃gü.", "Veja: Jeová sempre ajuda o seu povo."],
+        ["P", "Ngẽmaãcü ta Yeuwa cuü̃ narüngü̃ẽẽ tá.", "Jeová vai ajudar você também."],
+        ["M", "Moẽtchi.", "Muito obrigada."]
+      ] },
+      { k: "levar", frs: ["pode", "ele", "ajude"] }
+    ] }
+  ]
+};
+
+window.NOVAS.ler = {
+  n: "Ler e estudar",
+  fr: {
+    sabe: { tcn: "Nüü̃ cucua' cuugütae i tagawa?", pt: "Você sabe ler em Ticuna?", fonte: "MAN" },
+    facil: { tcn: "Cuü̃ nataucha cuugütae i tagawa?", pt: "É fácil para você ler em Ticuna?", fonte: "MAN" },
+    eu: { tcn: "Taũma natchie. Tchaugütae.", pt: "Não tem problema. Eu leio.", fonte: "MAN" },
+    leia: { tcn: "Name naugütae i nüíratchimaü̃.", pt: "Por favor, leia o primeiro parágrafo.", fonte: "MAN" },
+    quem: { tcn: "Teé nawa naugütaetchaü̃?", pt: "Quem gostaria de ler?", fonte: "MAN" },
+    boa: { tcn: "Nameẽtchi curü ugütae!", pt: "Muito boa a sua leitura!", fonte: "MAN" },
+    obrigado: { tcn: "Moẽtchima i curü ugütaeca'.", pt: "Obrigado pela sua leitura.", fonte: "MAN" },
+    gostar: { tcn: "Nhuãcü tá cuü̃ name na Tupanaarü Orewa cuugütae?", pt: "Como gostar de ler a Bíblia?", s: "lff:11" },
+    comeco: { tcn: "Ngetá tá tchanaügü na Tupanaarü Orewa tchaugütae?", pt: "Por onde eu começo a ler a Bíblia?", s: "lff:11" },
+    sempre: { tcn: "Ta'acü ngetü'üü̃güü̃ rü paü̃güü̃ narüngü̃ẽẽ i Tupanaarü Orewa naugütaegüetcha?", pt: "O que ajudou esses jovens a ler a Bíblia todo dia, sem parar?", s: "lff:11" },
+    ensina: { tcn: "Nüü̃ tadau i ta'acü i Tupanaarü Ore tüü̃ nangu'ẽẽ.", pt: "Vamos ver o que a Bíblia ensina.", s: "lff:14" },
+    nosensina: { tcn: "Ta'acü tá ngẽma tchoü̃ nangu'ẽẽ i Yeuwatchiga?", pt: "O que isso me ensina sobre Jeová?", s: "lff:11" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "ugütae", nome: "ler", ordemCurta: "Lembre: onde se lê (Tupanaarü Ore-wa) vem antes do verbo.",
+    dica: `Começos: <b>tcha</b> eu · <b>cu</b> você · <b>na</b> ele · <b>na…gü</b> eles. <span lang="tca">ugütae</span> sozinho é a leitura: <span lang="tca">curü ugütae</span> = a sua leitura. <span lang="tca">naugütae<b>tchaü̃</b></span> = quer ler.`,
+    formas: [
+      { f: "tchaugütae", pre: "tcha", quem: "eu", pt: "eu leio", fr: "eu" },
+      { f: "cuugütae", pre: "cu", quem: "voce", pt: "você lê", fr: "sabe" },
+      { f: "naugütae", pre: "na", quem: "ele", pt: "ele lê", fr: "leia" },
+      { f: "naugütaegü", pre: "na", quem: "eles", pt: "eles leem", fr: "sempre" }
+    ] },
+  licoes: [
+    { t: "Na hora do estudo", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "No estudo e na reunião a gente lê junto. Aqui estão as frases para pedir a leitura, agradecer e elogiar." },
+      { k: "frases", frs: ["sabe", "facil", "eu"] },
+      { k: "frases", frs: ["leia", "quem", "boa", "obrigado"] },
+      { k: "ouvir", fr: "gostar" },
+      { k: "ouvir", fr: "comeco" },
+      { k: "ouvirimg", frs: ["gostar", "comeco", "sempre"] }
+    ] },
+    { t: "O verbo ler", tipo: "UM VERBO", min: 7, passos: [
+      { k: "achar", fr: "gostar" },
+      { k: "achar", fr: "comeco" },
+      { k: "achar", fr: "eu" },
+      { k: "achar", fr: "leia" },
+      { k: "achar", fr: "sempre" },
+      { k: "padrao" },
+      { k: "quem", n: 4 },
+      { k: "forma", n: 4 }
+    ] },
+    { t: "Pedacinho -etcha: sempre, sem parar", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-etcha", cor: "#00897B", regra: "-etcha = sempre, sem parar", exReg: "naugütaegü (eles leem) → naugütaegü<b>etcha</b>: leem sem parar · napu (chove) → napu<b>etcha</b>: chove sem parar",
+        ex: [["sempre", "naugütaegüetcha"]] },
+      { k: "pedacinho", suf: "-etcha", palavras: ["napu", "naugütaegü", "tchangema"] },
+      { k: "ouvir", fr: "sempre" },
+      { k: "gemeas", frs: ["gostar", "comeco", "sabe"] }
+    ] },
+    { t: "O que a Bíblia ensina", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "ouvir", fr: "ensina" },
+      { k: "ouvir", fr: "nosensina" },
+      { k: "trecho", v: "sofrimento", i: 16, audio: 1, cena: "A publicadora lê o que a Bíblia mostra. Escute." },
+      { k: "ouvirimg", frs: ["ensina", "nosensina", "gostar"] }
+    ] },
+    { t: "Ler e estudar", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["?"], ["voce"], ["txt", "📖"]], fr: "sabe", tarefa: "Pergunte se a pessoa sabe ler em Ticuna.", tiles: ["Nüü̃", "cucua'", "cuugütae", "i", "tagawa?"], extra: ["tchaugütae", "Teé"] },
+      { k: "montar", ideia: [["?"], ["txt", "📖"]], fr: "quem", tarefa: "No estudo em grupo, pergunte: quem gostaria de ler?", tiles: ["Teé", "nawa", "naugütaetchaü̃?"], extra: ["cuugütae", "Ta'acü"] },
+      { k: "montar", ideia: [["txt", "👍"], ["txt", "📖"]], fr: "boa", tarefa: "Elogie: muito boa a sua leitura!", tiles: ["Nameẽtchi", "curü", "ugütae!"], extra: ["tchorü", "naugütae"] },
+      { k: "montar", ideia: [["nos"], ["txt", "👀"], ["txt", "📖"]], fr: "ensina", tarefa: "Convide: vamos ver o que a Bíblia ensina.", tiles: ["Nüü̃", "tadau", "i", "ta'acü", "i", "Tupanaarü", "Ore", "tüü̃", "nangu'ẽẽ."], extra: ["cudau", "tchoü̃"] },
+      { k: "conversa", quem: "Estudante", cena: "Começando o estudo com uma pessoa nova.", obj: "ver se ela lê em Ticuna e pedir a leitura.", abre: "pergunte se ela sabe ler em Ticuna.", falas: [
+        ["P", "Nüü̃ cucua' cuugütae i tagawa?", "Você sabe ler em Ticuna?"],
+        ["M", "Ngü̃.", "Sim."],
+        ["P", "Name naugütae i nüíratchimaü̃.", "Por favor, leia o primeiro parágrafo."],
+        ["P", "Nameẽtchi curü ugütae!", "Muito boa a sua leitura!"],
+        ["P", "Nüü̃ tadau i ta'acü i Tupanaarü Ore tüü̃ nangu'ẽẽ.", "Vamos ver o que a Bíblia ensina."],
+        ["M", "Aicuma niĩ.", "Está bem."]
+      ] },
+      { k: "levar", frs: ["sabe", "quem", "boa"] }
+    ] }
+  ]
+};
+
+window.NOVAS.historia = {
+  n: "Contar uma história da Bíblia",
+  fr: {
+    maus: { tcn: "Nínibecüã'gü rü poraãcü tchieü̃ naügüü̃.", pt: "As pessoas de Nínive eram muito más.", s: "lfb:54" },
+    medo: { tcn: "Rü wapurüarü puracütanüü̃ rü poraãcü namuü̃ẽ.", pt: "Os marinheiros ficaram com muito medo.", s: "lfb:54" },
+    culpa: { tcn: "Rü Yoná rü nüü̃ nhanagürü: — Tchaugagu niĩ i ngẽma.", pt: "Então Jonas disse: — A culpa é minha.", s: "lfb:54" },
+    parou: { tcn: "Rü márwa Yonáü̃ nataegu, rü ínayatchaãtchi ga buanecü.", pt: "Jogaram Jonas no mar, e a tempestade parou.", s: "lfb:54" },
+    tres: { tcn: "Yoná rü tamaepü' ga nguneü̃ rü yema tchoniãnüwa nayema.", pt: "Jonas ficou três dias dentro do peixe.", s: "lfb:54" },
+    prometo: { tcn: "— Pa Yeuwa, cumaã tchauneta i guü̃gutáma cuga tchaĩnü, nhanagürü.", pt: "— Jeová, prometo que vou sempre te obedecer — disse ele.", s: "lfb:54" },
+    sera: { tcn: "E'na ga Yoná rü natchiü̃wa naũ?", pt: "Será que Jonas voltou para casa?", s: "lfb:54" },
+    nao: { tcn: "Tama niĩ.", pt: "Não.", s: "lfb:54" },
+    dias: { tcn: "— Rü 40 i nguneü̃wa nangugu rü Yeuwa tá nayanaoẽẽ ya daa ĩane ya Nínibe, nhanagürü.", pt: "— Em 40 dias, Jeová vai destruir Nínive — disse ele.", s: "lfb:54" },
+    licao: { tcn: "Ta'acü ya Yeuwa rü Yonáü̃ nangu'ẽẽtchaü̃?", pt: "Que lição Jeová queria ensinar para Jonas?", s: "lfb:54" },
+    eles: { tcn: "— Tanawa'egü ya wüi ya ãẽ'gacü, nhanagürügü.", pt: "— Nós queremos um rei! — disseram eles.", s: "lfb:39" },
+    eles2: { tcn: "Nhu'ma cumaã tanauegu na cuga taĩnüe tá, nhanagürügü.", pt: "Agora prometemos que vamos te obedecer — disseram eles.", s: "lfb:66" }
+  },
+  palavras: {},
+  volta: [],
+  verbo: { raiz: "gürü", nome: "disse (no fim da fala de alguém)", ordemCurta: "Lembre: primeiro vem a fala, depois nhanagürü (disse ele).",
+    dica: `Nas histórias, a fala vem primeiro e depois quem disse: <span lang="tca">— Tama niĩ, <b>nhanagürü</b>.</span> = — Não — disse ele. <b>nhanagürü</b> ele disse · <b>nhanagürügü</b> eles disseram. E repare no <span lang="tca">ga</span>: marca o que já passou (<span lang="tca">ga buanecü</span> = a tempestade daquela vez).`,
+    formas: [
+      { f: "nhanagürü", pre: "nhana", quem: "ele", pt: "ele disse", fr: "prometo" },
+      { f: "nhanagürügü", pre: "nhana", quem: "eles", pt: "eles disseram", fr: "eles" }
+    ] },
+  licoes: [
+    { t: "A história de Jonas", tipo: "FRASES E OUVIR", min: 6, passos: [
+      { k: "intro", txt: "Contar uma história da Bíblia é um jeito ótimo de conversar, com adultos e crianças. Ouça a história de Jonas, frase por frase." },
+      { k: "ouvir", fr: "maus" },
+      { k: "ouvir", fr: "medo" },
+      { k: "ouvir", fr: "culpa" },
+      { k: "ouvir", fr: "parou" },
+      { k: "ouvir", fr: "tres" },
+      { k: "ouvirimg", frs: ["maus", "medo", "tres"] }
+    ] },
+    { t: "Quem disse o quê", tipo: "UM VERBO", min: 6, passos: [
+      { k: "achar", fr: "prometo" },
+      { k: "achar", fr: "dias" },
+      { k: "achar", fr: "eles" },
+      { k: "achar", fr: "eles2" },
+      { k: "padrao" },
+      { k: "quem", n: 2 },
+      { k: "forma", n: 2 }
+    ] },
+    { t: "Pedacinho -gagu: por causa de", tipo: "PEDACINHO E OUVIDO", min: 6, passos: [
+      { k: "sufixo", suf: "-gagu", cor: "#8A8A12", regra: "-gagu = por causa de, por culpa de", exReg: "tchau (eu) → tchau<b>gagu</b>: por minha culpa · ngẽma → ngẽma<b>gagu</b>: por causa disso",
+        ex: [["culpa", "Tchaugagu"]] },
+      { k: "pedacinho", suf: "-gagu", palavras: ["ngẽma", "Tupana", "tchau"] },
+      { k: "ouvir", fr: "culpa" },
+      { k: "gemeas", frs: ["prometo", "eles", "eles2"] }
+    ] },
+    { t: "Perguntas sobre a história", tipo: "OUVIDO E VÍDEO", min: 5, passos: [
+      { k: "frases", frs: ["sera", "nao", "licao"] },
+      { k: "trecho", v: "jesus", i: 9, audio: 1, cena: "Uma pergunta sobre a vida de Jesus. Repare no ga: é passado." },
+      { k: "trecho", v: "jesus", i: 7, cena: "A resposta: quem é Jesus?" },
+      { k: "ouvirimg", frs: ["sera", "licao", "dias"] }
+    ] },
+    { t: "Contar uma história da Bíblia", tipo: "MONTAR E CONVERSAR", min: 6, passos: [
+      { k: "montar", ideia: [["txt", "🐋"], ["eu"], ["txt", "⚠️"]], fr: "culpa", tarefa: "Conte o que Jonas disse: a culpa é minha.", tiles: ["Rü", "Yoná", "rü", "nüü̃", "nhanagürü:", "—", "Tchaugagu", "niĩ", "i", "ngẽma."], extra: ["nhanagürügü", "Tama"] },
+      { k: "montar", ideia: [["?"], ["txt", "🏠"]], fr: "sera", tarefa: "Pergunte à criança: será que Jonas voltou para casa?", tiles: ["E'na", "ga", "Yoná", "rü", "natchiü̃wa", "naũ?"], extra: ["Tama", "nayema"] },
+      { k: "montar", ideia: [["nao"]], fr: "nao", tarefa: "Responda: não.", tiles: ["Tama", "niĩ."], extra: ["Aicuma", "Ngü̃"] },
+      { k: "montar", ideia: [["?"], ["txt", "💡"]], fr: "licao", tarefa: "Pergunte: que lição Jeová queria ensinar para Jonas?", tiles: ["Ta'acü", "ya", "Yeuwa", "rü", "Yonáü̃", "nangu'ẽẽtchaü̃?"], extra: ["nhanagürü", "tchoü̃"] },
+      { k: "conversa", quem: "Criança", cena: "Você conta a história de Jonas para uma criança.", obj: "contar a história e fazer perguntas.", abre: "comece: as pessoas de Nínive eram muito más.", falas: [
+        ["P", "Nínibecüã'gü rü poraãcü tchieü̃ naügüü̃.", "As pessoas de Nínive eram muito más."],
+        ["P", "Rü wapurüarü puracütanüü̃ rü poraãcü namuü̃ẽ.", "Os marinheiros ficaram com muito medo."],
+        ["P", "Rü Yoná rü nüü̃ nhanagürü: — Tchaugagu niĩ i ngẽma.", "Então Jonas disse: — A culpa é minha."],
+        ["P", "Yoná rü tamaepü' ga nguneü̃ rü yema tchoniãnüwa nayema.", "Jonas ficou três dias dentro do peixe."],
+        ["P", "E'na ga Yoná rü natchiü̃wa naũ?", "Será que Jonas voltou para casa?"],
+        ["M", "Tama niĩ.", "Não."],
+        ["P", "Ta'acü ya Yeuwa rü Yonáü̃ nangu'ẽẽtchaü̃?", "Que lição Jeová queria ensinar para Jonas?"]
+      ] },
+      { k: "levar", frs: ["culpa", "sera", "licao"] }
+    ] }
+  ]
+};
