@@ -1236,10 +1236,20 @@ const NVP = {
     if (!S.q) { S.q = shuf(frs); S.i = 0; }
     if (S.i >= S.q.length || !frs.length) return { html: `<div class="card" style="text-align:center;display:grid;gap:8px"><div class="big">Você entendeu pelo som!</div><p class="sub" style="margin:0">Na próxima lição: achar o verbo dentro dessas frases.</p></div>` };
     const k = S.q[S.i], fr = nvFr(U, k);
-    if (!S.ops || S.opsI !== S.i) { S.opsI = S.i; S.esc = null; S.ops = shuf(frs.filter(x => nvFr(U, x).foto !== fr.foto).slice(0, 2).concat([k])); }
+    if (!S.ops || S.opsI !== S.i) { // desenho só quando cada opção tem um desenho diferente; senão, escolhe o sentido em português
+      S.opsI = S.i; S.esc = null;
+      const outras = shuf(frs.filter(x => x !== k)), fotos = [fr.foto], comFoto = [];
+      if (fr.foto) outras.forEach(x => { const f = nvFr(U, x).foto; if (f && !fotos.includes(f) && comFoto.length < 2) { fotos.push(f); comFoto.push(x); } });
+      S.img = !!fr.foto && comFoto.length >= 2;
+      const pts = [fr.pt], semFoto = [];
+      if (!S.img) outras.forEach(x => { const t = nvFr(U, x).pt; if (t && !pts.includes(t) && semFoto.length < 2) { pts.push(t); semFoto.push(x); } });
+      S.ops = shuf((S.img ? comFoto : semFoto).concat([k]));
+    }
     const okk = S.esc != null && S.ops[S.esc] === k;
-    return { ok: okk, html: `<div class="sub">Ouça e toque no desenho da frase (${S.i + 1} de ${S.q.length}). Sem texto: só o ouvido.</div>${botaoSom(fr, k)}
-      <div class="grid2" style="grid-template-columns:repeat(${S.ops.length},1fr)">${S.ops.map((x, i) => `<button data-nvo="${i}" style="padding:6px;${S.esc === i ? `border-color:${x === k ? "var(--blue)" : "#D97706"}` : ""}">${nvFoto(nvFr(U, x).foto || "", 96)}</button>`).join("")}</div>
+    const cor = i => S.esc === i ? `border-color:${S.ops[i] === k ? "var(--blue)" : "#D97706"}` : "";
+    return { ok: okk, html: `<div class="sub">${S.img ? `Ouça e toque no desenho da frase (${S.i + 1} de ${S.q.length}). Sem texto: só o ouvido.` : `Ouça e toque no que a frase quer dizer (${S.i + 1} de ${S.q.length}). O Ticuna você só ouve.`}</div>${botaoSom(fr, k)}
+      ${S.img ? `<div class="grid2" style="grid-template-columns:repeat(${S.ops.length},1fr)">${S.ops.map((x, i) => `<button data-nvo="${i}" style="padding:6px;${cor(i)}">${nvFoto(nvFr(U, x).foto, 96)}</button>`).join("")}</div>`
+        : S.ops.map((x, i) => `<button class="opt" data-nvo="${i}" style="text-align:left;${cor(i)}">${esc(nvFr(U, x).pt)}</button>`).join("")}
       ${msg(S.esc == null ? null : okk, "Isso! " + esc(fr.pt), "Não é esse. Ouça de novo.")}${okk ? `<div lang="tca" class="sub" style="font-weight:600">${esc(fr.tcn)}</div>` : ""}`, foot: okk ? `<button class="btn sun" data-nva="sub">Continuar</button>` : `<button class="btn sun" disabled style="opacity:.5">Continuar</button>` };
   },
   pedacinho: (U, L, p, S) => {
