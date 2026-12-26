@@ -651,7 +651,7 @@ function jogo() {
     corpo = `<div class="row" style="justify-content:space-between"><span class="sub">Tempo: <b>${resta}s</b></span><span class="sub">Acertos: <b>${J.pts}</b></span></div><div class="card" style="text-align:center;display:grid;gap:10px;padding:26px 16px"><div class="big" lang="tca">${esc(J.w.t)}</div><div style="font-size:17px">= ${esc(J.p)}?</div></div>
       <div class="msg ${J.ult === true ? "ok" : "no"}" style="text-align:center">${J.ult == null ? "" : J.ult ? "Certo!" : "Errado: " + esc(J.w.p)}</div><div class="row"><button class="btn blue" style="flex:1" data-vf="1">Verdadeiro</button><button class="btn ghost" style="flex:1" data-vf="0">Falso</button></div>`;
   } else if (g.id === "memoria") {
-    corpo = `<div class="sub">Jogadas: ${J.jog} · pares: ${J.feitos.length / 2} de 6</div><div class="mem">${J.cartas.map((c, i) => `<button data-mem="${i}" class="${J.feitos.includes(i) ? "done" : J.ab.includes(i) ? "up" : ""}" ${J.feitos.includes(i) ? "disabled" : ""}>${J.feitos.includes(i) || J.ab.includes(i) ? esc(c.txt) : "?"}</button>`).join("")}</div>`;
+    corpo = `<div class="sub">Jogadas: ${J.jog} · pares: ${J.feitos.length / 2} de 6</div><div class="mem">${J.cartas.map((c, i) => `<button data-memc="${i}" class="${J.feitos.includes(i) ? "done" : J.ab.includes(i) ? "up" : ""}" ${J.feitos.includes(i) ? "disabled" : ""}>${J.feitos.includes(i) || J.ab.includes(i) ? esc(c.txt) : "?"}</button>`).join("")}</div>`;
   } else if (g.id === "lacuna") {
     corpo = `<div class="card" style="display:grid;gap:8px"><div class="tcn" lang="tca">${esc(J.lac)}</div><div class="sub">${esc(J.f.p)}</div></div>${J.ops.map((o, i) => `<button class="opt${J.esc === i ? (o === J.certa ? " ok" : " no") : ""}" data-lac="${i}">${esc(o)}</button>`).join("")}
       <div class="sub">Frases: ${J.pts} de ${J.n}</div>${J.esc != null ? `<button class="btn blue" data-jg="prox">${J.n >= 8 ? "Ver pontos" : "Próxima frase"}</button>` : ""}`;
@@ -663,7 +663,7 @@ function novoJogo(id) {
   if (id === "forca") { J.lista = shuf(pal.filter(w => !/\s/.test(w.t))); J.w = J.lista.pop(); J.tent = []; }
   if (id === "anagrama") { J.lista = shuf(pal.filter(w => !/\s/.test(w.t) && letras(w.t).length <= 9)); }
   if (id === "vf") { J.lista = shuf(pal); J.todos = pal; J.ini = Date.now(); }
-  if (id === "memoria") { const ps = shuf(pal.filter(w => w.t.length < 18 && w.p.length < 28)).slice(0, 6); J.cartas = shuf(ps.flatMap((w, k) => [{ k, txt: w.t }, { k, txt: window.curto ? window.curto(w.p) : w.p }])); J.ab = []; J.feitos = []; J.jog = 0; }
+  if (id === "memoria") { const ps = [], vt = new Set(), vp = new Set(), cu = w => norm(window.curto ? window.curto(w.p) : w.p); shuf(pal.filter(w => w.t.length < 18 && w.p.length < 28)).forEach(w => { if (ps.length < 6 && !vt.has(norm(w.t)) && !vp.has(cu(w))) { ps.push(w); vt.add(norm(w.t)); vp.add(cu(w)); } }); J.cartas = shuf(ps.flatMap((w, k) => [{ k, txt: w.t }, { k, txt: window.curto ? window.curto(w.p) : w.p }])); J.ab = []; J.feitos = []; J.jog = 0; }
   if (id === "lacuna") { J.lista = shuf(fr); J.pal = pal; }
   V = { tela: "jogo", jogo: id, J }; if (id === "anagrama") proxAna(); if (id === "vf") proxVf(); if (id === "lacuna") proxLac();
   if (id === "vf") { clearInterval(window.__vfT); window.__vfT = setInterval(() => { if (V.tela !== "jogo" || V.jogo !== "vf" || V.fim) { clearInterval(window.__vfT); return; } if (Date.now() - V.J.ini >= 60000) { fimJogo(V.J.pts); } desenhar(); }, 1000); }
@@ -682,7 +682,7 @@ function cliqueJogo(d) {
   if (d.letra) { J.tent.push(d.letra); const ls = letras(J.w.t); if (ls.filter(c => /\p{L}/u.test(c)).every(c => J.tent.includes(c))) { J.pts++; acertou(J.w.t); } if (J.tent.filter(c => !ls.includes(c)).length >= 6) errou(J.w.t); return true; }
   if (d.ana) { J.resp.push(+d.ana); if (J.resp.length === J.ls.length) { if (J.resp.map(i => J.ls[i]).join("") === J.ls.join("")) { J.pts++; acertou(J.w.t); } else errou(J.w.t); } return true; }
   if (d.vf) { if (V.fim) return true; const certo = (J.p === (window.curto ? window.curto(J.w.p) : J.w.p)) === (d.vf === "1"); J.ult = certo; if (certo) { J.pts++; acertou(J.w.t); } else errou(J.w.t); proxVf(); return true; }
-  if (d.mem) { const i = +d.mem; if (J.ab.length === 2) J.ab = []; if (J.ab.includes(i)) return true; J.ab.push(i); if (J.ab.length === 2) { J.jog++; const [a, b] = J.ab; if (J.cartas[a].k === J.cartas[b].k) { J.feitos.push(a, b); J.ab = []; if (J.feitos.length === J.cartas.length) fimJogo(J.jog); } } return true; }
+  if (d.memc) { const i = +d.memc; if (J.ab.length === 2) J.ab = []; if (J.ab.includes(i)) return true; J.ab.push(i); if (J.ab.length === 2) { J.jog++; const [a, b] = J.ab; if (J.cartas[a].k === J.cartas[b].k) { J.feitos.push(a, b); J.ab = []; if (J.feitos.length === J.cartas.length) fimJogo(J.jog); } } return true; }
   if (d.lac) { if (J.esc != null) return true; J.esc = +d.lac; if (J.ops[J.esc] === J.certa) { J.pts++; acertou(J.certa); } else errou(J.certa); return true; }
   if (d.jg === "apaga") { J.resp.pop(); return true; }
   if (d.jg === "prox") {

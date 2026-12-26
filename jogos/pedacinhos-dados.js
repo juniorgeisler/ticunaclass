@@ -388,7 +388,15 @@ window.PEDACINHOS = {
     { grupo: "tcha (eu)", itens: [["tchama", "eu"], ["tchamaã", "comigo"], ["tchoü̃", "me, a mim"], ["tchorü", "meu, minha"]] },
     { grupo: "cu (você)", itens: [["cuma", "você"], ["cumaã", "com você"], ["cuca'", "para você"], ["cuü̃", "a você, te"], ["curü", "seu, sua"]] },
     { grupo: "Yeuwa", itens: [["Yeuwaarü", "de Jeová"], ["Yeuwamaã", "com Jeová"], ["Yeuwaca'", "para Jeová"], ["Yeuwatchiga", "sobre Jeová"]] },
-    { grupo: "ngutaque'e (reunião)", itens: [["ngutaque'e", "reunião"], ["ngutaque'egü", "reuniões"], ["ngutaque'ewa", "na reunião"], ["ngutaque'egüwa", "nas reuniões"]] }
+    { grupo: "ngutaque'e (reunião)", itens: [["ngutaque'e", "reunião"], ["ngutaque'egü", "reuniões"], ["ngutaque'ewa", "na reunião"], ["ngutaque'egüwa", "nas reuniões"]] },
+    { grupo: "na (ele)", itens: [["nüma", "ele"], ["namaã", "com ele"], ["naca'", "para ele"], ["nüü̃", "a ele, lhe"], ["norü", "dele, dela"], ["natchiga", "sobre isso, o assunto"]] },
+    { grupo: "Yeuwa (mais)", itens: [["Yeuwa", "Jeová"], ["Yeuwaü̃", "a Jeová"], ["Yeuwagu", "em Jeová"], ["Yeuwamaã", "com Jeová"]] },
+    { grupo: "Ngetchutchu (Jesus)", itens: [["Ngetchutchu", "Jesus"], ["Ngetchutchuarü", "de Jesus"], ["Ngetchutchumaã", "com Jesus"], ["Ngetchutchuca'", "para Jesus"], ["Ngetchutchurüü̃", "igual a Jesus"], ["Ngetchutchuü̃", "a Jesus"]] },
+    { grupo: "ngẽma (isso)", itens: [["ngẽma", "isso"], ["ngẽmatchiga", "sobre isso"], ["ngẽmaca'", "para isso"], ["ngẽmagagu", "por causa disso"], ["ngẽmawena", "depois disso"], ["ngẽmatama", "isso mesmo"]] },
+    { grupo: "duü̃ü̃gü (pessoas)", itens: [["duü̃ü̃gü", "pessoas"], ["duü̃ü̃gümaã", "com as pessoas"], ["duü̃ü̃güca'", "para as pessoas"], ["duü̃ü̃güarü", "das pessoas"], ["duü̃ü̃güü̃", "as pessoas (quem recebe)"]] },
+    { grupo: "ore (palavra)", itens: [["ore", "palavra, mensagem"], ["orearü", "da palavra"], ["oretchiga", "sobre a palavra"], ["orewa", "na palavra"]] },
+    { grupo: "nguneü̃ (dia)", itens: [["nguneü̃", "dia"], ["nguneü̃gu", "no dia"], ["nguneü̃gü", "dias"]] },
+    { grupo: "ta'acü (o quê)", itens: [["ta'acü", "o quê"], ["ta'acütchiga", "sobre o quê"], ["ta'acüca'", "para quê"], ["ta'acümaã", "com quê"]] }
   ],
   // A frase-chefe: 4 pedacinhos numa frase real que se usa na porta.
   chefe: { tcn: "Nhu'ma rü duü̃ü̃gümaã tideagü i Tupanaarü Oretchiga.", pt: "Hoje estamos falando com as pessoas sobre a Bíblia.", fonte: "MAN" },

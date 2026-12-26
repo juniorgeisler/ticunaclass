@@ -10,6 +10,20 @@
   const P = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   P.est = P.est || {}; P.rev = P.rev || {}; const DIA = 864e5, INTERV = [1, 3, 7, 14, 30]; P.frases = P.frases || []; P.recorde = P.recorde || 0;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  // Lições de pedacinho já feitas na trilha do curso (cursoTicuna.v1, que também vem da conta) contam como feitas aqui.
+  P.trilha = P.trilha || {};
+  function daTrilha() {
+    try {
+      const C = JSON.parse(localStorage.getItem("cursoTicuna.v1")) || {}, F = C.feitas || {}, NV = window.NOVAS || {};
+      let mudou = false;
+      Object.keys(NV).forEach(u => ((NV[u] || {}).licoes || []).forEach((L, i) => {
+        if (!F["nu:" + u + ":" + i]) return;
+        (L.passos || []).forEach(ps => { if ((ps.k === "pedacinho" || ps.k === "sufixo") && D.pecas[ps.suf] && !P.trilha[ps.suf]) { P.trilha[ps.suf] = 1; if (!P.rev[ps.suf]) P.rev[ps.suf] = { n: 0, due: Date.now() + DIA }; mudou = true; } });
+      }));
+      if (mudou) save();
+    } catch (e) {}
+  }
+  const feito = s => !!(P.est[s] || P.trilha[s]);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nu = s => s.normalize("NFC").toLowerCase().replace(/[ꞌ’]/g, "'");
@@ -36,6 +50,7 @@
   .pd-bar{flex:1;height:10px;border-radius:5px;background:#E6EBF0;overflow:hidden}.pd-bar i{display:block;height:100%;background:var(--pd);border-radius:5px;transition:width .4s}
   .pd .pd-bloco{color:#fff}.pd-bloco{display:inline-flex;align-items:center;gap:6px;position:relative;background:var(--pd);color:#fff;font-weight:800;font-family:"Space Grotesk",sans-serif;border-radius:10px 14px 14px 10px;padding:8px 14px 8px 18px;border:none;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
   .pd-bloco:before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:inherit}
+  .pd .pd-bloco.neutro{background:#33475B!important}
   .pd-bloco.pd-peq{font-size:15px;padding:6px 10px 6px 14px}
   .pd-bloco.pd-pulsa{animation:pdPulsa 1.4s infinite}
   @keyframes pdPulsa{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -209,7 +224,7 @@
         const feito = S.esc === s;
         h += `<div class="pd-palco"><span class="pd-onde">${esc(f.onde)}</span><div class="pd-sub" style="font-weight:700;text-align:center">${esc(f.pt)}</div>
             <div class="pd-frase" lang="tca">${fraseHTML(f, feito, p.cor)}</div>
-            ${feito ? "" : `<div class="pd-blocos">${S.opsUse.ops.map(x => bloco(x, "", `data-use="${esc(x)}"`)).join("")}</div>`}
+            ${feito ? "" : `<div class="pd-blocos">${S.opsUse.ops.map(x => bloco(x, "neutro", `data-use="${esc(x)}"`)).join("")}</div>`}
           </div>
           ${feito ? `<div style="display:flex;justify-content:center">${botaoSom(f.tcn)}</div>` : ""}
           <div class="pd-msg ${S.esc == null ? "" : feito ? "ok" : "no"}">${S.esc == null ? "Qual pedacinho completa a frase?" : feito ? "Isso! Leia a frase em voz alta." : `Não: ${esc(sem(S.esc))} é “${esc(peca(S.esc).nome)}”. Aqui precisa de “${esc(p.nome)}”.`}</div>
@@ -337,13 +352,14 @@
     }
     function tela() {
       const { s, e } = R[i % R.length], p = peca(s);
-      el.style.setProperty("--pd", p.cor); el.style.setProperty("--pdbg", p.fundo);
+      // Na corrida a cor não pode entregar a resposta: palco, figura e blocos ficam neutros.
+      el.style.setProperty("--pd", "#33475B"); el.style.setProperty("--pdbg", "#EEF2F6");
       const ops = R[i].ops || (R[i].ops = shuf(D.ordem.filter(x => x !== s)).slice(0, 2).concat(s));
       const w = (el.querySelector("#pdTempo") || {}).style;
       el.innerHTML = `<div class="pd-top"><button class="pd-x" data-a="sair" aria-label="Sair">✕</button><div class="pd-tempo" style="flex:1"><i id="pdTempo" style="width:${w ? w.width : "100%"}"></i></div></div>
         <div class="pd-placar"><span>${pts} pts</span><span>${combo > 1 ? `🔥 x${combo}` : ""}</span></div>
-        <div class="pd-palco">${figura(e, p, true)}<h2 style="text-align:center">${esc(e.pt)}</h2><div class="pd-palavra" lang="tca"><span>${esc(partir(e.forma, s)[0])}</span><span class="gap" style="border-bottom:3px dashed var(--pd);min-width:50px">&nbsp;</span></div></div>
-        <div class="pd-blocos">${shuf(ops).map(x => bloco(x, "", `data-r="${esc(x)}"`)).join("")}</div>
+        <div class="pd-palco">${figura(e, { efeito: "" }, false)}<h2 style="text-align:center">${esc(e.pt)}</h2><div class="pd-palavra" lang="tca"><span>${esc(partir(e.forma, s)[0])}</span><span class="gap" style="border-bottom:3px dashed var(--pd);min-width:50px">&nbsp;</span></div></div>
+        <div class="pd-blocos">${shuf(ops).map(x => bloco(x, "neutro", `data-r="${esc(x)}"`)).join("")}</div>
         <div class="pd-msg ${esc_ ? "no" : ""}">${esc_ ? "Esse não!" : ""}</div>`;
     }
     el.onclick = ev => {
@@ -409,7 +425,10 @@
 
   /* ---------- Gêmeas: palavras parecidas ---------- */
   function gemeas(el, o = {}) {
-    const R = shuf(D.gemeas.flatMap(g => g.itens.map(it => ({ g, it })))).slice(0, 10); let i = 0, ok = 0, esc_ = null, seq = 0;
+    const ult = P.gemUlt || [], todos = shuf(D.gemeas.flatMap(g => g.itens.map(it => ({ g, it }))));
+    const R = todos.filter(x => !ult.includes(x.it[0])).concat(todos.filter(x => ult.includes(x.it[0]))).slice(0, 10);
+    R.forEach((x, k) => { x.inv = k % 2 === 1; }); P.gemUlt = R.map(x => x.it[0]); save();
+    let i = 0, ok = 0, esc_ = null, seq = 0;
     el.innerHTML = ""; el.classList.add("pd"); el.style.setProperty("--pd", "#00508F"); el.style.setProperty("--pdbg", "#EDF1F9");
     function tela() {
       if (i >= R.length) {
@@ -421,10 +440,10 @@
         return;
       }
       const { g, it } = R[i]; const ops = R[i].ops || (R[i].ops = shuf([it, ...shuf(g.itens.filter(x => x !== it)).slice(0, 3)]));
-      const certo = esc_ === it[0];
+      const certo = esc_ === it[0], inv = R[i].inv;
       el.innerHTML = `<div class="pd-top"><button class="pd-x" data-a="sair" aria-label="Sair">✕</button><div class="pd-bar"><i style="width:${100 * i / R.length}%"></i></div><span class="pd-sub">${seq > 1 ? "🔥 " + seq : ""}</span></div>
-        <div class="pd-palco"><div class="pd-sub" style="font-weight:700">GÊMEAS · QUAL É…</div><h2 style="font-size:30px;text-align:center">${esc(it[1])}</h2></div>
-        ${ops.map(([w]) => `<button class="pd-opt${esc_ === w ? (w === it[0] ? " ok" : " no") : ""}" lang="tca" data-op="${esc(w)}">${esc_ ? colorir(w) : esc(w)}</button>`).join("")}
+        <div class="pd-palco"><div class="pd-sub" style="font-weight:700">${inv ? "GÊMEAS · O QUE QUER DIZER…" : "GÊMEAS · QUAL É…"}</div>${inv ? `<h2 lang="tca" style="font-size:30px;text-align:center">${esc_ ? colorir(it[0]) : esc(it[0])}</h2>` : `<h2 style="font-size:30px;text-align:center">${esc(it[1])}</h2>`}</div>
+        ${ops.map(([w, pt]) => `<button class="pd-opt${esc_ === w ? (w === it[0] ? " ok" : " no") : ""}" ${inv ? "" : 'lang="tca"'} data-op="${esc(w)}">${inv ? esc(pt) + (esc_ ? ` <span class="pd-sub" lang="tca">(${esc(w)})</span>` : "") : esc_ ? colorir(w) : esc(w)}</button>`).join("")}
         <div class="pd-msg ${esc_ == null ? "" : certo ? "ok" : "no"}">${esc_ == null ? "" : certo ? "Isso!" : `${esc(esc_)} é “${esc(g.itens.find(x => x[0] === esc_)[1])}”.`}</div>
         <button class="pd-btn" data-a="prox" ${certo ? "" : "disabled"}>Continuar</button>`;
     }
@@ -442,17 +461,17 @@
   /* ---------- tela com todas as peças ---------- */
   function hub(el) {
     el.classList.add("pd"); el.style.setProperty("--pd", "#00508F"); el.style.setProperty("--pdbg", "#EDF1F9");
-    const feitas = D.ordem.filter(s => P.est[s]).length, prox = D.ordem.find(s => !P.est[s]);
+    daTrilha(); const feitas = D.ordem.filter(feito).length, prox = D.ordem.find(s => !feito(s));
     const chefeOk = feitas >= 4, hoje = D.ordem.filter(s => P.rev[s] && P.rev[s].due <= Date.now());
     el.innerHTML = `
       <div><div class="pd-sub" style="font-weight:700">JOGO</div><h2 style="font-size:28px">Pedacinhos</h2>
       <p class="pd-sub" style="margin:4px 0 0">Em Ticuna, um pedacinho no fim da palavra muda o sentido: <b lang="tca">ĩpata</b> casa, <b lang="tca">ĩpata<span style="color:${peca("-wa").cor}">wa</span></b> em casa. Aprenda um por vez e use em frases de verdade da pregação.</p></div>
       ${hoje.length ? `<button class="pd-card" data-x="revisao" style="background:#FFF7E6;border-color:#F2A900"><span class="pd-sub" style="font-weight:700">REVISÃO DE HOJE · 30 SEGUNDOS</span><span style="display:flex;gap:8px;flex-wrap:wrap">${hoje.map(s => bloco(s, "pd-peq", "tabindex=-1")).join("")}</span><span class="pd-sub">Revisar no dia certo é o que faz o pedacinho ficar na memória.</span></button>` : ""}
       ${prox ? `<button class="pd-card" data-s="${esc(prox)}" style="background:${peca(prox).fundo};border-color:${peca(prox).cor}"><span class="pd-sub" style="font-weight:700">CONTINUAR</span><span style="display:flex;gap:12px;align-items:center">${bloco(prox, "", "tabindex=-1")}<span><b>${esc(peca(prox).sentido)}</b><br><span class="pd-sub">4 jogos curtos · uns 3 minutos</span></span></span></button>` : ""}
-      ${(D.grupos || [{ nome: "Pedacinhos", desc: "", pecas: D.ordem }]).map((g, gi) => { const feitosG = g.pecas.filter(s => P.est[s]).length; return `<section class="pd-grupo" aria-label="${esc(g.nome)}">
+      ${(D.grupos || [{ nome: "Pedacinhos", desc: "", pecas: D.ordem }]).map((g, gi) => { const feitosG = g.pecas.filter(feito).length; return `<section class="pd-grupo" aria-label="${esc(g.nome)}">
         <div class="pd-grupo-top"><h3 style="font-size:18px">${gi + 1}. ${esc(g.nome)}</h3><span class="pd-sub" style="font-weight:700">${feitosG}/${g.pecas.length}</span></div>
         <div class="pd-sub" style="margin-top:-8px">${esc(g.desc)}</div>
-        <div class="pd-grade">${g.pecas.map(s => { const p = peca(s); return `<button class="pd-card pd-peca" style="--c:${p.cor}" data-s="${esc(s)}"><span style="font-weight:800;font-size:24px;color:${p.cor}" lang="tca">${esc(sem(s))}</span><span style="font-weight:600;font-size:14px">${esc(p.sentido)}</span>${estrelas(P.est[s] || 0)}</button>`; }).join("")}</div></section>`; }).join("")}
+        <div class="pd-grade">${g.pecas.map(s => { const p = peca(s); return `<button class="pd-card pd-peca" style="--c:${p.cor}" data-s="${esc(s)}"><span style="font-weight:800;font-size:24px;color:${p.cor}" lang="tca">${esc(sem(s))}</span><span style="font-weight:600;font-size:14px">${esc(p.sentido)}</span>${P.est[s] ? estrelas(P.est[s]) : P.trilha[s] ? '<span class="pd-sub" style="font-weight:700;color:#1F7A4D">✓ feito na trilha</span>' : estrelas(0)}</button>`; }).join("")}</div></section>`; }).join("")}
       <div class="pd-sub" style="font-weight:700;margin-top:4px">DESAFIOS</div>
       <button class="pd-card" data-x="raiox"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">🔍</span><span><b>Raio-X</b><br><span class="pd-sub">Desmonte palavras compridas dos livros: ngutaque'egüwa = reunião + vários + em</span></span></span>${estrelas(P.est.raiox || 0)}</button>
       <button class="pd-card" data-x="verbo"><span style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">🎯</span><span><b>Ache o verbo</b><br><span class="pd-sub">Frases da porta: ache a ação no meio dos pedacinhos, desmonte e veja a ordem do Ticuna</span></span></span>${estrelas(P.est.verbo || 0)}</button>
@@ -472,8 +491,8 @@
       else if (b.dataset.x === "raiox") raiox(el, { voltar: volta });
       else if (b.dataset.x === "verbo") verbo(el, { voltar: volta });
       else if (b.dataset.x === "gemeas") gemeas(el, { voltar: volta });
-      else if (b.dataset.x === "revisao") corrida(el, { voltar: volta, pecas: hoje.concat(D.ordem.filter(s => P.est[s] && !hoje.includes(s))).slice(0, 4), revisao: hoje, dur: 30000 });
-      else { const sabe = D.ordem.filter(s => P.est[s]); corrida(el, { voltar: volta, pecas: sabe.length >= 3 ? sabe : D.ordem.slice(0, 6) }); }
+      else if (b.dataset.x === "revisao") corrida(el, { voltar: volta, pecas: hoje.concat(D.ordem.filter(s => feito(s) && !hoje.includes(s))).slice(0, 4), revisao: hoje, dur: 30000 });
+      else { const sabe = D.ordem.filter(feito); corrida(el, { voltar: volta, pecas: sabe.length >= 3 ? sabe : D.ordem.slice(0, 6) }); }
     };
   }
 
